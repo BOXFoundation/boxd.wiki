@@ -6,27 +6,27 @@
 
 # Contentbox Address Format
 
-A Contentbox address is an identifier of 35 alphanumeric characters begins with "b1" or "b3", it can be generated from a ecdsa public key. Currently we support two types of address:
+A Contentbox address is an identifier of 35 alphanumeric characters, beginning with "b1" or "b3", it can be generated from a ecdsa public key. Currently, we support two types of address:
 - P2PKH address which starts with b1: b1Dy23MQ3NoKdCWWazygQNCk3AUEZ29nqU1
 - P2SH type address which starts with b3: b32TwuDCFWaC9Jfhzqj7NSvrCeHzrbEAbS7
 
 
 ## Address Generation
 
-Contentbox uses elliptic curve secp256k1 as it's basic signing algorithm, and the address is derived from public key. 
+Contentbox uses elliptic curve secp256k1 as its basic signing algorithm, and the address is derived from public key. 
 
 ### Public Key
-A ecdsa public key has two components X and Y, both are big integer and will take at most 32 bytes. Contentbox uses a byte array of size 65 to represent a public key: byte[0] has fixed content 0x4, byte[1:32] is X and [33:64] is Y. So a public key in byte array format looks like this:
+A ecdsa public key has two components X and Y, both are Big Integer and will take at most 32 bytes. Contentbox uses a byte array of size 65 to represent a public key: byte[0] has fixed content 0x4, byte[1:32] is X and [33:64] is Y. So a public key in byte array format as following:
 ```
 040f7ed5210cde2df4ea654c607e882244b22766c2fd3a7d7682f24a2340f4ba3ef10a21ef4891bdd897dfdf5ac4cd6d98df11e04e06763034b9c3fb5dfef72d3a
 ```
 
 ### Public Key Hash
-The public key byte array format can be converted to a shorter hex format using hash function ripmend160(sha256(byte[65])), which finally generate an array of 20 bytes
+The public key byte array format can be converted to a shorter hex format, which is using hash function ripmend160(sha256(byte[65])) and generating an array of 20 bytes finally.
 
 ### Address
 
-Address generation takes public key hash(will be referred as pkh) as input, and producees a base58 string. The following steps show how it's calculated:
+Address generation takes public key hash(which would be referred as pkh) as input, and produces a base58 string. The following steps show how it's calculated:
 1. prefix = [0x13, 0xc7] (if P2PKH) | [0x13, 0xcc] (if P2SH)
 2. checksum = sha256(sha256(prefix + pkh))[0:4]
 3. content = prefix + pkh + checksum
