@@ -6,7 +6,7 @@
 
 # Contentbox Address Format
 
-A Contentbox address is an identifier of 35 alphanumeric characters, beginning with "b1" or "b3", that can be generated from a ecdsa public key. Currently, we support two types of address:
+A Contentbox address is an identifier of 35 alphanumeric characters, beginning with "b1" or "b3", that can be generated from a ecdsa public key. Currently, there are two types of address:
 - P2PKH address which starts with b1: b1Dy23MQ3NoKdCWWazygQNCk3AUEZ29nqU1
 - P2SH type address which starts with b3: b32TwuDCFWaC9Jfhzqj7NSvrCeHzrbEAbS7
 
