@@ -16,7 +16,7 @@ A Contentbox address is an identifier of 35 alphanumeric characters, beginning w
 Contentbox uses elliptic curve secp256k1 as its basic signing algorithm, and the address is derived from public key. 
 
 ### Public Key
-A ecdsa public key has two components X and Y, both are Big Integer and will take at most 32 bytes. Contentbox uses a byte array of size 65 to represent a public key: byte[0] has fixed content 0x4, byte[1:32] is X and [33:64] is Y. So a public key in byte array format as following:
+A ecdsa public key consists of two parts, X and Y, both Big Integers and can take up to 32 bytes. Contentbox uses an array with 65 bytes to represent the public key: byte[0] is fixed content(0x4), byte[1:32] is X and byte[33:64] is Y. So a public key in byte array format is as following:
 ```
 040f7ed5210cde2df4ea654c607e882244b22766c2fd3a7d7682f24a2340f4ba3ef10a21ef4891bdd897dfdf5ac4cd6d98df11e04e06763034b9c3fb5dfef72d3a
 ```
