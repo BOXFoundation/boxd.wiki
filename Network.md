@@ -36,7 +36,7 @@ The following diagram lists all fields of Network Protocol.
 * Check for if the message is for Mainnet or Testnet.
 
 ## Code: 32bits(4bytes)
-* Stand for the types of message.
+* Stand for the types of message:
 1. 0x00 Ping 
 1. 0x01 Pong
 1. 0x02 PeerDiscover
