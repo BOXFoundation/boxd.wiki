@@ -37,17 +37,17 @@ The following diagram lists all fields of Network Protocol.
 
 ## Code: 32bits(4bytes)
 * Stand for the types of message:
-1. 0x00 Ping 
-1. 0x01 Pong
-1. 0x02 PeerDiscover
-1. 0x03 PeerDiscoverReply
-1. 0x04 NewBlockMsg
-1. 0x05 TransacionMsg
-1. 0x06 ChainUpdateMsg
-1. 0x10 LocateForkPointRequest
-1. 0x11 LocateForkPointResponse
-1. 0x12 BlockChunkRequest
-1. 0x13 BlockChunkResponse
+  * 0x00 Ping 
+  * 0x01 Pong
+  * 0x02 PeerDiscover
+  * 0x03 PeerDiscoverReply
+  * 0x04 NewBlockMsg
+  * 0x05 TransacionMsg
+  * 0x06 ChainUpdateMsg
+  * 0x10 LocateForkPointRequest
+  * 0x11 LocateForkPointResponse
+  * 0x12 BlockChunkRequest
+  * 0x13 BlockChunkResponse
 
 ## DataLength: 32bits(4bytes)
 * The total length of message body.
