@@ -22,7 +22,7 @@ A ecdsa public key consists of two parts, X and Y, both Big Integers and can tak
 ```
 
 ### Public Key Hash
-The public key byte array format can be converted to a shorter hex format, which is using hash function ripmend160(sha256(byte[65])) and generating an array of 20 bytes finally.
+The public key byte array format can convert to a shorter hex format, which is using hash function ripmend160(sha256(byte[65])) to generate an array of 20 bytes.
 
 ### Address
 
