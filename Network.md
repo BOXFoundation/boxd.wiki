@@ -3,7 +3,7 @@
 The following diagram lists all fields of Network Protocol.
 
 ```
-|-----byte-----|----byte----|----byte----|----byte----|
+|-----byte-----|----byte----|----byte----|----byte----| (4bytes)
 |-HeaderLength-|                                
 |------------------------ Magic ----------------------|
 |------------------------ Code -----------------------|
