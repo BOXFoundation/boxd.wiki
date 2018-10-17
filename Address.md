@@ -27,7 +27,7 @@ The public key byte array format can convert to a shorter hex format, which is u
 ### Address
 
 Address generation takes public key hash(which would be referred as pkh) as input, and produces a base58 string. The following steps show how it's calculated:
-1. prefix = [0x13, 0xc7] (if P2PKH) | [0x13, 0xcc] (if P2SH)
+1. prefix = [0x13, 0x26] (if P2PKH) | [0x13, 0x2b] (if P2SH)
 2. checksum = sha256(sha256(prefix + pkh))[0:4]
 3. content = prefix + pkh + checksum
 4. address = base58(content)
