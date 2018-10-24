@@ -1,13 +1,19 @@
 ContentBox command line tools provides some commands to observe the blockchain status and control the server behavior. For some commands, http requests are also supported. In the following sections, usages are illustrated using both "./box" binary which can be compiled from boxd project source and "http" which is the command of [httpie tool](https://httpie.org/)
 
 # Contents
-* ControlCommand
+* [Control Command](#control-commands)
   * [Debug Level](#debug-level)
   * [Get block height](#getblockheight)
   * [Get block hash](#getblockhash)
   * [Get block](#getblock)
-  * [validate address](#validateaddress)
-  * [sign message](#signmessage)
+  * [Validate address](#validateaddress)
+  * [Sign message](#signmessage)
+* [Wallet Command](#wallet-commands)
+  * [New Account](#newaccount)
+  * [List accounts](#listaccounts)
+  * [Dump private key](#dumpprivkey)
+* [Transaction Command](#transaction-commands)
+  * [Send from](#sendfrom)
 
 # control commands
 
@@ -137,3 +143,55 @@ Signature:  304502210096ed85e89890ac6f636b84340981f69681ddb8f9f7c09d99e09d24dd13
 
 ```
 
+# Wallet Commands
+
+## newaccount
+New account command creates a new pair of secp256k1 key and store it in a new keystore file. The keystore file is in the wallet folder which is specified by tag "wallet_dir", and the default path of the folder is $USER_HOME/.box_keystore. 
+
+```
+SHELL
+./box newaccount
+
+Response
+Please Input Your Passphrase
+Created new account: fd4b3ab8da1e735c759896a2beed54fbbd0de48d
+Address:b1ru6jrkmK1K7yk8AUrfTYoPGv1Nwnj4KNQ
+```
+
+## listaccounts
+List accounts command prints all the valid accounts in the keystore folder.
+```
+SHELL
+./box wallet listaccounts
+
+Response
+Managed Accounts:
+01b7215f1d73ed85bf031fa15d44aa75abaa0a37
+338435f54a5d3854750f5a9dbadfdd3f12f419ec
+```
+
+## dumpprivkey
+Dumpprivkey commands dumps the private key of an account in hex string format
+
+```
+SHELL
+./box wallet dumpprivkey 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
+
+Response
+Please Input Your Passphrase
+Address: 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
+Private Key: 997b4c62e8a876b80xxx6efadb8c8e5fxxxc9a2d0b75a49f1ce791a8ac9de22f
+```
+
+# Transaction Commands
+
+## sendfrom
+Sendfrom function sends an amount of box from a managed account to another account. There is actually 3 steps:
+1. Get valid utxos of the managed account
+2. Generate a transaction using part of the utxos and input params
+3. Unlock the managed account and sign the transaction
+
+```
+SHELL
+./box tx sendfrom 01b7215f1d73ed85bf031fa15d44aa75abaa0a37 338435f54a5d3854750f5a9dbadfdd3f12f419ec 50000
+```
