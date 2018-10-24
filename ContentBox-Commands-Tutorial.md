@@ -1,4 +1,4 @@
-ContentBox command line tools provides some commands to observe the blockchain status and control the server behavior. For some commands, http requests are also supported. In the following sections, usages are illustrated using both "./box" binary which can be compiled from boxd project source and "http" which is the command of [httpie tool](https://httpie.org/)
+ContentBox command line tools provide some commands to observe the blockchain status and control the server behavior. For some commands, http requests are also supported. In the following sections, usages are illustrated using both "./box" binary which can be compiled from boxd project source and "http" which is the command of [httpie tool](https://httpie.org/)
 
 # Contents
 * [Control Command](#control-commands)
