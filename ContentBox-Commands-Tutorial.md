@@ -3,17 +3,17 @@ ContentBox command line tools provides some commands to observe the blockchain s
 # Contents
 * [Control Command](#control-commands)
   * [Debug Level](#debug-level)
-  * [Get block height](#getblockheight)
-  * [Get block hash](#getblockhash)
-  * [Get block](#getblock)
-  * [Validate address](#validateaddress)
-  * [Sign message](#signmessage)
+  * [Get Block Height](#getblockheight)
+  * [Get Block Hash](#getblockhash)
+  * [Get Block](#getblock)
+  * [Validate Address](#validateaddress)
+  * [Sign Message](#signmessage)
 * [Wallet Command](#wallet-commands)
   * [New Account](#newaccount)
-  * [List accounts](#listaccounts)
-  * [Dump private key](#dumpprivkey)
+  * [List Accounts](#listaccounts)
+  * [Dump Private Key](#dumpprivkey)
 * [Transaction Command](#transaction-commands)
-  * [Send from](#sendfrom)
+  * [Send From](#sendfrom)
 
 # control commands
 
