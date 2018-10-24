@@ -18,7 +18,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
 # control commands
 
 ## debug level
-Sets the debug level of blockchain server, parameter new level must be one of debug|info|warning|error|fatal.
+Sets the debug level of blockchain server, the value of parameter level must be one of the following:  debug|info|warning|error|fatal.
 ```
 SHELL
 ./box ctl debuglevel info
@@ -35,7 +35,7 @@ Response
 ```
 
 ## getblockheight
-Get height of current tail block
+Getblockheight returns height of current tail block
 ```
 SHELL
 ./box ctl getblockheight
@@ -123,7 +123,7 @@ Height:	1234
 ```
 
 ## validateaddress
-Validate address checks if an address is valid
+Validate address checks if the given address is valid
 ```
 SHELL
 ./box ctl validateaddress b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm
@@ -171,7 +171,7 @@ Managed Accounts:
 ```
 
 ## dumpprivkey
-Dumpprivkey commands dumps the private key of an account in hex string format
+Dumpprivkey command dumps the private key of an account in hex string format
 
 ```
 SHELL
@@ -186,7 +186,7 @@ Private Key: 997b4c62e8a876b80xxx6efadb8c8e5fxxxc9a2d0b75a49f1ce791a8ac9de22f
 # Transaction Commands
 
 ## sendfrom
-Sendfrom function sends an amount of box from a managed account to another account. There is actually 3 steps:
+Sendfrom function sends an amount of box from a managed account to another account. There are 3 internal steps during excution:
 1. Get valid utxos of the managed account
 2. Generate a transaction using part of the utxos and input params
 3. Unlock the managed account and sign the transaction
