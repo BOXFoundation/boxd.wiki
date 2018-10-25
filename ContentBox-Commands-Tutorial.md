@@ -38,7 +38,7 @@ Response
 Getblockheight returns height of current tail block
 ```
 SHELL
-./box ctl getblockheight
+./box ctl getblockcount
 
 HTTP
 http post localhost:19190/v1/ctl/getblockheight
@@ -55,7 +55,7 @@ Response
 Getblockhash returns block hash of given height
 ```
 SHELL
-./box ctl getblockhash 
+./box ctl getblockhash 1234
 
 HTTP
 http --json localhost:19190/v1/ctl/getblockhash height=1234
