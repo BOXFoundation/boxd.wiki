@@ -150,7 +150,7 @@ New account command creates a new pair of secp256k1 key and store it in a new ke
 
 ```
 SHELL
-./box newaccount
+./box wallet newaccount
 
 Response
 Please Input Your Passphrase
