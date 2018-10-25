@@ -193,5 +193,5 @@ Sendfrom function sends an amount of box from a managed account to another accou
 
 ```
 SHELL
-./box tx sendfrom 01b7215f1d73ed85bf031fa15d44aa75abaa0a37 338435f54a5d3854750f5a9dbadfdd3f12f419ec 50000
+./box tx sendfrom b1bchzCDdLyzWx1nKm1v4YAoY9ibTx5t2sb b1ru6jrkmK1K7yk8AUrfTYoPGv1Nwnj4KNQ 50000
 ```
