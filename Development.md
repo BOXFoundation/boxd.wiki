@@ -7,7 +7,7 @@
 Prerequirements
 ===
 
-- Golang 1.10 or above
+- Golang 1.11 or above
 
     [gvm](https://github.com/moovweb/gvm) is prefered to install golang.
 
