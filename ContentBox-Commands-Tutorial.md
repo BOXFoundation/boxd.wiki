@@ -8,10 +8,12 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Get Block](#getblock)
   * [Validate Address](#validateaddress)
   * [Sign Message](#signmessage)
+  * [Get Balance](#getbalance)
 * [Wallet Command](#wallet-commands)
   * [New Account](#newaccount)
   * [List Accounts](#listaccounts)
   * [Dump Private Key](#dumpprivkey)
+  * [List Transactions](#listtransactions)
 * [Transaction Command](#transaction-commands)
   * [Send From](#sendfrom)
 
@@ -143,6 +145,24 @@ Signature:  304502210096ed85e89890ac6f636b84340981f69681ddb8f9f7c09d99e09d24dd13
 
 ```
 
+## getbalance
+Get the balance of an address
+```
+SHELL
+./box ctl getbalance b1YWCWFBegTKdZWwxm8eJERLPMotfaRczhS
+
+HTTP
+http --json localhost:19190/v1/tx/getbalance addr=b1YWCWFBegTKdZWwxm8eJERLPMotfaRczhS
+
+Response
+{
+    "amount": "0",
+    "code": 0,
+    "message": "ok"
+}
+
+```
+
 # Wallet Commands
 
 ## newaccount
@@ -168,6 +188,96 @@ Response
 Managed Accounts:
 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
 338435f54a5d3854750f5a9dbadfdd3f12f419ec
+```
+
+## listtransactions
+List transactions relate to an address
+```
+SHELL
+./box wallet listtransactions b1YWCWFBegTKdZWwxm8eJERLPMotfaRczhS
+
+HTTP
+http --json localhost:19190/v1/wlt/listtransactions addr=b1YWCWFBegTKdZWwxm8eJERLPMotfaRczhS
+
+Response
+{
+    "code": 0,
+    "count": 0,
+    "message": "Ok",
+    "transactions": [
+        {
+            "lock_time": "0",
+            "magic": 0,
+            "version": 0,
+            "vin": [
+                {
+                    "prev_out_point": {
+                        "hash": "bkqWxqRNQiC4Wo33HZfurTH79OxqFchrN6fDNbUJl3U=",
+                        "index": 0
+                    },
+                    "script_sig": "RjBEAiB6UoofL2dWqzqpD8jg6HZ/ArI97iIv1As31hjzE201BwIgaIURo+bZqVEQmaDSdFYuAkSJAVBccUYAmbxR3HDPfQMhAp5mQKHjz1HzniH7w67RZGMUN23lr/ipw07V7WiKSKjj",
+                    "sequence": 0
+                }
+            ],
+            "vout": [
+                {
+                    "script_pub_key": "dqkUM4Q19UpdOFR1D1qdut/dPxL0GeyIrA==",
+                    "value": "200000"
+                },
+                {
+                    "script_pub_key": "dqkUAbchXx1z7YW/Ax+hXUSqdauqCjeIrA==",
+                    "value": "4999800000"
+                }
+            ]
+        },
+        {
+            "lock_time": "0",
+            "magic": 0,
+            "version": 0,
+            "vin": [
+                {
+                    "prev_out_point": {
+                        "hash": "MDYwpwTWsfgLmp1Ui3CMEQ3qimRCsHGtuwO4ERLAtBU=",
+                        "index": 0
+                    },
+                    "script_sig": "RzBFAiEAx7U6MM7DkUdeMlj/Mf1bP6Q9xNo1WkcYlJR7/giCR7gCIHo2TMlgXOPTmCQAtSY7KtBd8S0VoK+wDK+HAZB7NZq/IQMVyaai74opZFQ45Xh+ZsYlEBcrOymYB/bxJ9bMdp5imw==",
+                    "sequence": 0
+                }
+            ],
+            "vout": [
+                {
+                    "script_pub_key": "dqkU/Us6uNoec1x1mJaivu1U+70N5I2IrA==",
+                    "value": "50000"
+                },
+                {
+                    "script_pub_key": "dqkUM4Q19UpdOFR1D1qdut/dPxL0GeyIrA==",
+                    "value": "150000"
+                }
+            ]
+        },
+        {
+            "lock_time": "0",
+            "magic": 0,
+            "version": 0,
+            "vin": [
+                {
+                    "prev_out_point": {
+                        "hash": "qsY7FS+mo4j46slGDhkmItAZ5JUBgQjL0cic9HD4MZE=",
+                        "index": 1
+                    },
+                    "script_sig": "RjBEAiALBPdP9OTMPflyty8i8ae3CIyxRZ5jqit70E+dOjn2DwIgShNtn8ack2SB5j27ftO1pR4X9k5yh4vRlLj0POKvuy8hAxXJpqLviilkVDjleH5mxiUQFys7KZgH9vEn1sx2nmKb",
+                    "sequence": 0
+                }
+            ],
+            "vout": [
+                {
+                    "script_pub_key": "dqkU/Us6uNoec1x1mJaivu1U+70N5I2IrA==",
+                    "value": "150000"
+                }
+            ]
+        }
+    ]
+}
 ```
 
 ## dumpprivkey
