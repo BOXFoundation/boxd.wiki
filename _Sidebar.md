@@ -11,6 +11,7 @@
 ### Network
 - [Message Protocol](https://github.com/BOXFoundation/boxd/wiki/Network)
 - [libp2p](https://github.com/libp2p/go-libp2p)
+- [Block Sync](https://github.com/BOXFoundation/boxd/wiki/block-sync)
 
 ### Box BlockChain
 - [Address](https://github.com/BOXFoundation/boxd/wiki/Address)
