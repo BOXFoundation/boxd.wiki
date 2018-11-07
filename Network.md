@@ -43,7 +43,6 @@ The following diagram lists all fields of Network Protocol.
   * 0x03 PeerDiscoverReply
   * 0x04 NewBlockMsg
   * 0x05 TransacionMsg
-  * 0x06 ChainUpdateMsg
   * 0x10 LocateForkPointRequest
   * 0x11 LocateForkPointResponse
   * 0x12 BlockChunkRequest
