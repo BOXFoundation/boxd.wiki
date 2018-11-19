@@ -85,7 +85,23 @@ TimeStamp:	1540009215716062000
 Magic:	0
 ConsensusRoot:	0000000000000000000000000000000000000000000000000000000000000000
 
-HTTP(Deprecated)
+HTTP
+http POST http://localhost:19190/v1/ctl/getblockheader block_hash=5d43c0296bcab99250388ed54e5bc55b8b3296efaecf7355764a6c0484d80cc5
+  
+Response
+{
+    "code": 0,
+    "message": "ok",
+    "header": {
+        "version": 0,
+        "prev_block_hash": "zfmbIvzstry8AqStT5bJlw/vWuc/9MsO2W9dk2iftjE=",
+        "txs_root": "CAxiuWQkka2Wnbj1DTP8hXRvwYWRRJ//dSfKH6CwWfo=",
+        "time_stamp": "1542611660",
+        "magic": 0,
+        "period_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "candidates_hash": "Xfbg4nYTWdMKgnUFjimfzAOBU0VF9Vz0PkGYP11MlFY="
+    }
+} 
 ```
 
 ## getblock
@@ -122,6 +138,52 @@ Txs:	Array
 --Magic:	0
 --LockTime:	0
 Height:	1234
+
+HTTP
+http POST http://localhost:19190/v1/ctl/getblock block_hash=5d43c0296bcab99250388ed54e5bc55b8b3296efaecf7355764a6c0484d80cc5
+  
+Response
+{
+    "code": 0,
+    "message": "ok",
+    "block": {
+        "header": {
+            "version": 0,
+            "prev_block_hash": "zfmbIvzstry8AqStT5bJlw/vWuc/9MsO2W9dk2iftjE=",
+            "txs_root": "CAxiuWQkka2Wnbj1DTP8hXRvwYWRRJ//dSfKH6CwWfo=",
+            "time_stamp": "1542611660",
+            "magic": 0,
+            "period_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "candidates_hash": "Xfbg4nYTWdMKgnUFjimfzAOBU0VF9Vz0PkGYP11MlFY="
+        },
+        "txs": [
+            {
+                "version": 1,
+                "vin": [
+                    {
+                        "prev_out_point": {
+                            "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                            "index": 4294967295
+                        },
+                        "script_sig": "AQcA",
+                        "sequence": 4294967295
+                    }
+                ],
+                "vout": [
+                    {
+                        "value": "5000000000",
+                        "script_pub_key": "dqkUPogh+hsPn+9arz4btYeb82dywliIrA=="
+                    }
+                ],
+                "data": null,
+                "magic": 0,
+                "lock_time": "0"
+            }
+        ],
+        "height": 7,
+        "signature": "IFbhFK0ZrA2n3ouhPa6UvPJyQ5OoIOvfU6oDgP/ZYJbTRBOOXBVxRpcUVvvGjYvN1UsHyRCKttXVERNNK6dX3u4="
+    }
+}
 ```
 
 ## validateaddress
