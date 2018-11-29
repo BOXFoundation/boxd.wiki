@@ -218,11 +218,16 @@ SHELL
 ./box ctl getbalance b1YWCWFBegTKdZWwxm8eJERLPMotfaRczhS
 
 HTTP
-http --json localhost:19190/v1/tx/getbalance addr=b1YWCWFBegTKdZWwxm8eJERLPMotfaRczhS
+echo '{
+        "addrs": ["b1fRtRnKF4qhQG7bSwqbgR2BMw9VfM2XpT4"]
+}' |  \
+  http POST http://localhost:19190/v1/tx/getbalance
 
 Response
 {
-    "amount": "0",
+    "balances": {
+        "b1fRtRnKF4qhQG7bSwqbgR2BMw9VfM2XpT4": "320000000000"
+    },
     "code": 0,
     "message": "ok"
 }
