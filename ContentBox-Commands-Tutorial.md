@@ -391,6 +391,9 @@ Params:
 ```
 SHELL
 ./box token issue b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v box 10000
+
+Response
+Created Token Address:  b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu
 ```
 
 ## transfer token
@@ -398,13 +401,12 @@ Transfer command transfer token from a managed account to another account.
 
 Params:
 - fromAddr: address of the token owner
-- tokenTxId: transaction id of the transaction in which token was created
-- tokenIdx: output sequence of the transaction output which contains the token information
+- tokenAddr: address of the token
 - toAddr: transfer target account address
 - amount: number of tokens to transfer
 
 ```
-./box --wallet_dir keyfile token transfer b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o ed69b7aaddd55283c782e0bee59e2a0c9abb88ecca5c86845a2203397dbb3079 0  b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v  400
+./box --wallet_dir keyfile token transfer b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu  b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v  400
 ```
 
 
@@ -413,9 +415,8 @@ Get the token balance of an account
 
 Params:
 - address: the address to query about
-- tokenTxId: transaction id of the transaction in which token was created
-- tokenIdx: output sequence of the transaction output which contains the token information
+- tokenAddr: address of the token
 
 ```
-./box token getbalance b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o ed69b7aaddd55283c782e0bee59e2a0c9abb88ecca5c86845a2203397dbb3079 0
+./box token getbalance b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu
 ```
