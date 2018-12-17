@@ -386,11 +386,13 @@ Params:
 - issuer: the address to create the token, and to pay for the mining fee
 - owner: initial owner of the token
 - name: token name
+- symbol: token symbol
 - amount: total supply of the token
+- decimals: decimals of token amount
  
 ```
 SHELL
-./box token issue b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v box 10000
+./box token issue b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v box box-symbol 10000 10
 
 Response
 Created Token Address:  b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu
