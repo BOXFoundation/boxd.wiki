@@ -5,33 +5,84 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Debug Level](#debug-level)
   * [Get Block Height](#getblockheight)
   * [Get Block Hash](#getblockhash)
+  * [Get Block Header](#getblockheader)
   * [Get Block](#getblock)
   * [Validate Address](#validateaddress)
   * [Sign Message](#signmessage)
   * [Get Balance](#getbalance)
+  * [Create Raw Trasaction](#createrowtx)
+  * [Get NetworkId](#getnetworkid)
 * [Wallet Command](#wallet-commands)
   * [New Account](#newaccount)
   * [List Accounts](#listaccounts)
   * [Dump Private Key](#dumpprivkey)
+  * [Import Private Key](#importprivkey)
 * [Transaction Command](#transaction-commands)
   * [Send From](#sendfrom)
+  * [Faucet Claim](#faucetclaim)
+  * [View Transaction Detail](#viewtxdetail)
+  * [View Block Detail](#viewblockdetail)
+* [splitaddr](#splitaddr)
+  * [create](#create)
 * [Token Command](#token-commands)
   * [Issue Token](#issue-token)
   * [Transfer Token](#transfer-token)
   * [Get Token Balance](#get-token-balance)
 
+
+## Endpoint
+Default endpoints:
+
+| URL | Protocol |
+|-------|:------------:|
+ |http://localhost:19190 | HTTP |
+
+## Config
+You can insert configuration files from the command line
+
+>--config="./integration_tests/.devconfig/.box-1.yaml"
+
+###### Example
+```
+./box ctl --config="./integration_tests/.devconfig/.box-1.yaml" getbalance b1n4ffVkctWmXptM6ojVkrA3vsrtyf9nm1e 
+
+```
+
 # control commands
 
 ## debug level
-Sets the debug level of blockchain server, the value of parameter level must be one of the following:  debug|info|warning|error|fatal.
+Sets the debug level of blockchain server.
+
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl debuglevel |
+| HTTP | POST |  /v1/ctl/debuglevel |
+
+###### Parameters
+`level`  the value of parameter level must be one of the following:  debug|info|warning|error|fatal.
+###### returns
+none
+###### Example
+
+
+
 ```
 SHELL
+
 ./box ctl debuglevel info
 
+//response
+success
+```
+
+
+```
 HTTP
+
 http --json localhost:19190/v1/ctl/debuglevel level=info
 
-Response
+//response
 {
     "code": 0,
     "message": "Set debug level: info"
@@ -41,14 +92,33 @@ Response
 
 ## getblockheight
 Getblockheight returns height of current tail block
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl getblockcount |
+| HTTP | POST |  /v1/ctl/getblockheight |
+###### Parameters
+none
+###### returns
+`height`  block height
+###### Example
+
+
 ```
 SHELL
+
 ./box ctl getblockcount
 
+//response
+getblockcount called
+Current Height:  134
+
+```
+
+```
 HTTP
 http post localhost:19190/v1/ctl/getblockheight
 
-Response
+//response
 {
     "code": 0,
     "height": 2227,
@@ -58,14 +128,31 @@ Response
 
 ## getblockhash
 Getblockhash returns block hash of given height
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl getblockhash |
+| HTTP | POST |  /v1/ctl/getblockhash |
+###### Parameters
+`height` the block height
+###### returns
+`height`
+`hash` The hash value corresponding to the block height
+###### Example
 ```
 SHELL
-./box ctl getblockhash 1234
+./box ctl getblockhash 134
 
+//response
+getblockhash called
+Block hash of height 134 is 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
+
+```
+
+```
 HTTP
 http --json localhost:19190/v1/ctl/getblockhash height=1234
 
-Response
+//response
 {
     "code": 0,
     "hash": "347e6f15ae6d495d77a1afe587cd7c35bba6da64d82adee5ada83a08508fbca9",
@@ -74,93 +161,135 @@ Response
 ```
 
 ## getblockheader
-GetBlockHeader returns header info of a block given the block hash
+Return information about the block header
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl getblockheader |
+| HTTP | POST |  /v1/ctl/getblockheader |
+###### Parameters
+`block_hash`  
+###### returns
+`blockinfo`
+###### Example
 ```
 SHELL
-./box ctl getblockheader 347e6f15ae6d495d77a1afe587cd7c35bba6da64d82adee5ada83a08508fbca9
 
-Response
+./box ctl getblockheader 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
+
+//response
+
+getblockheader called
+Block Header of hash 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a is
 BlockHeader
 Version:	0
-PrevBlockHash:	a087a08f934d1626641c6e17fda55bb6e84cd882c8473d5b60364dad4360016c
-TxsRoot:	5050e6dfd4af4c8edecb0b3780e5ae0f301854fdaec405e8da4b2784446bbf81
-TimeStamp:	1540009215716062000
+PrevBlockHash:	1549bf3d5dcdbf5960abcbfde69216846d3962a0ee8b3486b0392490e0d3c89d
+TxsRoot:	69f3acbd7790109ecdaf4bc8b817f3d0c4b36d25515cbf66ee3133ddd61080f1
+TimeStamp:	1554107582
 Magic:	0
-ConsensusRoot:	0000000000000000000000000000000000000000000000000000000000000000
+PeriodHash:	0000000000000000000000000000000000000000000000000000000000000000
+CandidatesHash:	56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d
 
+```
+
+```
 HTTP
-http POST http://localhost:19190/v1/ctl/getblockheader block_hash=5d43c0296bcab99250388ed54e5bc55b8b3296efaecf7355764a6c0484d80cc5
-  
-Response
+
+http POST http://localhost:19190/v1/ctl/getblockheader block_hash=347e6f15ae6d495d77a1afe587cd7c35bba6da64d82adee5ada83a08508fbca9
+
+//response
 {
     "code": 0,
-    "message": "ok",
     "header": {
-        "version": 0,
-        "prev_block_hash": "zfmbIvzstry8AqStT5bJlw/vWuc/9MsO2W9dk2iftjE=",
-        "txs_root": "CAxiuWQkka2Wnbj1DTP8hXRvwYWRRJ//dSfKH6CwWfo=",
-        "time_stamp": "1542611660",
+        "candidates_hash": "Xfbg4nYTWdMKgnUFjimfzAOBU0VF9Vz0PkGYP11MlFY=",
         "magic": 0,
         "period_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-        "candidates_hash": "Xfbg4nYTWdMKgnUFjimfzAOBU0VF9Vz0PkGYP11MlFY="
-    }
-} 
+        "prev_block_hash": "ncjT4JAkObCGNIvuoGI5bYQWkub9y6tgWb/NXT2/SRU=",
+        "time_stamp": "1554107582",
+        "txs_root": "8YAQ1t0zMe5mv1xRJW2zxNDzF7jIS6/NnhCQd72s82k=",
+        "version": 0
+    },
+    "message": "ok"
+}
 ```
 
 ## getblock
-GetBlock returns block info given a block hash
+Returns a block information corresponding to the input hash value
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl getblock |
+| HTTP | POST |  /v1/ctl/getblock |
+###### Parameters
+`block_hash`  
+###### returns
+`blockinfo`
+###### Example
 ```
 SHELL
-./box ctl getblock  347e6f15ae6d495d77a1afe587cd7c35bba6da64d82adee5ada83a08508fbca9
+./box ctl getblock 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
 
-Response
+//response
+
+getblock called
+Block info of hash 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a is
 Block
-Hash:	347e6f15ae6d495d77a1afe587cd7c35bba6da64d82adee5ada83a08508fbca9
+Hash:	922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
 Header:	BlockHeader
 --Version:	0
---PrevBlockHash:	a087a08f934d1626641c6e17fda55bb6e84cd882c8473d5b60364dad4360016c
---TxsRoot:	5050e6dfd4af4c8edecb0b3780e5ae0f301854fdaec405e8da4b2784446bbf81
---TimeStamp:	1540009215716062000
+--PrevBlockHash:	1549bf3d5dcdbf5960abcbfde69216846d3962a0ee8b3486b0392490e0d3c89d
+--TxsRoot:	69f3acbd7790109ecdaf4bc8b817f3d0c4b36d25515cbf66ee3133ddd61080f1
+--TimeStamp:	1554107582
 --Magic:	0
---ConsensusRoot:	0000000000000000000000000000000000000000000000000000000000000000
+--PeriodHash:	0000000000000000000000000000000000000000000000000000000000000000
+--CandidatesHash:	56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d
 Txs:	Array
 --0	:Transaction
---Hash:	5050e6dfd4af4c8edecb0b3780e5ae0f301854fdaec405e8da4b2784446bbf81
 --Version:	1
 --Vin:	Array
 ----0	:TxIn
 ----PrevOutPoint:	OutPoint
 ------Hash:	0000000000000000000000000000000000000000000000000000000000000000
 ------Index:	4294967295
-----ScriptSig:	0x3032643230343030
+----ScriptSig:	0x303138363030
 ----Sequence:	4294967295
 --Vout:	Array
 ----0	:TxOut
 ----Value:	5000000000
-----ScriptPubKey:	0x3531
+----ScriptPubKey:	0x3736613931346365383630353637383665333431353533306638636337333966623431346138373433356234623638386163
+--Data:	Nil
 --Magic:	0
 --LockTime:	0
-Height:	1234
+Signature:	0x32306164663863626132386465323462383835393730613865333236376532363437383431333063336362633638396437663531633935323535653735663238353531626536346136663930366664386365323361326135626663373064343436303039343865373761653432363061363635653738323338323464313964313635
+IrreversibleInfo:	Nil
+Height:	134
 
+```
+```
 HTTP
-http POST http://localhost:19190/v1/ctl/getblock block_hash=5d43c0296bcab99250388ed54e5bc55b8b3296efaecf7355764a6c0484d80cc5
-  
-Response
+
+//request
+http post http://localhost:19190/v1/ctl/getblock block_hash=64666e3537d5b0da5234334848ec53fc15dbe9dec6b5653afb9a13f2814ad280
+
+//response
+
 {
-    "code": 0,
-    "message": "ok",
     "block": {
         "header": {
-            "version": 0,
-            "prev_block_hash": "zfmbIvzstry8AqStT5bJlw/vWuc/9MsO2W9dk2iftjE=",
-            "txs_root": "CAxiuWQkka2Wnbj1DTP8hXRvwYWRRJ//dSfKH6CwWfo=",
-            "time_stamp": "1542611660",
+            "candidates_hash": "Xfbg4nYTWdMKgnUFjimfzAOBU0VF9Vz0PkGYP11MlFY=",
             "magic": 0,
             "period_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "candidates_hash": "Xfbg4nYTWdMKgnUFjimfzAOBU0VF9Vz0PkGYP11MlFY="
+            "prev_block_hash": "ZveiKOQy3jl80Q33PqsrJ7xMQNX3SfVLzAb1Ij/agu8=",
+            "time_stamp": "1553249313",
+            "txs_root": "AMNXKyqsEg8k4WOuDjbeJQv8/u2D2SAUKECP0s8lDis=",
+            "version": 0
         },
+        "height": 1234,
+        "irreversible_info": null,
+        "signature": "IDebxMdzUhvw4cu6F4ZsDz4dIXV1ecZITw6NSmfxxrRBD+tO8uB3m6C/Z8FxSoYH/vJV158wwZcyL6gHKTkA6uM=",
         "txs": [
             {
+                "data": null,
+                "lock_time": "0",
+                "magic": 0,
                 "version": 1,
                 "vin": [
                     {
@@ -168,81 +297,149 @@ Response
                             "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
                             "index": 4294967295
                         },
-                        "script_sig": "AQcA",
+                        "script_sig": "AgTSAA==",
                         "sequence": 4294967295
                     }
                 ],
                 "vout": [
                     {
-                        "value": "5000000000",
-                        "script_pub_key": "dqkUPogh+hsPn+9arz4btYeb82dywliIrA=="
+                        "script_pub_key": "dqkUzoYFZ4bjQVUw+Mxzn7QUqHQ1tLaIrA==",
+                        "value": "5000000000"
                     }
-                ],
-                "data": null,
-                "magic": 0,
-                "lock_time": "0"
+                ]
             }
-        ],
-        "height": 7,
-        "signature": "IFbhFK0ZrA2n3ouhPa6UvPJyQ5OoIOvfU6oDgP/ZYJbTRBOOXBVxRpcUVvvGjYvN1UsHyRCKttXVERNNK6dX3u4="
-    }
-}
-```
-
-## validateaddress
-Validate address checks if the given address is valid
-```
-SHELL
-./box ctl validateaddress b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm
-
-Response
-b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm  is a valid address
-```
-
-## signmessage
-Sign a message digest of 32 bytes using managed accounts
-```
-SHELL
-./box ctl signmessage 01b7215f1d73ed85bf031fa15d44aa75abaa0a37112233445566778899001122 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
-
-Response
-Signature:  304502210096ed85e89890ac6f636b84340981f69681ddb8f9f7c09d99e09d24dd1346aeaa0220063f3614d1a77c9ac8be26075b2d6ba72f7bb8a376d46676eb8a2ef2768c0630
-
-```
-
-## getbalance
-Get the balance of an address
-```
-SHELL
-./box ctl getbalance b1YWCWFBegTKdZWwxm8eJERLPMotfaRczhS
-
-HTTP
-echo '{
-        "addrs": ["b1fRtRnKF4qhQG7bSwqbgR2BMw9VfM2XpT4"]
-}' |  \
-  http POST http://localhost:19190/v1/tx/getbalance
-
-Response
-{
-    "balances": {
-        "b1fRtRnKF4qhQG7bSwqbgR2BMw9VfM2XpT4": "320000000000"
+        ]
     },
     "code": 0,
     "message": "ok"
 }
 
 ```
+## validateaddress
+Verify that the entered wallet address is valid
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl validateaddress  | 
+###### Parameters
+`address`  
+###### returns
+`true or false`
+###### Example
+
+```
+
+./box ctl validateaddress b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm
+
+//response
+
+b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm  is a valid address
+```
+
+## signmessage
+Sign a message digest of 32 bytes using managed accounts
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl signmessage |
+###### Parameters
+`message`
+`address`  
+###### returns
+`signature`
+###### Example
+```
+eg: ./box ctl signmessage 01b7215f1d73ed85bf031fa15d44aa75abaa0a37112233445566778899001122 b1Z83fMhGd7dVGkBw5yXA9jj3yrwRRmehUf
+
+//response
+
+Signature:  304502210096ed85e89890ac6f636b84340981f69681ddb8f9f7c09d99e09d24dd1346aeaa0220063f3614d1a77c9ac8be26075b2d6ba72f7bb8a376d46676eb8a2ef2768c0630
+
+```
+
+## getbalance
+Get the balance of an address
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl getbalance |
+| HTTP | POST |  /v1/tx/getbalance |
+###### Parameters
+`wallet address`  
+###### returns
+`amount`
+###### Example
+```
+SHELL
+./box ctl getbalance b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz
+
+//response
+b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz: 99999800
+
+```
+
+
+
+```
+HTTP
+
+echo '{"addrs":["b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz"] }'|  http post http://localhost:19190/v1/tx/getbalance
+
+//response
+{
+    "balances": [
+        "999949805"
+    ],
+    "code": 0,
+    "message": "ok"
+}
+
+```
+## getnetworkid
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| HTTP | POST |  /v1/ctl/getnetwork |
+###### Parameters
+`id` 
+`literal` 
+###### returns
+`networkid`
+###### Example
+```
+http post http://localhost:19190/v1/ctl/getnetwork id=1234 literal=sadasc
+
+RESPONSE
+
+{
+    "id": 299792458,
+    "literal": "Mainnet"
+}
+
+```
+
+
+
+
+
+
 
 # Wallet Commands
 
 ## newaccount
 New account command creates a new pair of secp256k1 key and store it in a new keystore file. The keystore file is in the wallet folder which is specified by tag "wallet_dir", and the default path of the folder is $USER_HOME/.box_keystore. 
 
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  |  wallet newaccount |
+###### Parameters
+none 
+###### returns
+none
+###### Example
+
 ```
-SHELL
 ./box wallet newaccount
 
-Response
+//response
 Please Input Your Passphrase
 Created new account: fd4b3ab8da1e735c759896a2beed54fbbd0de48d
 Address:b1ru6jrkmK1K7yk8AUrfTYoPGv1Nwnj4KNQ
@@ -250,11 +447,21 @@ Address:b1ru6jrkmK1K7yk8AUrfTYoPGv1Nwnj4KNQ
 
 ## listaccounts
 List accounts command prints all the valid accounts in the keystore folder.
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | wallet listaccounts|
+###### Parameters
+none 
+###### returns
+none
+###### Example
+
+
 ```
-SHELL
 ./box wallet listaccounts
 
-Response
+//response
 Managed Accounts:
 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
 338435f54a5d3854750f5a9dbadfdd3f12f419ec
@@ -263,14 +470,130 @@ Managed Accounts:
 ## dumpprivkey
 Dumpprivkey command dumps the private key of an account in hex string format
 
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | wallet dumpprivkey|
+###### Parameters
+`wallet address`
+###### returns
+`private key`
+###### Example
+
 ```
-SHELL
 ./box wallet dumpprivkey 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
 
-Response
+//response
 Please Input Your Passphrase
 Address: 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
 Private Key: 997b4c62e8a876b80xxx6efadb8c8e5fxxxc9a2d0b75a49f1ce791a8ac9de22f
+```
+
+
+
+
+## importprivkey
+Import a private key from other wallets
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | wallet importprivkey|
+###### Parameters
+private key
+###### returns
+none
+###### Example
+```
+./box wallet importprivkey bb8e90f95d7f96b6e8a03c5d8be4de100af5f52e2228e8defbe12dbbf9be828f
+```
+# Split Address Commands
+Split address subcommand
+## create 
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | splitaddr create|
+| HTTP | POST |v1/tx/makeunsignedtx/splitaddr|
+###### Parameters
+`address`
+`weight`
+###### returns
+`split address`
+`transaction info`
+###### Example
+```
+SHELL
+./box splitaddr create b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz b1po5j2EXGrMP8XuiYrFHqhK9ZYxyHN5Bye 1 b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ 2
+
+//response
+
+splitaddr create called
+Please Input Your Passphrase
+SplitAddr generated: b2TTE1EDPMBZP5NzPJQosij8uzZ9Vxt5EGm
+Tx Hash:  b756aa1441a5d2e9678febcdccf14710c8308d12ea7ff320c0c7a2ffb90404aa
+Transaction
+Version:	0
+Vin:	Array
+--0	:TxIn
+--PrevOutPoint:	OutPoint
+----Hash:	00a4b19348dc580b2cffd6bdf0a3adb8e9b3fb46e9db7f9d7711d7321ff76a3b
+----Index:	1
+--ScriptSig:	0x3437333034353032323130306161373630666463336139373562333631393262303566313730323136653331633131653066383666353162363331346566313331313731333161333139303030323230316234613862343738636238313433383366316535353434353761303338326630326331623965613139663231623538373838633236663661626539356361373231303266333261613166666561326633313739343934393734376238363535373934613666616331663235313763316531643934626364376465386135656230333466
+--Sequence:	0
+Vout:	Array
+--0	:TxOut
+--Value:	0
+--ScriptPubKey:	0x36613134373835326531396538363831386165393262386361626238303734326663303837656638343836333134653633376132396638343830643039313436346465303033663965306161326463326534643765613031303131343161383137663364363638633339633530393636616564353464653333303230336531653530303030313032
+--1	:TxOut
+--Value:	99999790
+--ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
+Data:	Nil
+Magic:	0
+LockTime:	0
+
+
+```
+
+
+```
+HTTP
+
+http --json localhost:19190/v1/tx/makeunsignedtx/splitaddr from=b1po5j2EXGrMP8XuiYrFHqhK9ZYxyHN5Bye addrs[0]=b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN weights[0]=1 addrs[1]=b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ weights[1]=2 fee=2
+
+
+//response
+{
+    "code": 0,
+    "message": "success",
+    "rawMsgs": [
+        "Ej8KIgog1kYRkS9d+JreE9b0MJDVf4Uj+1AaDMlWPPkBxdEICUoSGXapFOY3op+EgNCRRk3gA/ngqi3C5NfqiKwaGBIWahS0cqJm0L2JwTcGpBMsz7FvfDufyxohCP6T69wDEhl2qRTmN6KfhIDQkUZN4AP54KotwuTX6ois"
+    ],
+    "splitAddr": "b2Yw8aymEZMDPgnooq2QxV3Qpt7z2LKhXhM",
+    "tx": {
+        "data": null,
+        "lock_time": "0",
+        "magic": 0,
+        "version": 0,
+        "vin": [
+            {
+                "prev_out_point": {
+                    "hash": "1kYRkS9d+JreE9b0MJDVf4Uj+1AaDMlWPPkBxdEICUo=",
+                    "index": 0
+                },
+                "script_sig": null,
+                "sequence": 0
+            }
+        ],
+        "vout": [
+            {
+                "script_pub_key": "ahS0cqJm0L2JwTcGpBMsz7FvfDufyw==",
+                "value": "0"
+            },
+            {
+                "script_pub_key": "dqkU5jein4SA0JFGTeAD+eCqLcLk1+qIrA==",
+                "value": "999999998"
+            }
+        ]
+    }
+}
 ```
 
 # Transaction Commands
@@ -281,30 +604,210 @@ Sendfrom function sends an amount of box from a managed account to another accou
 2. Generate a transaction using part of the utxos and input params
 3. Unlock the managed account and sign the transaction
 
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | tx sendfrom|
+
+###### Parameters
+`from address`
+`to address`
+`amount`
+###### returns
+`transaction info`
+###### Example
 ```
 SHELL
-./box tx sendfrom b1bchzCDdLyzWx1nKm1v4YAoY9ibTx5t2sb b1ru6jrkmK1K7yk8AUrfTYoPGv1Nwnj4KNQ 50000
+
+./box tx sendfrom b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN 50000
+
+//response
+
+Tx Hash: 91a3f13a229e206b9c2f7bb1fdb925f89037fd6eeb502e9164bd6e1a2557eaca
+Transaction
+Version:	0
+Vin:	Array
+--0	:TxIn
+--PrevOutPoint:	OutPoint
+----Hash:	45f8a2f50453ef10d64beec9e398220aedb0c6d84291d7c0eb758f9375cdeca3
+----Index:	0
+--ScriptSig:	0x3437333034353032323130306432623761383037386532373139663330336435636636393664653362643034336338363662613534653861366338616566616335323039323062396532346130323230323938346337373834663066366634376432373566633536613831663065373832326335333033353636376532623037316538353635393831626263316665643231303266333261613166666561326633313739343934393734376238363535373934613666616331663235313763316531643934626364376465386135656230333466
+--Sequence:	0
+Vout:	Array
+--0	:TxOut
+--Value:	50000
+--ScriptPubKey:	0x3736613931343035363966386262656135366431396563333861613466646665636261316366633664623463393238386163
+--1	:TxOut
+--Value:	999949995
+--ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
+Data:	Nil
+Magic:	0
+LockTime:	0
+23deMacBook-Pro:boxd mac$ ./box ctl getbalance b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN
+b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN: 50000
 ```
+
+## faucetclaim
+
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| HTTP |  | tx sendfrom|
+
+```
+HTTP
+
+echo '{"addr":"  [address]  ","amount": [amount] }' | http POST  http://localhost:19190/v1/faucet/claim
+
+eg: echo '{"addr":"b1nYPEQWC34ca2XBBD9moV4FFMJz95inY24","amount":10}' | http POST  http://localhost:19190/v1/faucet/claim
+
+
+RESPONSE
+{
+    "code": 0,
+    "hash": "b365f282520a53717665fcfb32fc8db549961447b90e40f919107a1b6d8aa48f",
+    "message": "success"
+}
+```
+
+## viewtxdetail
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| HTTP | POST |  /v1/tx/detail |
+###### Parameters
+`transaction hash` 
+###### returns
+`transaction info`
+###### Example
+
+
+```
+HTTP
+
+echo '{"hash":"4b71b2066ba8fc53b2f3685ab990d3f96f94609061d10eb107bcdc74c8f51923"}' | http POST http://127.0.0.1:19190/v1/tx/detail
+
+//response
+{
+    "block_height": 6000,
+    "block_time": "1553569920",
+    "code": 0,
+    "detail": {
+        "hash": "4b71b2066ba8fc53b2f3685ab990d3f96f94609061d10eb107bcdc74c8f51923",
+        "vin": [
+            {
+                "prev_out_detail": null,
+                "prev_out_point": "",
+                "script_sig": "",
+                "sequence": 0
+            }
+        ],
+        "vout": [
+            {
+                "addr": "b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o",
+                "script_disasm": "OP_DUP OP_HASH160 ce86056786e3415530f8cc739fb414a87435b4b6 OP_EQUALVERIFY OP_CHECKSIG",
+                "script_pub_key": "76a914ce86056786e3415530f8cc739fb414a87435b4b688ac",
+                "type": "pay_to_pubkey_hash",
+                "value": "5000000000"
+            }
+        ]
+    },
+    "message": "",
+    "status": "onchain",
+    "version": 1
+}
+```
+
+
+## viewblockdetail
+| Protocol | Method | API |
+|----------|--------|-----|
+| HTTP | POST |  /v1/block/detail |
+###### Parameters
+`block hash` 
+###### returns
+`block info`
+###### Example
+
+
+
+```
+HTTP
+
+echo '{"hash":"e6ed34a5e335360b09cff34571ceba03fa364bc172601000e93d050a1e29f617"}' | http POST localhost:19190/v1/block/detail
+
+//response
+{
+    "code": 0,
+    "detail": {
+        "coin_base": "b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o",
+        "confirmed": false,
+        "hash": "e6ed34a5e335360b09cff34571ceba03fa364bc172601000e93d050a1e29f617",
+        "height": 6000,
+        "prev_block_hash": "89392df1271930828aee27e00d0b1301f9e88d908a27a75ea88da10dd7409bc9",
+        "signature": "1f9ef7d43099563de3456fddf375414f0bbab88a6324e886936a97f0984dd1547b7a11b50769eb5a466940a5bf70af281b78c5c64666d5607bc1c4b565e5022dca",
+        "size": 310,
+        "time_stamp": "1553569920",
+        "txs": [
+            {
+                "hash": "4b71b2066ba8fc53b2f3685ab990d3f96f94609061d10eb107bcdc74c8f51923",
+                "vin": [
+                    {
+                        "prev_out_detail": null,
+                        "prev_out_point": "",
+                        "script_sig": "",
+                        "sequence": 0
+                    }
+                ],
+                "vout": [
+                    {
+                        "addr": "b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o",
+                        "script_disasm": "OP_DUP OP_HASH160 ce86056786e3415530f8cc739fb414a87435b4b6 OP_EQUALVERIFY OP_CHECKSIG",
+                        "script_pub_key": "76a914ce86056786e3415530f8cc739fb414a87435b4b688ac",
+                        "type": "pay_to_pubkey_hash",
+                        "value": "5000000000"
+                    }
+                ]
+            }
+        ],
+        "version": 0
+    },
+    "message": ""
+}
+
+```
+
+
 
 # Token Commands
 
 ## issue token
 "Issue" command creates a new token with a certain name and total amount.
 
-Params:
-- issuer: the address to create the token, and to pay for the mining fee
-- owner: initial owner of the token
-- name: token name
-- symbol: token symbol
-- amount: total supply of the token
-- decimals: decimals of token amount
- 
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  |  token issue |
+###### Parameters
+`issuer` the address to create the token, and to pay for the mining fee
+`owner`initial owner of the token
+`name`token name
+`symbol`token symbol
+`amount`total supply of the token
+`decimals`decimals of token amount
+
+###### returns
+`token address`
+###### Example
+
+
+
+
 ```
 SHELL
-./box token issue b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v box box-symbol 10000 10
+./box token issue b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz box box-symbol 10000 10
 
-Response
-Created Token Address:  b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu
+//response
+
+Created Token Address:  6DXwtJyfvK5eeo2UrnvuUXm6bvv2k1fc75aBRojFhucdTQ8KgLP
 ```
 
 ## transfer token
@@ -316,7 +819,20 @@ Params:
 - toAddr: transfer target account address
 - amount: number of tokens to transfer
 
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  |  token transfer |
+###### Parameters
+`fromAddr`address of the token owner
+`tokenAddr`address of the token
+`toAddr`transfer target account address
+`amount`number of tokens to transfer
+###### returns
+`transaction hash`
+###### Example
 ```
+SHELL
+
 ./box --wallet_dir keyfile token transfer b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu  b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v  400
 ```
 
@@ -324,10 +840,25 @@ Params:
 ## get token balance
 Get the token balance of an account
 
-Params:
-- address: the address to query about
-- tokenAddr: address of the token
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  |  token transfer |
+###### Parameters
+`address`the address to query about
+`tokenAddr`address of the token
+
+###### returns
+`address`
+`amount`
+###### Example
+
+
+
 
 ```
+SHELL
+
 ./box token getbalance b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu
 ```
+
+ 
