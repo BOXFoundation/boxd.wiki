@@ -12,6 +12,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Get Balance](#getbalance)
   * [Create Raw Trasaction](#createrowtx)
   * [Get NetworkId](#getnetworkid)
+  * [Get Raw Transaction](#getrawtx)
 * [Wallet Command](#wallet-commands)
   * [New Account](#newaccount)
   * [List Accounts](#listaccounts)
@@ -416,9 +417,43 @@ RESPONSE
 
 ```
 
+## getrawtx
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  |  ctl getrawtx |
+###### Parameters
+`txhash`
+###### returns
+`txinfo`
+###### Example
 
+```
+./box ctl getrawtx 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28
 
+//response
 
+getrawtx called
+Transaction
+Version:	0
+Vin:	Array
+--0	:TxIn
+--PrevOutPoint:	OutPoint
+----Hash:	00273c0ea5c46499fba864befc622030059b6f9d38753e4f8067a3e946146e6d
+----Index:	0
+--ScriptSig:	0x343633303434303232303661636462343438356239386365366566326435373532333539643934333865646639323764376162623632323032323862303933303965366336336638376330323230346265326636363961653462373834623464356364343466346431373330353161626632353533356634343065363836353735306430373035393038326635383231303337666663636333663261623061613436393066353037643130353535326165346533333834303636313563616463376437643938616264373133666437313061
+--Sequence:	0
+Vout:	Array
+--0	:TxOut
+--Value:	100000000
+--ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
+--1	:TxOut
+--Value:	4899999000
+--ScriptPubKey:	0x3736613931346365383630353637383665333431353533306638636337333966623431346138373433356234623638386163
+Data:	Nil
+Magic:	0
+LockTime:	0
+
+```
 
 
 
@@ -645,6 +680,9 @@ LockTime:	0
 23deMacBook-Pro:boxd mac$ ./box ctl getbalance b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN
 b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN: 50000
 ```
+## make
+
+
 
 ## faucetclaim
 
@@ -842,23 +880,20 @@ Get the token balance of an account
 
 | Protocol | Method | API |
 |----------|--------|-----|
-| SHELL |  |  token transfer |
+| HTTP |  POST |  /v1/tx/gettokenbalance |
 ###### Parameters
-`address`the address to query about
-`tokenAddr`address of the token
+`token address`
+`token hash`
+`token index`
 
 ###### returns
-`address`
-`amount`
+`balance`
 ###### Example
-
-
-
-
 ```
-SHELL
+HTTP
 
-./box token getbalance b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu
+echo '{"addr":["6YKdG2aRZdpHBktxTE2ka37CH29P5CKy5XTBY3PYWknLUczpK7M"],"token_hash":"b365f282520a53717665fcfb32fc8db549961447b90e40f919107a1b6d8aa48f","token_index":1}'| http post localhost:19190/v1/tx/gettokenbalance
+
 ```
 
  
