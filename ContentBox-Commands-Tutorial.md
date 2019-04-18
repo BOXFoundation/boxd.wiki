@@ -10,17 +10,21 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Validate Address](#validateaddress)
   * [Sign Message](#signmessage)
   * [Get Balance](#getbalance)
-  * [Create Raw Trasaction](#createrowtx)
+  * [Create Raw Trasaction](#createrawtx)
+  * [Decode Raw Transaction](#decoderawtx)
   * [Get NetworkId](#getnetworkid)
   * [Get Raw Transaction](#getrawtx)
 * [Wallet Command](#wallet-commands)
   * [New Account](#newaccount)
   * [List Accounts](#listaccounts)
+  * [Get Wallet Info](#getwalletinfo)
+  * [Dump Wallet](#dumpwallet)
   * [Dump Private Key](#dumpprivkey)
   * [Import Private Key](#importprivkey)
 * [Transaction Command](#transaction-commands)
   * [Send From](#sendfrom)
   * [Faucet Claim](#faucetclaim)
+  * [Fetch Utxo](#fetchutxo)
   * [View Transaction Detail](#viewtxdetail)
   * [View Block Detail](#viewblockdetail)
 * [splitaddr](#splitaddr)
@@ -394,6 +398,74 @@ echo '{"addrs":["b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz"] }'|  http post http://loc
 }
 
 ```
+
+## createrawtx
+ Create a raw transaction
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  |  ctl createrawtx |
+###### Parameters
+`from` Original sending address
+`txid` The hash of the transaction, separated by a comma
+`vout` Transaction corresponding index, same amount as txid
+`to`  Send address
+`amount` The amount of each address corresponding to the amount sent
+###### returns
+`txstring` Serialized string of unsigned transactions
+###### Example
+```
+./box ctl createrawtx b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28 1 b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ,b1nYPEQWC34ca2XBBD9moV4FFMJz95inY24 90,30
+
+RESPONSE
+createRawTx called
+12260a240a2028ac97d5c3e96d9e583e26d7cd42a200e4062f8a7d7e20e58022ff08803edf6510011a1d085a121976a9141a817f3d668c39c50966aed54de330203e1e500088ac1a1d081e121976a914cd7fc20f160f110845359caed7a986ab4bbe266c88ac
+
+```
+
+
+## decoderawtx
+Convert the bytecode of the transaction to the transaction details
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl decoderawtx |
+###### Parameters
+`txstring` Serialized string of unsigned transactions
+###### returns
+`txdetail` Deserialized transaction details
+###### Example
+```
+./box ctl decoderawtx 12260a240a2028ac97d5c3e96d9e583e26d7cd42a200e4062f8a7d7e20e58022ff08803edf6510011a1d085a121976a9141a817f3d668c39c50966aed54de330203e1e500088ac1a1d081e121976a914cd7fc20f160f110845359caed7a986ab4bbe266c88ac
+
+RESPONSE
+
+decoderawtx called
+Transaction
+Version:	0
+Vin:	Array
+--0	:TxIn
+--PrevOutPoint:	OutPoint
+----Hash:	65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28
+----Index:	1
+--ScriptSig:	Array
+--Sequence:	0
+Vout:	Array
+--0	:TxOut
+--Value:	90
+--ScriptPubKey:	0x3736613931343161383137663364363638633339633530393636616564353464653333303230336531653530303038386163
+--1	:TxOut
+--Value:	30
+--ScriptPubKey:	0x3736613931346364376663323066313630663131303834353335396361656437613938366162346262653236366338386163
+Data:	Nil
+Magic:	0
+LockTime:	0
+
+```
+
+
+
+
+
+
 ## getnetworkid
 
 | Protocol | Method | API |
@@ -501,6 +573,46 @@ Managed Accounts:
 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
 338435f54a5d3854750f5a9dbadfdd3f12f419ec
 ```
+## getwalletinfo
+List accounts command prints all the valid accounts in the keystore folder.
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | wallet listaccounts|
+###### Parameters
+none 
+###### returns
+none
+###### Example
+
+
+```
+./box wallet listaccounts
+
+//response
+Managed Accounts:
+01b7215f1d73ed85bf031fa15d44aa75abaa0a37
+338435f54a5d3854750f5a9dbadfdd3f12f419ec
+```
+## dumpwallet
+Dump wallet to a file，The file is stored in the root directory of boxd.
+ 
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | wallet dumpwallet|
+###### Parameters
+`file name` The format of the file must be .txt
+###### returns
+`info` Return the exported information
+###### Example
+```
+./box wallet dumpwallet a.txt
+
+//response
+All wallets are dumped. 1 successful 10 failed
+```
+
+
 
 ## dumpprivkey
 Dumpprivkey command dumps the private key of an account in hex string format
@@ -680,9 +792,51 @@ LockTime:	0
 23deMacBook-Pro:boxd mac$ ./box ctl getbalance b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN
 b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN: 50000
 ```
-## make
+
+## fetchutxos
 
 
+| Protocol | Method | API |
+|----------|--------|-----|
+| HTTP | v1/tx/fetchutxos |
+
+###### Parameters
+`adddr`
+`amount`
+`token_hash`
+`token_index`
+###### returns
+`utxos`
+###### Example
+```
+HTTP
+
+echo '{"addr":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","amount":10,"token_hash":"","token_index":1}'| http post localhost:19190/v1/tx/fetchutxos
+
+
+RESPONSE
+
+{
+    "code": 0,
+    "message": "ok",
+    "utxos": [
+        {
+            "block_height": 9097,
+            "is_coinbase": false,
+            "is_spent": false,
+            "out_point": {
+                "hash": "4JOA0prUaV7A1ji5vHCEaWF73wOYYXBaWMHrvC2h9o0=",
+                "index": 1
+            },
+            "tx_out": {
+                "script_pub_key": "dqkUMa1NVlHigNALpLLsPZWI6eeCdZiIrA==",
+                "value": "449895"
+            }
+        }
+    ]
+}
+
+```
 
 ## faucetclaim
 
@@ -690,6 +844,14 @@ b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN: 50000
 | Protocol | Method | API |
 |----------|--------|-----|
 | HTTP |  | tx sendfrom|
+
+###### Parameters
+`addr`
+`amount`
+###### returns
+`tx hash`
+###### Example
+
 
 ```
 HTTP
@@ -706,6 +868,8 @@ RESPONSE
     "message": "success"
 }
 ```
+
+
 
 ## viewtxdetail
 
@@ -830,7 +994,7 @@ echo '{"hash":"e6ed34a5e335360b09cff34571ceba03fa364bc172601000e93d050a1e29f617"
 `name`token name
 `symbol`token symbol
 `amount`total supply of the token
-`decimals`decimals of token amount
+`decimals`decimals of token amount，decimals must be less than 8
 
 ###### returns
 `token address`
