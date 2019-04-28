@@ -11,6 +11,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Sign Message](#signmessage)
   * [Get Balance](#getbalance)
   * [Create Raw Trasaction](#createrawtx)
+  * [Send Raw Transaction](#sendrawtx)
   * [Decode Raw Transaction](#decoderawtx)
   * [Get NetworkId](#getnetworkid)
   * [Get Raw Transaction](#getrawtx)
@@ -419,6 +420,34 @@ echo '{"addrs":["b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz"] }'|  http post http://loc
 RESPONSE
 createRawTx called
 12260a240a2028ac97d5c3e96d9e583e26d7cd42a200e4062f8a7d7e20e58022ff08803edf6510011a1d085a121976a9141a817f3d668c39c50966aed54de330203e1e500088ac1a1d081e121976a914cd7fc20f160f110845359caed7a986ab4bbe266c88ac
+
+```
+
+## sendrawtx
+ Send a raw transaction with a hex data string
+| Protocol | Method | API |
+|----------|--------|-----|
+|   SHELL|       |     ctl sendrawtx      |
+| HTTP | POST |  /v1/tx/sendrawtransaction |
+
+###### Parameters
+`tx` a string containing the transaction information in hexadecimal description
+###### returns
+`txhash` The hash of the transaction
+###### Example
+```
+HTTP
+
+echo '{"tx":"1291010a240a20fb0905a592bc10702eae7045b2fff1b7bedd9283006575c423e94c41fb0690a710011269463044022001bc88943d5fabfc2e70a241a82c345d04983e4c0802090c5b6432f62e901e74022026467e02d17fd7cef5117ca0d9755eb6b87ee578eed4bcf41cfd62119e83a1042102f32aa1ffea2f31794949747b8655794a6fac1f2517c1e1d94bcd7de8a5eb034f1a1d0855121976a9140569f8bbea56d19ec38aa4fdfecba1cfc6db4c9288ac1a1f08e8ac15121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac"}' | http post localhost:19190/v1/tx/sendrawtransaction
+
+RESPONSE
+
+{
+    "code": 0,
+    "hash": "e3ae5d03582f6c92ab209f6e8ef796a20607b2e0b8d737b049a66c3769d9dd69",
+    "message": "success"
+}
+
 
 ```
 
