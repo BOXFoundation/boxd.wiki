@@ -10,11 +10,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Validate Address](#validateaddress)
   * [Sign Message](#signmessage)
   * [Get Balance](#getbalance)
-  * [Create Raw Trasaction](#createrawtx)
-  * [Send Raw Transaction](#sendrawtx)
-  * [Decode Raw Transaction](#decoderawtx)
   * [Get NetworkId](#getnetworkid)
-  * [Get Raw Transaction](#getrawtx)
 * [Wallet Command](#wallet-commands)
   * [New Account](#newaccount)
   * [List Accounts](#listaccounts)
@@ -23,9 +19,12 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Dump Private Key](#dumpprivkey)
   * [Import Private Key](#importprivkey)
 * [Transaction Command](#transaction-commands)
+  * [Create Raw Trasaction](#createrawtx)
+  * [Send Raw Transaction](#sendrawtx)
+  * [Get Raw Transaction](#getrawtx)
+  * [Decode Raw Transaction](#decoderawtx)
   * [Send From](#sendfrom)
-  * [Faucet Claim](#faucetclaim)
-  * [Fetch Utxo](#fetchutxo)
+  * [Fetch Utxo](#fetchutxos)
   * [View Transaction Detail](#viewtxdetail)
   * [View Block Detail](#viewblockdetail)
 * [splitaddr](#splitaddr)
@@ -400,97 +399,6 @@ echo '{"addrs":["b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz"] }'|  http post http://loc
 
 ```
 
-## createrawtx
- Create a raw transaction
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  ctl createrawtx |
-###### Parameters
-`from` Original sending address
-`txid` The hash of the transaction, separated by a comma
-`vout` Transaction corresponding index, same amount as txid
-`to`  Send address
-`amount` The amount of each address corresponding to the amount sent
-###### returns
-`txstring` Serialized string of unsigned transactions
-###### Example
-```
-./box ctl createrawtx b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28 1 b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ,b1nYPEQWC34ca2XBBD9moV4FFMJz95inY24 90,30
-
-RESPONSE
-createRawTx called
-12260a240a2028ac97d5c3e96d9e583e26d7cd42a200e4062f8a7d7e20e58022ff08803edf6510011a1d085a121976a9141a817f3d668c39c50966aed54de330203e1e500088ac1a1d081e121976a914cd7fc20f160f110845359caed7a986ab4bbe266c88ac
-
-```
-
-## sendrawtx
- Send a raw transaction with a hex data string
-| Protocol | Method | API |
-|----------|--------|-----|
-|   SHELL|       |     ctl sendrawtx      |
-| HTTP | POST |  /v1/tx/sendrawtransaction |
-
-###### Parameters
-`tx` a string containing the transaction information in hexadecimal description
-###### returns
-`txhash` The hash of the transaction
-###### Example
-```
-HTTP
-
-echo '{"tx":"1291010a240a20fb0905a592bc10702eae7045b2fff1b7bedd9283006575c423e94c41fb0690a710011269463044022001bc88943d5fabfc2e70a241a82c345d04983e4c0802090c5b6432f62e901e74022026467e02d17fd7cef5117ca0d9755eb6b87ee578eed4bcf41cfd62119e83a1042102f32aa1ffea2f31794949747b8655794a6fac1f2517c1e1d94bcd7de8a5eb034f1a1d0855121976a9140569f8bbea56d19ec38aa4fdfecba1cfc6db4c9288ac1a1f08e8ac15121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac"}' | http post localhost:19190/v1/tx/sendrawtransaction
-
-RESPONSE
-
-{
-    "code": 0,
-    "hash": "e3ae5d03582f6c92ab209f6e8ef796a20607b2e0b8d737b049a66c3769d9dd69",
-    "message": "success"
-}
-
-
-```
-
-
-## decoderawtx
-Convert the bytecode of the transaction to the transaction details
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl decoderawtx |
-###### Parameters
-`txstring` Serialized string of unsigned transactions
-###### returns
-`txdetail` Deserialized transaction details
-###### Example
-```
-./box ctl decoderawtx 12260a240a2028ac97d5c3e96d9e583e26d7cd42a200e4062f8a7d7e20e58022ff08803edf6510011a1d085a121976a9141a817f3d668c39c50966aed54de330203e1e500088ac1a1d081e121976a914cd7fc20f160f110845359caed7a986ab4bbe266c88ac
-
-RESPONSE
-
-decoderawtx called
-Transaction
-Version:	0
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28
-----Index:	1
---ScriptSig:	Array
---Sequence:	0
-Vout:	Array
---0	:TxOut
---Value:	90
---ScriptPubKey:	0x3736613931343161383137663364363638633339633530393636616564353464653333303230336531653530303038386163
---1	:TxOut
---Value:	30
---ScriptPubKey:	0x3736613931346364376663323066313630663131303834353335396361656437613938366162346262653236366338386163
-Data:	Nil
-Magic:	0
-LockTime:	0
-
-```
-
-
 
 
 
@@ -517,45 +425,6 @@ RESPONSE
 }
 
 ```
-
-## getrawtx
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  ctl getrawtx |
-###### Parameters
-`txhash`
-###### returns
-`txinfo`
-###### Example
-
-```
-./box ctl getrawtx 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28
-
-//response
-
-getrawtx called
-Transaction
-Version:	0
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	00273c0ea5c46499fba864befc622030059b6f9d38753e4f8067a3e946146e6d
-----Index:	0
---ScriptSig:	0x343633303434303232303661636462343438356239386365366566326435373532333539643934333865646639323764376162623632323032323862303933303965366336336638376330323230346265326636363961653462373834623464356364343466346431373330353161626632353533356634343065363836353735306430373035393038326635383231303337666663636333663261623061613436393066353037643130353535326165346533333834303636313563616463376437643938616264373133666437313061
---Sequence:	0
-Vout:	Array
---0	:TxOut
---Value:	100000000
---ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
---1	:TxOut
---Value:	4899999000
---ScriptPubKey:	0x3736613931346365383630353637383665333431353533306638636337333966623431346138373433356234623638386163
-Data:	Nil
-Magic:	0
-LockTime:	0
-
-```
-
 
 
 # Wallet Commands
@@ -773,6 +642,135 @@ http --json localhost:19190/v1/tx/makeunsignedtx/splitaddr from=b1po5j2EXGrMP8Xu
 ```
 
 # Transaction Commands
+## getrawtx
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  |  tx getrawtx |
+###### Parameters
+`txhash`
+###### returns
+`txinfo`
+###### Example
+
+```
+./box tx getrawtx 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28
+
+//response
+
+getrawtx called
+Transaction
+Version:	0
+Vin:	Array
+--0	:TxIn
+--PrevOutPoint:	OutPoint
+----Hash:	00273c0ea5c46499fba864befc622030059b6f9d38753e4f8067a3e946146e6d
+----Index:	0
+--ScriptSig:	0x343633303434303232303661636462343438356239386365366566326435373532333539643934333865646639323764376162623632323032323862303933303965366336336638376330323230346265326636363961653462373834623464356364343466346431373330353161626632353533356634343065363836353735306430373035393038326635383231303337666663636333663261623061613436393066353037643130353535326165346533333834303636313563616463376437643938616264373133666437313061
+--Sequence:	0
+Vout:	Array
+--0	:TxOut
+--Value:	100000000
+--ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
+--1	:TxOut
+--Value:	4899999000
+--ScriptPubKey:	0x3736613931346365383630353637383665333431353533306638636337333966623431346138373433356234623638386163
+Data:	Nil
+Magic:	0
+LockTime:	0
+
+```
+
+## createrawtx
+ Create a raw transaction
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  |  tx createrawtx |
+###### Parameters
+`from` Original sending address
+`txid` The hash of the transaction, separated by a comma
+`vout` Transaction corresponding index, same amount as txid
+`to`  Send address
+`amount` The amount of each address corresponding to the amount sent
+###### returns
+`txstring` Serialized string of unsigned transactions
+###### Example
+```
+./box tx createrawtx b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28 1 b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ,b1nYPEQWC34ca2XBBD9moV4FFMJz95inY24 90,30
+
+RESPONSE
+createRawTx called
+12260a240a2028ac97d5c3e96d9e583e26d7cd42a200e4062f8a7d7e20e58022ff08803edf6510011a1d085a121976a9141a817f3d668c39c50966aed54de330203e1e500088ac1a1d081e121976a914cd7fc20f160f110845359caed7a986ab4bbe266c88ac
+
+```
+
+## sendrawtx
+ Send a raw transaction with a hex data string
+| Protocol | Method | API |
+|----------|--------|-----|
+|   SHELL|       |     tx sendrawtx      |
+| HTTP | POST |  /v1/tx/sendrawtransaction |
+
+###### Parameters
+`tx` a string containing the transaction information in hexadecimal description
+###### returns
+`txhash` The hash of the transaction
+###### Example
+```
+HTTP
+
+echo '{"tx":"1291010a240a20fb0905a592bc10702eae7045b2fff1b7bedd9283006575c423e94c41fb0690a710011269463044022001bc88943d5fabfc2e70a241a82c345d04983e4c0802090c5b6432f62e901e74022026467e02d17fd7cef5117ca0d9755eb6b87ee578eed4bcf41cfd62119e83a1042102f32aa1ffea2f31794949747b8655794a6fac1f2517c1e1d94bcd7de8a5eb034f1a1d0855121976a9140569f8bbea56d19ec38aa4fdfecba1cfc6db4c9288ac1a1f08e8ac15121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac"}' | http post localhost:19190/v1/tx/sendrawtransaction
+
+RESPONSE
+
+{
+    "code": 0,
+    "hash": "e3ae5d03582f6c92ab209f6e8ef796a20607b2e0b8d737b049a66c3769d9dd69",
+    "message": "success"
+}
+
+
+```
+
+
+## decoderawtx
+Convert the bytecode of the transaction to the transaction details
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | tx decoderawtx |
+###### Parameters
+`txstring` Serialized string of unsigned transactions
+###### returns
+`txdetail` Deserialized transaction details
+###### Example
+```
+./box tx decoderawtx 12260a240a2028ac97d5c3e96d9e583e26d7cd42a200e4062f8a7d7e20e58022ff08803edf6510011a1d085a121976a9141a817f3d668c39c50966aed54de330203e1e500088ac1a1d081e121976a914cd7fc20f160f110845359caed7a986ab4bbe266c88ac
+
+RESPONSE
+
+decoderawtx called
+Transaction
+Version:	0
+Vin:	Array
+--0	:TxIn
+--PrevOutPoint:	OutPoint
+----Hash:	65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28
+----Index:	1
+--ScriptSig:	Array
+--Sequence:	0
+Vout:	Array
+--0	:TxOut
+--Value:	90
+--ScriptPubKey:	0x3736613931343161383137663364363638633339633530393636616564353464653333303230336531653530303038386163
+--1	:TxOut
+--Value:	30
+--ScriptPubKey:	0x3736613931346364376663323066313630663131303834353335396361656437613938366162346262653236366338386163
+Data:	Nil
+Magic:	0
+LockTime:	0
+
+```
+
+
 
 ## sendfrom
 Sendfrom function sends an amount of box from a managed account to another account. There are 3 internal steps during excution:
@@ -865,37 +863,6 @@ RESPONSE
     ]
 }
 
-```
-
-## faucetclaim
-
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP |  | tx sendfrom|
-
-###### Parameters
-`addr`
-`amount`
-###### returns
-`tx hash`
-###### Example
-
-
-```
-HTTP
-
-echo '{"addr":"  [address]  ","amount": [amount] }' | http POST  http://localhost:19190/v1/faucet/claim
-
-eg: echo '{"addr":"b1nYPEQWC34ca2XBBD9moV4FFMJz95inY24","amount":10}' | http POST  http://localhost:19190/v1/faucet/claim
-
-
-RESPONSE
-{
-    "code": 0,
-    "hash": "b365f282520a53717665fcfb32fc8db549961447b90e40f919107a1b6d8aa48f",
-    "message": "success"
-}
 ```
 
 
