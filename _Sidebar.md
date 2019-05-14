@@ -6,8 +6,8 @@
 - [Development](https://github.com/BOXFoundation/boxd/wiki/Development)
 
 ### How to use it?
-- [Get Start](https://github.com/BOXFoundation/boxd/wiki/getstart)
-- [Transaction](https://github.com/BOXFoundation/boxd/wiki/box_Transaction)
+- [Get Start](https://github.com/BOXFoundation/boxd/wiki/GetStart)
+- [Transaction](https://github.com/BOXFoundation/boxd/wiki/Transaction)
 - [Command Line Tutorial](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
 
 
@@ -17,5 +17,5 @@
 
 ### Box BlockChain
 - [Address](https://github.com/BOXFoundation/boxd/wiki/Address)
-- [Process Block](https://github.com/BOXFoundation/boxd/wiki/blockchain)
-- [Transaction Pool](https://github.com/BOXFoundation/boxd/wiki/transaction-pool)
+- [Process Block](https://github.com/BOXFoundation/boxd/wiki/BlockChain)
+- [Transaction Pool](https://github.com/BOXFoundation/boxd/wiki/TransactionPool)

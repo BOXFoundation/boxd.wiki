@@ -89,7 +89,7 @@ RESPONSE
 
 ### Transfer
 
-####sendfrom 
+#### sendfrom 
 Sendfrom function sends an amount of box from a managed account to another account. There are 3 internal steps during excution:
 
 `1` .Get valid utxos of the managed account
@@ -122,7 +122,7 @@ Magic:	0
 LockTime:	0
 ```
 
-###Transaction Receipt
+### Transaction Receipt
 We'll get a `txhash` in three methods after sending a transaction successfully. The txhash value can be used to query the transaction status.
 ```
  echo '{"hash":"8c7bbc9127b3efa900468a136053726b357bb3c7a8673075185f057ae6f47421"}' | http POST http://127.0.0.1:19190/v1/tx/detail
