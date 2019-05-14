@@ -97,10 +97,12 @@ http --json localhost:19190/v1/ctl/debuglevel level=info
 
 ## getblockheight
 Getblockheight returns height of current tail block
+
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  | ctl getblockcount |
 | HTTP | POST |  /v1/ctl/getblockheight |
+
 ###### Parameters
 none
 ###### returns
@@ -133,10 +135,12 @@ http post localhost:19190/v1/ctl/getblockheight
 
 ## getblockhash
 Getblockhash returns block hash of given height
+
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  | ctl getblockhash |
 | HTTP | POST |  /v1/ctl/getblockhash |
+
 ###### Parameters
 `height` the block height
 ###### returns
@@ -167,10 +171,12 @@ http --json localhost:19190/v1/ctl/getblockhash height=1234
 
 ## getblockheader
 Return information about the block header
+
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  | ctl getblockheader |
 | HTTP | POST |  /v1/ctl/getblockheader |
+
 ###### Parameters
 `block_hash`  
 ###### returns
@@ -219,10 +225,12 @@ http POST http://localhost:19190/v1/ctl/getblockheader block_hash=347e6f15ae6d49
 
 ## getblock
 Returns a block information corresponding to the input hash value
+
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  | ctl getblock |
 | HTTP | POST |  /v1/ctl/getblock |
+
 ###### Parameters
 `block_hash`  
 ###### returns
@@ -342,9 +350,11 @@ b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm  is a valid address
 
 ## signmessage
 Sign a message digest of 32 bytes using managed accounts
+
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  | ctl signmessage |
+
 ###### Parameters
 `message`
 `address`  
@@ -367,6 +377,7 @@ Get the balance of an address
 |----------|--------|-----|
 | SHELL |  | ctl getbalance |
 | HTTP | POST |  /v1/tx/getbalance |
+
 ###### Parameters
 `wallet address`  
 ###### returns
@@ -408,6 +419,7 @@ echo '{"addrs":["b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz"] }'|  http post http://loc
 | Protocol | Method | API |
 |----------|--------|-----|
 | HTTP | POST |  /v1/ctl/getnetwork |
+
 ###### Parameters
 `id` 
 `literal` 
@@ -435,6 +447,7 @@ New account command creates a new pair of secp256k1 key and store it in a new ke
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  |  wallet newaccount |
+
 ###### Parameters
 none 
 ###### returns
@@ -553,10 +566,12 @@ none
 # Split Address Commands
 Split address subcommand
 ## create 
+
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  | splitaddr create|
 | HTTP | POST |v1/tx/makeunsignedtx/splitaddr|
+
 ###### Parameters
 `address`
 `weight`
@@ -643,9 +658,11 @@ http --json localhost:19190/v1/tx/makeunsignedtx/splitaddr from=b1po5j2EXGrMP8Xu
 
 # Transaction Commands
 ## getrawtx
+
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  |  tx getrawtx |
+
 ###### Parameters
 `txhash`
 ###### returns
@@ -705,6 +722,7 @@ createRawTx called
 
 ## sendrawtx
  Send a raw transaction with a hex data string
+
 | Protocol | Method | API |
 |----------|--------|-----|
 |   SHELL|       |     tx sendrawtx      |
@@ -734,9 +752,11 @@ RESPONSE
 
 ## decoderawtx
 Convert the bytecode of the transaction to the transaction details
+
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  | tx decoderawtx |
+
 ###### Parameters
 `txstring` Serialized string of unsigned transactions
 ###### returns
