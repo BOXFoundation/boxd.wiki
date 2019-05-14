@@ -330,9 +330,11 @@ http post http://localhost:19190/v1/ctl/getblock block_hash=64666e3537d5b0da5234
 ```
 ## validateaddress
 Verify that the entered wallet address is valid
+
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  | ctl validateaddress  | 
+
 ###### Parameters
 `address`  
 ###### returns
@@ -699,9 +701,11 @@ LockTime:	0
 
 ## createrawtx
  Create a raw transaction
+ 
 | Protocol | Method | API |
 |----------|--------|-----|
 | SHELL |  |  tx createrawtx |
+
 ###### Parameters
 `from` Original sending address
 `txid` The hash of the transaction, separated by a comma
