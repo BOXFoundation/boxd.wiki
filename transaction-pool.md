@@ -28,4 +28,4 @@ Here is a activity diagram of this Transaction pool processing:
 
 
 
-![avator](github.com/picture//BOXFoundation/boxd/wiki/picture/txpool)
+![avator](github.com/picture//BOXFoundation/boxd/wiki/picture/txpool.png)
