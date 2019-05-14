@@ -415,7 +415,7 @@ echo '{"addrs":["b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz"] }'|  http post http://loc
 `networkid`
 ###### Example
 ```
-http post http://localhost:19190/v1/ctl/getnetwork id=1234 literal=sadasc
+http post http://localhost:19190/v1/ctl/getnetwork 
 
 RESPONSE
 

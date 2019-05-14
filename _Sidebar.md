@@ -18,4 +18,4 @@
 ### Box BlockChain
 - [Address](https://github.com/BOXFoundation/boxd/wiki/Address)
 - [Process Block](https://github.com/BOXFoundation/boxd/wiki/blockchain)
-- [transaction pool](https://github.com/BOXFoundation/boxd/wiki/transaction-pool)
+- [Transaction Pool](https://github.com/BOXFoundation/boxd/wiki/transaction-pool)
