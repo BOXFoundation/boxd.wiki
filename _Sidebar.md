@@ -7,7 +7,7 @@
 
 ### How to use it?
 - [Get Start](https://github.com/BOXFoundation/boxd/wiki/getstart)
-- [Transaction](https://github.com/BOXFoundation/boxd/wiki/box-Transaction)
+- [Transaction](https://github.com/BOXFoundation/boxd/wiki/box_Transaction)
 - [Command Line Tutorial](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
 
 
