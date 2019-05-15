@@ -19,6 +19,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Dump Private Key](#dumpprivkey)
   * [Import Private Key](#importprivkey)
 * [Transaction Command](#transaction-commands)
+  * [Make Unsigned Transaction](#makeunsignedtx)
   * [Create Raw Trasaction](#createrawtx)
   * [Send Raw Transaction](#sendrawtx)
   * [Get Raw Transaction](#getrawtx)
@@ -659,6 +660,71 @@ echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","addrs":["b1gFAdBjy8gu3vFRbg
 ```
 
 # Transaction Commands
+
+## makeunsignedtx
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| HTTP |  |  /v1/tx/makeunsignedtx |
+###### Parameters
+`from addr`
+`to addrs`
+`amounts`
+`fee`
+###### returns
+`txinfo`
+
+###### Example
+
+```
+echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","to":["b1dZ8aPQ2UPeYHfGV5hshyswbxRBZQjuz2L","b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1"],"amounts":[10,20],"fee":10}' | http post http://127.0.0.1:19190/v1/tx/makeunsignedtx
+
+//response
+
+{
+    "code": 0,
+    "message": "",
+    "rawMsgs": [
+        "EkEKJAogEkN+flrhRQNS2IJM8ZFwLzhJTn0J01RW4dDbg4A+SFsQARIZdqkUMa1NVlHigNALpLLsPZWI6eeCdZiIrBodCAoSGXapFGrqzuMwGcNBsXAN56BIXOE/PQK5iKwaHQgUEhl2qRSIbWhySYlRdJHpLEIKggqenVtB1oisGh4ItAESGXapFDGtTVZR4oDQC6Sy7D2ViOnngnWYiKw="
+    ],
+    "tx": {
+        "data": null,
+        "lock_time": "0",
+        "magic": 0,
+        "version": 0,
+        "vin": [
+            {
+                "prev_out_point": {
+                    "hash": "EkN+flrhRQNS2IJM8ZFwLzhJTn0J01RW4dDbg4A+SFs=",
+                    "index": 1
+                },
+                "script_sig": null,
+                "sequence": 0
+            }
+        ],
+        "vout": [
+            {
+                "script_pub_key": "dqkUaurO4zAZw0GxcA3noEhc4T89ArmIrA==",
+                "value": "10"
+            },
+            {
+                "script_pub_key": "dqkUiG1ockmJUXSR6SxCCoIKnp1bQdaIrA==",
+                "value": "20"
+            },
+            {
+                "script_pub_key": "dqkUMa1NVlHigNALpLLsPZWI6eeCdZiIrA==",
+                "value": "180"
+            }
+        ]
+    }
+}
+
+
+```
+
+
+
+
 ## getrawtx
 
 | Protocol | Method | API |
