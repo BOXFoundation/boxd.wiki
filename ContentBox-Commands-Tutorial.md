@@ -27,7 +27,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Fetch Utxo](#fetchutxos)
   * [View Transaction Detail](#viewtxdetail)
   * [View Block Detail](#viewblockdetail)
-* [splitaddr](#splitaddr)
+* [splitaddr](#Split-Address-Commands)
   * [create](#create)
 * [Token Command](#token-commands)
   * [Issue Token](#issue-token)
@@ -566,6 +566,7 @@ none
 ./box wallet importprivkey bb8e90f95d7f96b6e8a03c5d8be4de100af5f52e2228e8defbe12dbbf9be828f
 ```
 # Split Address Commands
+
 Split address subcommand
 ## create 
 
@@ -618,8 +619,7 @@ LockTime:	0
 ```
 HTTP
 
-http --json localhost:19190/v1/tx/makeunsignedtx/splitaddr from=b1po5j2EXGrMP8XuiYrFHqhK9ZYxyHN5Bye addrs[0]=b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN weights[0]=1 addrs[1]=b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ weights[1]=2 fee=2
-
+echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","addrs":["b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1","b1eS3j8bVa4epiBjvfvw8jnzsN167fjhP8a"],"weights":[1,2],"fee":20}' | http --json localhost:19190/v1/tx/makeunsignedtx/splitaddr
 
 //response
 {
