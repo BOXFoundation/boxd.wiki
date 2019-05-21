@@ -1,14 +1,10 @@
 ### Basics
 - [Home](https://github.com/BOXFoundation/boxd/wiki)
-- [Tutorials]((https://github.com/BOXFoundation/boxd/wiki/Resources))
+- [Tutorials](https://github.com/BOXFoundation/boxd/wiki/Resources)
 - [Whitepaper](https://contentbox.one/wp-en.pdf)
 
 ### How to 
-- [Development](https://github.com/BOXFoundation/boxd/wiki/Development)
-- [Transaction](https://github.com/BOXFoundation/boxd/wiki/Transaction)
-- [Command Line Tutorial](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
-
-
+- [Develop](https://github.com/BOXFoundation/boxd/wiki/Development)
 
 ### Network
 - [Message Protocol](https://github.com/BOXFoundation/boxd/wiki/Network)
@@ -21,6 +17,5 @@
 
 ### DApp Development
 - [Smart Contracts]()
-- [RPC]()
-    - [API]((https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial))
+- [RPC/Commands API](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
 - [JavaScript API]()
