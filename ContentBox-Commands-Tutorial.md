@@ -28,7 +28,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Fetch Utxo](#fetchutxos)
   * [View Transaction Detail](#viewtxdetail)
   * [View Block Detail](#viewblockdetail)
-  * [Make Unsigned Contract Transaction](#makeunsgnedcontracttx)
+  * [Make Unsigned Contract Transaction](#makeunsignedcontracttx)
 * [splitaddr](#Split-Address-Commands)
   * [create](#create)
 * [Token Command](#token-commands)
@@ -1224,10 +1224,15 @@ echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":"b5nknz56bVCFshSvP16TZd
 | SHELL |  |  token issue |
 ###### Parameters
 `issuer` the address to create the token, and to pay for the mining fee
+
 `owner`initial owner of the token
+
 `name`token name
+
 `symbol`token symbol
+
 `amount`total supply of the token
+
 `decimals`decimals of token amount，decimals must be less than 8
 
 ###### returns
