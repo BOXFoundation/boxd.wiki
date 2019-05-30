@@ -1074,13 +1074,21 @@ This interface can be used to deploy and call contracts
 | HTTP |  | /v1/tx/makeunsignedtx/contract  |
 ###### Parameters
 `from` The address used to send the transaction
+
 `to`  This item is empty when the contract is being deployed. This is the contract address when the contract is being called.
+
 `amount` 
+
 `gas_price` 
+
 `gas_limit`
+
 `nonce` The order in which the contract is executed must be from the beginning and in order
+
 `is_deployed`If the contract is being deployed this item is true, the calling contract is false
+
 `data` Encoded contract source code
+
 ###### returns
 `txinfo`
 `rawMsgs`
