@@ -28,6 +28,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Fetch Utxo](#fetchutxos)
   * [View Transaction Detail](#viewtxdetail)
   * [View Block Detail](#viewblockdetail)
+  * [Make Unsigned Contract Transaction](#makeunsgnedcontracttx)
 * [splitaddr](#Split-Address-Commands)
   * [create](#create)
 * [Token Command](#token-commands)
@@ -1063,6 +1064,145 @@ echo '{"hash":"e6ed34a5e335360b09cff34571ceba03fa364bc172601000e93d050a1e29f617"
 }
 
 ```
+
+## makeunsignedcontracttx
+
+This interface can be used to deploy and call contracts
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| HTTP |  | /v1/tx/makeunsignedtx/contract  |
+###### Parameters
+`from` The address used to send the transaction
+`to`  This item is empty when the contract is being deployed. This is the contract address when the contract is being called.
+`amount` 
+`gas_price` 
+`gas_limit`
+`nonce` The order in which the contract is executed must be from the beginning and in order
+`is_deployed`If the contract is being deployed this item is true, the calling contract is false
+`data` Encoded contract source code
+###### returns
+`txinfo`
+`rawMsgs`
+`contract address` 
+###### Example
+`Deploy:` 
+```
+echo '{"from":"","to":"","amount": ,"gas_price": ,"gas_limit": ,"nonce": ,"is_deploy": ,"data":"" }'|  http post http://localhost:19110/v1/tx/makeunsignedtx/contract
+```
+```
+echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":"","amount":10000,"gas_price":2,"gas_limit":100000,"nonce":1,"is_deploy":true,"data":"608060405260f7806100126000396000f3fe6080604052600436106039576000357c0100000000000000000000000000000000000000000000000000000000900480632e1a7d4d14603b575b005b348015604657600080fd5b50607060048036036020811015605b57600080fd5b81019080803590602001909291905050506072565b005b6127108111151515608257600080fd5b3373ffffffffffffffffffffffffffffffffffffffff166108fc829081150290604051600060405180830381858888f1935050505015801560c7573d6000803e3d6000fd5b505056fea165627a7a7230582041951f9857bb67cda6bccbb59f6fdbf38eeddc244530e577d8cad6194941d38c0029" }'|  http post http://localhost:19110/v1/tx/makeunsignedtx/contract
+
+//response
+{
+    "code": 0,
+    "contract_addr": "b5nknz56bVCFshSvP16TZdTE32oE6oTDL5Q",
+    "message": "success",
+    "rawMsgs": [
+        "Ej8KIgogIGApUTN35F/tXPhIa3ZmSGSoE40cxSSMhCAuqyyAO1QSGXapFIFmZrMYNJRo+BRuduTjdR2TfBTLiKwatgIIkE4SsAKxFAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAgMBhqAATQkBYIBgQFJg94BhABJgADlgAPP+YIBgQFJgBDYQYDlXYAA1fAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkASAYy4afU0UYDtXWwBbNIAVYEZXYACA/VtQYHBgBIA2A2AggRAVYFtXYACA/VuBAZCAgDWQYCABkJKRkFBQUGByVlsAW2EnEIERFRUVYIJXYACA/Vszc///////////////////////////FmEI/IKQgRUCkGBAUWAAYEBRgIMDgYWIiPGTUFBQUBWAFWDHVz1gAIA+PWAA/VtQUFb+oWVienpyMFggQZUfmFe7Z82mvMu1n2/b847t3CRFMOV32MrWGUlB04wAKQToSyg8GiQIsJfN7LOqzzoSGXapFIFmZrMYNJRo+BRuduTjdR2TfBTLiKw="
+    ],
+    "tx": {
+        "data": null,
+        "lock_time": "0",
+        "magic": 0,
+        "version": 0,
+        "vin": [
+            {
+                "prev_out_point": {
+                    "hash": "IGApUTN35F/tXPhIa3ZmSGSoE40cxSSMhCAuqyyAO1Q=",
+                    "index": 0
+                },
+                "script_sig": null,
+                "sequence": 0
+            }
+        ],
+        "vout": [
+            {
+                "script_pub_key": "sRQAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQIDAYagAE0JAWCAYEBSYPeAYQASYAA5YADz/mCAYEBSYAQ2EGA5V2AANXwBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJAEgGMuGn1NFGA7V1sAWzSAFWBGV2AAgP1bUGBwYASANgNgIIEQFWBbV2AAgP1bgQGQgIA1kGAgAZCSkZBQUFBgclZbAFthJxCBERUVFWCCV2AAgP1bM3P//////////////////////////xZhCPyCkIEVApBgQFFgAGBAUYCDA4GFiIjxk1BQUFAVgBVgx1c9YACAPj1gAP1bUFBW/qFlYnp6cjBYIEGVH5hXu2fNprzLtZ9v2/OO7dwkRTDld9jK1hlJQdOMACkE6EsoPA==",
+                "value": "10000"
+            },
+            {
+                "script_pub_key": "dqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrA==",
+                "value": "32999999999790000"
+            }
+        ]
+    }
+}
+
+
+```
+`Call: `
+```
+echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":"b5nknz56bVCFshSvP16TZdTE32oE6oTDL5Q","amount":10000,"gas_price":2,"gas_limit":100000,"nonce":3,"is_deploy":false,"data":"2e1a7d4d00000000000000000000000000000000000000000000000000000000000007d0" }'|  http post http://localhost:19110/v1/tx/makeunsignedtx/contract
+
+//response
+
+{
+    "code": 0,
+    "contract_addr": "",
+    "message": "success",
+    "rawMsgs": [
+        "Ej8KIgogoEpT8xE2A4H1SE+SRHLnAdvTNCpFvtlj+GMEbD4scsASGXapFIFmZrMYNJRo+BRuduTjdR2TfBTLiKwSJAoiCiCBzEumHxhsjTs/1wPsD/glRVltBFoQCUI88eYdYrOOgBImCiQKIFw8TPRcDaF0CQ4gQUtum1cJ3sVz+YLCH3H3qn38C6e+EAESJgokCiCnTS4ilMWIcC7hd7/ow9pfd/Ssmm27dX5x2jnjd62okhABGk4IkE4SSbEUwLXCYajOXRvRBNqLgNmU8R+9m3UBAwECAwGGoAAkLhp9TQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfQBMZGiu4aJAiYh8Xss6rPOhIZdqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrA==",
+        "EiQKIgogoEpT8xE2A4H1SE+SRHLnAdvTNCpFvtlj+GMEbD4scsASPwoiCiCBzEumHxhsjTs/1wPsD/glRVltBFoQCUI88eYdYrOOgBIZdqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrBImCiQKIFw8TPRcDaF0CQ4gQUtum1cJ3sVz+YLCH3H3qn38C6e+EAESJgokCiCnTS4ilMWIcC7hd7/ow9pfd/Ssmm27dX5x2jnjd62okhABGk4IkE4SSbEUwLXCYajOXRvRBNqLgNmU8R+9m3UBAwECAwGGoAAkLhp9TQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfQBMZGiu4aJAiYh8Xss6rPOhIZdqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrA==",
+        "EiQKIgogoEpT8xE2A4H1SE+SRHLnAdvTNCpFvtlj+GMEbD4scsASJAoiCiCBzEumHxhsjTs/1wPsD/glRVltBFoQCUI88eYdYrOOgBJBCiQKIFw8TPRcDaF0CQ4gQUtum1cJ3sVz+YLCH3H3qn38C6e+EAESGXapFIFmZrMYNJRo+BRuduTjdR2TfBTLiKwSJgokCiCnTS4ilMWIcC7hd7/ow9pfd/Ssmm27dX5x2jnjd62okhABGk4IkE4SSbEUwLXCYajOXRvRBNqLgNmU8R+9m3UBAwECAwGGoAAkLhp9TQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfQBMZGiu4aJAiYh8Xss6rPOhIZdqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrA==",
+        "EiQKIgogoEpT8xE2A4H1SE+SRHLnAdvTNCpFvtlj+GMEbD4scsASJAoiCiCBzEumHxhsjTs/1wPsD/glRVltBFoQCUI88eYdYrOOgBImCiQKIFw8TPRcDaF0CQ4gQUtum1cJ3sVz+YLCH3H3qn38C6e+EAESQQokCiCnTS4ilMWIcC7hd7/ow9pfd/Ssmm27dX5x2jnjd62okhABEhl2qRSBZmazGDSUaPgUbnbk43Udk3wUy4isGk4IkE4SSbEUwLXCYajOXRvRBNqLgNmU8R+9m3UBAwECAwGGoAAkLhp9TQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfQBMZGiu4aJAiYh8Xss6rPOhIZdqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrA=="
+    ],
+    "tx": {
+        "data": null,
+        "lock_time": "0",
+        "magic": 0,
+        "version": 0,
+        "vin": [
+            {
+                "prev_out_point": {
+                    "hash": "oEpT8xE2A4H1SE+SRHLnAdvTNCpFvtlj+GMEbD4scsA=",
+                    "index": 0
+                },
+                "script_sig": null,
+                "sequence": 0
+            },
+            {
+                "prev_out_point": {
+                    "hash": "gcxLph8YbI07P9cD7A/4JUVZbQRaEAlCPPHmHWKzjoA=",
+                    "index": 0
+                },
+                "script_sig": null,
+                "sequence": 0
+            },
+            {
+                "prev_out_point": {
+                    "hash": "XDxM9FwNoXQJDiBBS26bVwnexXP5gsIfcfeqffwLp74=",
+                    "index": 1
+                },
+                "script_sig": null,
+                "sequence": 0
+            },
+            {
+                "prev_out_point": {
+                    "hash": "p00uIpTFiHAu4Xe/6MPaX3f0rJptu3V+cdo543etqJI=",
+                    "index": 1
+                },
+                "script_sig": null,
+                "sequence": 0
+            }
+        ],
+        "vout": [
+            {
+                "script_pub_key": "sRTAtcJhqM5dG9EE2ouA2ZTxH72bdQEDAQIDAYagACQuGn1NAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9AExkaK7g==",
+                "value": "10000"
+            },
+            {
+                "script_pub_key": "dqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrA==",
+                "value": "32999999999656856"
+            }
+        ]
+    }
+}
+
+```
+
+
+
 
 
 
