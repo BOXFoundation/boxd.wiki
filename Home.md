@@ -5,7 +5,7 @@ To understand the basic concepts of contentbox, please visit our homepage: https
 For getting started guides and documentation, please see here:
 
 * [Resources](https://github.com/BOXFoundation/boxd/wiki/Resources)
-* [Design Overview]()
+* [Design Overview](https://github.com/BOXFoundation/boxd/wiki/BlockChain)
 * [RPC/Commands API](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
 
 

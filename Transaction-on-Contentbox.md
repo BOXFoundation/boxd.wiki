@@ -27,7 +27,7 @@ echo '{"addr":"b1mi6ZCs3zpHfb72m141Be1jRQVf5LbMWuC","amount":200}' | http POST  
 
 ### Recipient
 
-Create a new wallet to receive the tokens.
+Create a new account to receive the tokens.
 
 
 ```
@@ -48,7 +48,10 @@ Created new account. Address:b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1
 ```
 ./startnode 1
 ```
-
+or
+```
+./box start --config=./.devconfig/.box-1.yaml
+```
 
 
 ## Interacting with Nodes
@@ -222,7 +225,9 @@ RESPONSE
 
 ```
 The `Code`fields may be 0,-1
+
 `0` : **Successful**. It means It means the transaction has been submitted on chain and its execution succeeded.
+
 `-1`: **Failed**. It means the transaction has been submitted on chain but its execution failed.
 
 

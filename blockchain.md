@@ -1,7 +1,4 @@
-# Blockchain
 
-
----
 ### Block Structure
 | type | description |
 |--|--|
