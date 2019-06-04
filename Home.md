@@ -4,7 +4,7 @@
 To understand the basic concepts of contentbox, please visit our homepage: https://contentbox.one. If you want to know more about it, please read the technical white paper first.
 For getting started guides and documentation, please see here:
 
-* [Tutorials](https://github.com/BOXFoundation/boxd/wiki/Resources)
+* [Resources](https://github.com/BOXFoundation/boxd/wiki/Resources)
 * [Design Overview]()
 * [RPC/Commands API](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
 

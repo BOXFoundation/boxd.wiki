@@ -1,6 +1,6 @@
 ### Basics
 - [Home](https://github.com/BOXFoundation/boxd/wiki)
-- [Tutorials](https://github.com/BOXFoundation/boxd/wiki/Resources)
+- [Resources](https://github.com/BOXFoundation/boxd/wiki/Resources)
 - [Whitepaper](https://contentbox.one/wp-en.pdf)
 
 ### How to 
@@ -16,6 +16,5 @@
 - [Transaction Pool](https://github.com/BOXFoundation/boxd/wiki/TransactionPool)
 
 ### DApp Development
-- [Smart Contracts]()
 - [RPC/Commands API](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
-- [JavaScript API]()
+

@@ -775,9 +775,13 @@ LockTime:	0
 
 ###### Parameters
 `from` Original sending address
+
 `txid` The hash of the transaction, separated by a comma
+
 `vout` Transaction corresponding index, same amount as txid
+
 `to`  Send address
+
 `amount` The amount of each address corresponding to the amount sent
 ###### returns
 `txstring` Serialized string of unsigned transactions

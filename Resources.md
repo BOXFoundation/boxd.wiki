@@ -7,12 +7,14 @@ Here is all you need to dive into ContentBox.
 - Explorer:http://test.contentbox.one
 
 ## DApp
-- chrome Extension:
+- chrome Extension: https://chrome.google.com/webstore/detail/boxmask-a-contentbox-bloc/nbmcfiofjmdmmlommajahmmcojhjgoba?hl=en
 #### SDK 
 - Java SDK:https://github.com/BOXFoundation/boxd-unpack-java
 - Python SDK:https://github.com/BOXFoundation/boxd-unpack-python
 
 
 ## Tutorials
-- [Transaction](https://github.com/BOXFoundation/boxd/wiki/Transaction)
-
+- English
+    - [Installation](https://github.com/BOXFoundation/boxd/wiki/Compile-and-install-contentbox)
+    - [Sending a Transaction](https://github.com/BOXFoundation/boxd/wiki/Transaction-on-Contentbox)
+- 中文

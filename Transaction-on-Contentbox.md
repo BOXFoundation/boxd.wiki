@@ -1,4 +1,3 @@
- # Transaction on ContentBox
 
 Here is an introduction to sending a transaction in ContentBox  and verifying whether the transaction is successful.
 
@@ -11,7 +10,20 @@ Prepare two accounts: an address to send tokens (the sending address, called "fr
 ### The Sender
 
 In this guide,we will take `b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz` as a sender.  We can use this address to generate transactions with other accounts.
-Of course, you can use your own wallet address when you created it
+Of course, you can use your own wallet address when you created it.
+#### Create account
+```
+./box wallet newaccount
+
+//response
+Please Input Your Passphrase
+Created new account. Address:b1mi6ZCs3zpHfb72m141Be1jRQVf5LbMWuC
+```
+#### Get some coin for test
+
+```
+echo '{"addr":"b1mi6ZCs3zpHfb72m141Be1jRQVf5LbMWuC","amount":200}' | http POST  http://localhost:19190/v1/faucet/claim
+```
 
 ### Recipient
 
@@ -30,6 +42,13 @@ Created new account. Address:b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1
 ```
 
 >The Keystore file of the new wallet will be located in ../src/github.com/BOXFoundation/boxd/keyfile/
+
+## Start the nodes
+
+```
+./startnode 1
+```
+
 
 
 ## Interacting with Nodes
@@ -50,6 +69,7 @@ b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz  is a valid address
 
 
 ### Check Account Balance
+
 Fetch the balance of sender's accout`b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz`
 
 ```
@@ -82,19 +102,46 @@ RESPONSE
 
 ```
 
+### Send a transaction
+
+#### sign & send 
+We sign the transaction by offline, and then send the signed transaction string out.
+>This method is very secure because you don't need to transfer your private key over the Internet.
+
+First,Create an unsigned transaction
+
+```
+./box tx maketx b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz b1eS3j8bVa4epiBjvfvw8jnzsN167fjhP8a 5000 0
+```
+you will get some information like this.Please save the string corresponding to `raw transaction` and `rawMsgs`
+![avatar](picture/maketx.jpg)
+
+Then,sign the transaction to get the raw data.You need to enter the sequence string of the transaction and the originating address of the transaction.The process of signing is done locally.
+```
+./box tx signrawtx 12260a240a2037f7c2ab1b566c82c6d440e9c0019abc763f74c169672f6381684bb85ba1fbdf10011a1e08d00f121976a914748bf96a02f1ef2f7d74c2874f8a8345a1d66de388ac1a2108c8f7eadc03121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz
+```
+you will get some information like this.Please save the raw transaction string.
+![avator](picture/signrawtx.png)
+
+Finally, send the transaction out!The entered data is a locally signed transaction sequence.
+```
+./box tx sendrawtx 1291010a240a2037f7c2ab1b566c82c6d440e9c0019abc763f74c169672f6381684bb85ba1fbdf10011269463044022072491da68350af806bff6bd3a3449d9b4eceabee7dd6a6e98b48134dd1bf0128022009ec6eb184cab540edd124e9adc07f75e5fdd138e54cc57b6ae32302bfadb7852102f32aa1ffea2f31794949747b8655794a6fac1f2517c1e1d94bcd7de8a5eb034f1a1e08d00f121976a914748bf96a02f1ef2f7d74c2874f8a8345a1d66de388ac1a2108c8f7eadc03121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac
+```
+```
+//response
+sendrawtx called
+4d7f179d32fa80f64f9a7f893c7cdfa26e35dc8dcd19371120f863e605362da2
+```
+Congratulations when returning a bunch of transaction hashes, the transaction was sent successfully!
 
 
-
-
-
-### Transfer
-
-#### sendfrom 
-Sendfrom function sends an amount of box from a managed account to another account. There are 3 internal steps during excution(
-In this example we use the command line to do these actions):
+#### unlock & send
+Sendfrom function sends an amount of box from a managed account to another account(This way is not safe): There are 3 internal steps during excution.
 
 `1` .Get valid utxos of the managed account
+
 `2` .Generate a transaction using part of the utxos and input params
+
 `3` .Unlock the managed account and sign the transaction
 ```
 ./box tx sendfrom b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1 50000
