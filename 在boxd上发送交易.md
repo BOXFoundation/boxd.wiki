@@ -1,5 +1,5 @@
 
-以下是在ContentBox中发送事务并验证交易是否成功的简介。
+以下是在boxd上发送交易并验证交易是否成功的简介。
 
 ## 准备账户
 
@@ -8,7 +8,7 @@
 准备两个帐户：发送令牌的地址（发送地址，称为“from”）和接收令牌的地址（接收地址，称为“to”）。
 ### 发送者
 
-在本指南中，我们将把'b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz`作为发件人。 我们可以使用此地址与其他帐户生成交易。
+在本指南中，我们将把 `b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz` 作为发送者。 我们可以使用此地址与其他帐户生成交易。
 当然，您可以在创建时使用自己的钱包地址。
 #### 创建账户
 ```
@@ -16,12 +16,12 @@
 
 //response
 Please Input Your Passphrase
-Created new account. Address:b1mi6ZCs3zpHfb72m141Be1jRQVf5LbMWuC
+Created new account. Address:b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz
 ```
 #### 获取测试币
 
 ```
-echo '{"addr":"b1mi6ZCs3zpHfb72m141Be1jRQVf5LbMWuC","amount":200}' | http POST  http://localhost:19190/v1/faucet/claim
+echo '{"addr":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","amount":200}' | http POST  http://localhost:19190/v1/faucet/claim
 ```
 
 ### 接收者
@@ -54,7 +54,7 @@ Created new account. Address:b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1
 
 
 ## 与节点交互
-ContentBox为开发人员提供HTTP API，gRPC API进行节点交互。我们将介绍如何发送交易。
+我们为开发人员提供HTTP API，gRPC API进行节点交互。我们将介绍如何发送交易。
 
 ### 检查地址
 检查给定地址是否有效
@@ -71,7 +71,7 @@ b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz  is a valid address
 
 ### 检查账户余额
 
-获取发件人的账户`b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz的余额
+获取发件人的账户 `b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz` 的余额
 
 
 ```
@@ -125,7 +125,7 @@ RESPONSE
 你会得到这样的信息。请保存原始交易字符串。
 ![avator](picture/signrawtx.png)
 
-最后，将事务发送出去！输入的数据是本地签名的事务序列。
+最后，将交易发送出去！输入的数据是本地签名的交易序列。
 ```
 ./box tx sendrawtx 1291010a240a2037f7c2ab1b566c82c6d440e9c0019abc763f74c169672f6381684bb85ba1fbdf10011269463044022072491da68350af806bff6bd3a3449d9b4eceabee7dd6a6e98b48134dd1bf0128022009ec6eb184cab540edd124e9adc07f75e5fdd138e54cc57b6ae32302bfadb7852102f32aa1ffea2f31794949747b8655794a6fac1f2517c1e1d94bcd7de8a5eb034f1a1e08d00f121976a914748bf96a02f1ef2f7d74c2874f8a8345a1d66de388ac1a2108c8f7eadc03121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac
 ```
@@ -134,7 +134,7 @@ RESPONSE
 sendrawtx called
 4d7f179d32fa80f64f9a7f893c7cdfa26e35dc8dcd19371120f863e605362da2
 ```
-当返回一串交易哈希时，事务已成功发送！
+当返回一串交易哈希时，交易已成功发送！
 
 
 #### 解锁 & 发送
@@ -142,7 +142,7 @@ Sendfrom函数从一个帐户向另一个帐户发送一定数量的币（这种
 
 `1`.获取帐户的有效的utxos
 
-`2`.使用部分utxos和输入参数生成一个事务
+`2`.使用部分utxos和输入参数生成一个交易
 
 `3`.解锁托管帐户并签署交易
 
@@ -228,9 +228,9 @@ RESPONSE
 ```
 `Code`字段可以是0，-1
 
-`0`：**成功**。 这意味着它意味着事务已在链上提交并且其执行成功。
+`0`：**成功**。 这意味着它意味着交易已在链上提交并且其执行成功。
 
-`-1`：**失败**。 这意味着事务已在链上提交但执行失败。
+`-1`：**失败**。 这意味着交易已在链上提交但执行失败。
 
 
 
