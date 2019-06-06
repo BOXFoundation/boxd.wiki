@@ -19,4 +19,4 @@ Here is all you need to dive into ContentBox.
     - [Sending a Transaction](https://github.com/BOXFoundation/boxd/wiki/Transaction-on-Contentbox)
 - 中文
     - [编译运行boxd](https://github.com/BOXFoundation/boxd/wiki/编译运行boxd)
-    - [在boxd上发送交易](https://github.com/BOXFoundation/boxd/wiki/在contentbox上发送交易)
+    - [在boxd上发送交易](https://github.com/BOXFoundation/boxd/wiki/在boxd上发送交易)
