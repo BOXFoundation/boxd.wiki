@@ -175,7 +175,6 @@ LockTime:	0
 
 ### 查看交易
 
-125/5000
 成功发送交易后我们会得到一个`txhash`。 txhash值可用于查询交易细节。
 ```
  echo '{"hash":"8c7bbc9127b3efa900468a136053726b357bb3c7a8673075185f057ae6f47421"}' | http POST http://127.0.0.1:19190/v1/tx/detail
