@@ -666,6 +666,7 @@ echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","addrs":["b1gFAdBjy8gu3vFRbg
 
 | Protocol | Method | API |
 |----------|--------|-----|
+| SHELL |  |  tx created |
 | HTTP |  |  /v1/tx/makeunsignedtx |
 ###### Parameters
 `from addr`
@@ -677,7 +678,43 @@ echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","addrs":["b1gFAdBjy8gu3vFRbg
 
 ###### Example
 
+
 ```
+SHELL
+
+./box tx createtx b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m b1dZ8aPQ2UPeYHfGV5hshyswbxRBZQjuz2L,b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1 10,20 10
+
+//response
+
+transaction:  Transaction
+Version:	0
+Vin:	Array
+--0	:TxIn
+--PrevOutPoint:	OutPoint
+----Hash:	0x32303630323935313333373765343566656435636638343836623736363634383634613831333864316363353234386338343230326561623263383033623534
+----Index:	0
+--ScriptSig:	Array
+--Sequence:	0
+Vout:	Array
+--0	:TxOut
+--Value:	10
+--ScriptPubKey:	0x3736613931343661656163656533333031396333343162313730306465376130343835636531336633643032623938386163
+--1	:TxOut
+--Value:	20
+--ScriptPubKey:	0x3736613931343838366436383732343938393531373439316539326334323061383230613965396435623431643638386163
+--2	:TxOut
+--Value:	32999999999789970
+--ScriptPubKey:	0x3736613931343831363636366233313833343934363866383134366537366534653337353164393337633134636238386163
+Data:	Nil
+Magic:	0
+LockTime:	0
+raw transaction:  12240a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c803b541a1d080a121976a9146aeacee33019c341b1700de7a0485ce13f3d02b988ac1a1d0814121976a914886d68724989517491e92c420a820a9e9d5b41d688ac1a24089297cdecb3aacf3a121976a914816666b318349468f8146e76e4e3751d937c14cb88ac
+rawMsgs:  Array
+0	:123f0a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c803b54121976a914816666b318349468f8146e76e4e3751d937c14cb88ac1a1d080a121976a9146aeacee33019c341b1700de7a0485ce13f3d02b988ac1a1d0814121976a914886d68724989517491e92c420a820a9e9d5b41d688ac1a24089297cdecb3aacf3a121976a914816666b318349468f8146e76e4e3751d937c14cb88ac
+```
+```
+HTTP
+
 echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","to":["b1dZ8aPQ2UPeYHfGV5hshyswbxRBZQjuz2L","b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1"],"amounts":[10,20],"fee":10}' | http post http://127.0.0.1:19190/v1/tx/makeunsignedtx
 
 //response
@@ -686,7 +723,7 @@ echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","to":["b1dZ8aPQ2UPeYHfGV5hsh
     "code": 0,
     "message": "",
     "rawMsgs": [
-        "EkEKJAogEkN+flrhRQNS2IJM8ZFwLzhJTn0J01RW4dDbg4A+SFsQARIZdqkUMa1NVlHigNALpLLsPZWI6eeCdZiIrBodCAoSGXapFGrqzuMwGcNBsXAN56BIXOE/PQK5iKwaHQgUEhl2qRSIbWhySYlRdJHpLEIKggqenVtB1oisGh4ItAESGXapFDGtTVZR4oDQC6Sy7D2ViOnngnWYiKw="
+        "Ej8KIgogIGApUTN35F/tXPhIa3ZmSGSoE40cxSSMhCAuqyyAO1QSGXapFIFmZrMYNJRo+BRuduTjdR2TfBTLiKwaHQgKEhl2qRRq6s7jMBnDQbFwDeegSFzhPz0CuYisGh0IFBIZdqkUiG1ockmJUXSR6SxCCoIKnp1bQdaIrBokCOL/2eyzqs86Ehl2qRSBZmazGDSUaPgUbnbk43Udk3wUy4is"
     ],
     "tx": {
         "data": null,
@@ -696,8 +733,8 @@ echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","to":["b1dZ8aPQ2UPeYHfGV5hsh
         "vin": [
             {
                 "prev_out_point": {
-                    "hash": "EkN+flrhRQNS2IJM8ZFwLzhJTn0J01RW4dDbg4A+SFs=",
-                    "index": 1
+                    "hash": "IGApUTN35F/tXPhIa3ZmSGSoE40cxSSMhCAuqyyAO1Q=",
+                    "index": 0
                 },
                 "script_sig": null,
                 "sequence": 0
@@ -713,14 +750,12 @@ echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","to":["b1dZ8aPQ2UPeYHfGV5hsh
                 "value": "20"
             },
             {
-                "script_pub_key": "dqkUMa1NVlHigNALpLLsPZWI6eeCdZiIrA==",
-                "value": "180"
+                "script_pub_key": "dqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrA==",
+                "value": "32999999999999970"
             }
         ]
     }
 }
-
-
 ```
 
 
