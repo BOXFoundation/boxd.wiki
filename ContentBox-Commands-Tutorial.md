@@ -1066,6 +1066,7 @@ echo '{"hash":"7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2"
 ## viewblockdetail
 | Protocol | Method | API |
 |----------|--------|-----|
+| SHELL |    |  tx viewblockdetail |
 | HTTP | POST |  /v1/block/detail |
 ###### Parameters
 `block hash` 
@@ -1074,64 +1075,121 @@ echo '{"hash":"7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2"
 ###### Example
 
 
+```
+SHELL
+
+./box tx  viewblockdetail  cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14
+
+//response
+getBlockDetail called
+Block
+Hash:	cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14
+Header:	BlockHeader
+--Version:	0
+--PrevBlockHash:	61fec09b2b03a87345a836b5fa60feaaad047e7b8b5009deed8345b3b897a8d9
+--TxsRoot:	8fac9ab883d4f90979603e43f102b48291ae37d12b63524ee1233bdaa4771753
+--InternalTxsRoot:	0000000000000000000000000000000000000000000000000000000000000000
+--UtxoRoot:	1936582307c8ba032ff90f90cf766e89fddec3923f3b49202de14c3ea5ed5443
+--ReceiptHash:	ee3103b210294c89e5bc4c0aace4e11605b95d13a4ef8ad490756b8f3ffb2d65
+--TimeStamp:	1566991503
+--Magic:	0
+--RootHash:	b4d6593165ad717e379f129d6c54d360cb95432617c001026a19acc81faed61e
+--DynastyHash:	53c672d902a88fc75a7acd77724f533c89a140f8d92e0edbe7dbae33b77f777c
+--Height:	3558
+--GasUsed:	21003
+--BookKeeper:	b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o
+--Bloom:	filter
+Txs:	Array
+--0	:Transaction
+--Version:	1
+--Vin:	Array
+----0	:TxIn
+----PrevOutPoint:	OutPoint
+------Hash:	0000000000000000000000000000000000000000000000000000000000000000
+------Index:	4294967295
+----ScriptSig:	0x3032306465363030
+----Sequence:	4294967295
+--Vout:	Array
+----0	:TxOut
+----Value:	5000000000
+----ScriptPubKey:	0x623131346365383630353637383665333431353533306638636337333966623431346138373433356234623631343739356436386562636136306663653732613165643866623532303333656633393762626338616630386537306430303030303030303030303030383030303030303030303030303030303030383030636139613362303030303030303030343030303030303030
+--Data:	Data
+----Type:	1
+----Content:	0x6261363130323166
+--Magic:	0
+--LockTime:	0
+InternalTxs:	Array
+Signature:	0x32303739613761326632313339333762353635636232363737396163643130393233313563373036623131383735613062663732636262656530653434333436373033313434663265306165313637626137623765343733646563313138663565386162303333366633376263653537613933383238303161623564323761323561
+IrreversibleInfo:	Nil
+```
 
 ```
 HTTP
 
-echo '{"hash":"e6ed34a5e335360b09cff34571ceba03fa364bc172601000e93d050a1e29f617"}' | http POST localhost:19190/v1/block/detail
+echo '{"hash":"cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14"}' | http POST localhost:19190/v1/block/detail
 
 //response
 {
-    "block_height": 100,
-    "block_time": "1566961321",
     "code": 0,
     "detail": {
-        "hash": "7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2",
-        "vin": [
+        "coin_base": "b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o",
+        "confirmed": false,
+        "hash": "cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14",
+        "height": 3558,
+        "internal_txs": [],
+        "prev_block_hash": "61fec09b2b03a87345a836b5fa60feaaad047e7b8b5009deed8345b3b897a8d9",
+        "signature": "2079a7a2f213937b565cb26779acd1092315c706b11875a0bf72cbbee0e44346703144f2e0ae167ba7b7e473dec118f5e8ab0336f37bce57a9382801ab5d27a25a",
+        "size": 768,
+        "time_stamp": "1566991503",
+        "txs": [
             {
-                "prev_out_detail": null,
-                "prev_out_point": "",
-                "script_sig": "",
-                "sequence": 0
+                "hash": "8fac9ab883d4f90979603e43f102b48291ae37d12b63524ee1233bdaa4771753",
+                "vin": [
+                    {
+                        "prev_out_detail": null,
+                        "prev_out_point": "",
+                        "script_sig": "",
+                        "sequence": 0
+                    }
+                ],
+                "vout": [
+                    {
+                        "addr": "b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk",
+                        "contract_info": {
+                            "data": "ba61021f",
+                            "failed": false,
+                            "fee": 0,
+                            "gas_limit": "1000000000",
+                            "gas_price": "0",
+                            "gas_used": "21003",
+                            "logs": [
+                                {
+                                    "address": "b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk",
+                                    "block_hash": "14cd27ff1092adda5aa81650a40d164d34d8271103b588ef8014f7c9edf9f0cd",
+                                    "block_number": "3558",
+                                    "data": "000000000000000000000000ce86056786e3415530f8cc739fb414a87435b4b6000000000000000000000000000000000000000000000000000000012a05f200",
+                                    "index": 0,
+                                    "removed": false,
+                                    "topics": [
+                                        "7aaa74e406a2cb9e060fd22ca236d3bd8f7eb405be960c42d6bf498581c10722"
+                                    ],
+                                    "tx_hash": "531777a4da3b23e14e52632bd137ae9182b402f1433e607909f9d483b89aac8f",
+                                    "tx_index": 0
+                                }
+                            ],
+                            "nonce": "3559"
+                        },
+                        "script_disasm": "OP_CONTRACT ce86056786e3415530f8cc739fb414a87435b4b6 795d68ebca60fce72a1ed8fb52033ef397bbc8af e70d000000000000 0000000000000000 00ca9a3b00000000 00000000",
+                        "script_pub_key": "b114ce86056786e3415530f8cc739fb414a87435b4b614795d68ebca60fce72a1ed8fb52033ef397bbc8af08e70d0000000000000800000000000000000800ca9a3b000000000400000000",
+                        "type": "contract_call",
+                        "value": "5000000000"
+                    }
+                ]
             }
         ],
-        "vout": [
-            {
-                "addr": "b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk",
-                "contract_info": {
-                    "data": "ba61021f",
-                    "failed": false,
-                    "fee": 0,
-                    "gas_limit": "1000000000",
-                    "gas_price": "0",
-                    "gas_used": "21003",
-                    "logs": [
-                        {
-                            "address": "b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk",
-                            "block_hash": "f359abcfaecedf6e0e348c0d3d0d4774f3e693f6211166a3cdae4a9b08dfe7b2",
-                            "block_number": "100",
-                            "data": "000000000000000000000000ce86056786e3415530f8cc739fb414a87435b4b6000000000000000000000000000000000000000000000000000000012a05f200",
-                            "index": 0,
-                            "removed": false,
-                            "topics": [
-                                "7aaa74e406a2cb9e060fd22ca236d3bd8f7eb405be960c42d6bf498581c10722"
-                            ],
-                            "tx_hash": "c2d949ca8d9178cb9bf3fae0f3df153cb9713ded689f3392ccf274fcfca3137a",
-                            "tx_index": 0
-                        }
-                    ],
-                    "nonce": "101"
-                },
-                "script_disasm": "OP_CONTRACT ce86056786e3415530f8cc739fb414a87435b4b6 795d68ebca60fce72a1ed8fb52033ef397bbc8af 6500000000000000 0000000000000000 00ca9a3b00000000 00000000",
-                "script_pub_key": "b114ce86056786e3415530f8cc739fb414a87435b4b614795d68ebca60fce72a1ed8fb52033ef397bbc8af0865000000000000000800000000000000000800ca9a3b000000000400000000",
-                "type": "contract_call",
-                "value": "5000000000"
-            }
-        ]
+        "version": 0
     },
-    "message": "",
-    "status": "onchain",
-    "version": 1
+    "message": ""
 }
 
 ```
