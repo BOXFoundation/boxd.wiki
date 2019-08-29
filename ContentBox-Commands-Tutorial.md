@@ -6,7 +6,11 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Get Block Height](#getblockheight)
   * [Get Block Hash](#getblockhash)
   * [Get Block Header](#getblockheader)
-  * [Get Block](#getblock)
+  * [Get Block BY Hash](#getBlockByHash)
+  * [Get Block BY Height](#getBlockByHeight)
+  * [Get Transaction Count BY Hash](#getTxCountByHash)
+  * [Get Transaction Count BY Height](#getTxCountByHeight)
+
   * [Validate Address](#validateaddress)
   * [Sign Message](#signmessage)
   * [Get Balance](#getbalance)
@@ -226,7 +230,7 @@ http POST http://localhost:19190/v1/ctl/getblockheader block_hash=347e6f15ae6d49
 }
 ```
 
-## getblock
+## getBlockByHash
 Returns a block information corresponding to the input hash value
 
 | Protocol | Method | API |
@@ -235,7 +239,7 @@ Returns a block information corresponding to the input hash value
 | HTTP | POST |  /v1/ctl/getblock |
 
 ###### Parameters
-`block_hash`  
+`block_hash`  or `height` of the block height
 ###### returns
 `blockinfo`
 ###### Example
@@ -282,28 +286,38 @@ Height:	134
 ```
 HTTP
 
-//request
-http post http://localhost:19190/v1/ctl/getblock block_hash=64666e3537d5b0da5234334848ec53fc15dbe9dec6b5653afb9a13f2814ad280
+//request use block_hash
+http post http://localhost:19190/v1/ctl/getblock block_hash=2f0ec14488bb6c134ae0708f7fbb78a5f999f312e4de26e975f7a8879a925fc8
 
 //response
 
 {
     "block": {
         "header": {
-            "candidates_hash": "Xfbg4nYTWdMKgnUFjimfzAOBU0VF9Vz0PkGYP11MlFY=",
+            "bloom": "AwAAAAAAAACAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "book_keeper": "zoYFZ4bjQVUw+Mxzn7QUqHQ1tLY=",
+            "dynasty_hash": "fHd/tzOu2+fbDi7Z+EChiTxTT3J3zXpax4+oAtlyxlM=",
+            "gas_used": "21003",
+            "height": 6255,
+            "internal_txs_root": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
             "magic": 0,
-            "period_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "prev_block_hash": "ZveiKOQy3jl80Q33PqsrJ7xMQNX3SfVLzAb1Ij/agu8=",
-            "time_stamp": "1553249313",
-            "txs_root": "AMNXKyqsEg8k4WOuDjbeJQv8/u2D2SAUKECP0s8lDis=",
+            "prev_block_hash": "K7wEWHn7lmLr7liQSCnh4vX6MpD8IlWWL5638cQDjKI=",
+            "receipt_hash": "9tX788xkikKrTFj5M5iG0mZN96r66phhWLUfbI2H5Qs=",
+            "root_hash": "nRRx+TOpKi9cJflYkJTJvIS9RtluX16ys5ZRzX6V3LU=",
+            "time_stamp": "1567060624",
+            "txs_root": "VBYF1LVQPw4wb2B+u7kRMOMsLZV7ao+6Pmo0ONfEJI4=",
+            "utxo_root": "+8lYzgg0nLPVCtyvwBEBlCICfA84a/GRHTmcVz2gk90=",
             "version": 0
         },
-        "height": 1234,
+        "internal_txs": [],
         "irreversible_info": null,
-        "signature": "IDebxMdzUhvw4cu6F4ZsDz4dIXV1ecZITw6NSmfxxrRBD+tO8uB3m6C/Z8FxSoYH/vJV158wwZcyL6gHKTkA6uM=",
+        "signature": "IHudxpBtDV//mC7CwPhMjAxkGTqzVFkDdcsr1+A9yrAHZC/33Czcw5H0UXFFS5jyOnvOL6uF+FTXZVIw70I1MS4=",
         "txs": [
             {
-                "data": null,
+                "data": {
+                    "content": "umECHw==",
+                    "type": 1
+                },
                 "lock_time": "0",
                 "magic": 0,
                 "version": 1,
@@ -313,13 +327,91 @@ http post http://localhost:19190/v1/ctl/getblock block_hash=64666e3537d5b0da5234
                             "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
                             "index": 4294967295
                         },
-                        "script_sig": "AgTSAA==",
+                        "script_sig": "AhhvAA==",
                         "sequence": 4294967295
                     }
                 ],
                 "vout": [
                     {
-                        "script_pub_key": "dqkUzoYFZ4bjQVUw+Mxzn7QUqHQ1tLaIrA==",
+                        "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
+                        "value": "5000000000"
+                    }
+                ]
+            }
+        ]
+    },
+    "code": 0,
+    "message": "ok"
+}
+```
+
+##getBlockByHeight
+
+Return block information by the block height
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl   | 
+|HTTP | POST | /v1/ctl/getBlockByHeight |
+
+###### Parameters
+`height`
+###### returns
+`blocking`
+###### Example
+
+```
+HTTP
+
+//request use height
+
+http post http://localhost:19190/v1/ctl/getBlockByHeight height=6255
+
+//response
+
+{
+    "block": {
+        "header": {
+            "bloom": "AwAAAAAAAACAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "book_keeper": "zoYFZ4bjQVUw+Mxzn7QUqHQ1tLY=",
+            "dynasty_hash": "fHd/tzOu2+fbDi7Z+EChiTxTT3J3zXpax4+oAtlyxlM=",
+            "gas_used": "21003",
+            "height": 6255,
+            "internal_txs_root": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "magic": 0,
+            "prev_block_hash": "K7wEWHn7lmLr7liQSCnh4vX6MpD8IlWWL5638cQDjKI=",
+            "receipt_hash": "9tX788xkikKrTFj5M5iG0mZN96r66phhWLUfbI2H5Qs=",
+            "root_hash": "nRRx+TOpKi9cJflYkJTJvIS9RtluX16ys5ZRzX6V3LU=",
+            "time_stamp": "1567060624",
+            "txs_root": "VBYF1LVQPw4wb2B+u7kRMOMsLZV7ao+6Pmo0ONfEJI4=",
+            "utxo_root": "+8lYzgg0nLPVCtyvwBEBlCICfA84a/GRHTmcVz2gk90=",
+            "version": 0
+        },
+        "internal_txs": [],
+        "irreversible_info": null,
+        "signature": "IHudxpBtDV//mC7CwPhMjAxkGTqzVFkDdcsr1+A9yrAHZC/33Czcw5H0UXFFS5jyOnvOL6uF+FTXZVIw70I1MS4=",
+        "txs": [
+            {
+                "data": {
+                    "content": "umECHw==",
+                    "type": 1
+                },
+                "lock_time": "0",
+                "magic": 0,
+                "version": 1,
+                "vin": [
+                    {
+                        "prev_out_point": {
+                            "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                            "index": 4294967295
+                        },
+                        "script_sig": "AhhvAA==",
+                        "sequence": 4294967295
+                    }
+                ],
+                "vout": [
+                    {
+                        "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
                         "value": "5000000000"
                     }
                 ]
@@ -331,6 +423,169 @@ http post http://localhost:19190/v1/ctl/getblock block_hash=64666e3537d5b0da5234
 }
 
 ```
+## getTxCountByHash
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl   | 
+| HTTP  | POST | /v1/ctl/block/txCountByHash|
+
+###### Parameters
+`block_hash`  
+###### returns
+`txCountInfo`
+###### Example
+
+```
+HTTP
+
+//request
+http post http://localhost:19190/v1/ctl/block/txCountByHash  block_hash=2f0ec14488bb6c134ae0708f7fbb78a5f999f312e4de26e975f7a8879a925fc8
+
+//response
+
+{
+    "code": 0,
+    "count": 1,
+    "message": "ok"
+}
+
+```
+
+## getTxCountByHeight
+
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |  | ctl   | 
+| HTTP  | POST | /v1/ctl/block/txCountByHeight|
+
+###### Parameters
+`height` of the block  
+###### returns
+`txCountInfo`
+###### Example
+
+```
+HTTP
+ //request
+
+http post http://localhost:19190/v1/ctl/block/txCountByHeight height=6255
+
+//response
+
+{
+    "code": 0,
+    "count": 1,
+    "message": "ok"
+}
+
+```
+
+## getTxByHash
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |    |   |
+| HTTP | POST |  /v1/ctl/getTxByHash |
+###### Parameters
+`block_hash`  `index` of the tx
+###### returns
+`transaction info`
+###### Example
+
+```
+HTTP
+
+//request 
+
+echo '{"block_hash":"2f0ec14488bb6c134ae0708f7fbb78a5f999f312e4de26e975f7a8879a925fc8","index":0}' | http post http://127.0.0.1:19190/v1/ctl/getTxByHash
+
+//response
+
+{
+    "Tx": {
+        "data": {
+            "content": "umECHw==",
+            "type": 1
+        },
+        "lock_time": "0",
+        "magic": 0,
+        "version": 1,
+        "vin": [
+            {
+                "prev_out_point": {
+                    "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                    "index": 4294967295
+                },
+                "script_sig": "AhhvAA==",
+                "sequence": 4294967295
+            }
+        ],
+        "vout": [
+            {
+                "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
+                "value": "5000000000"
+            }
+        ]
+    },
+    "code": 0,
+    "message": "ok"
+}
+
+```
+
+## getTxByHeight
+| Protocol | Method | API |
+|----------|--------|-----|
+| SHELL |    |   |
+| HTTP | POST | /v1/ctl/getTxByHeiht |
+###### Parameters
+`height` of the block  `index` of the tx 
+###### returns
+`transaction info`
+###### Example
+
+```
+HTTP
+
+//request
+
+echo '{"height":6255 ,"index":0}' | http post http://127.0.0.1:19190/v1/ctl/getTxByHeight
+
+//response
+
+{
+    "Tx": {
+        "data": {
+            "content": "umECHw==",
+            "type": 1
+        },
+        "lock_time": "0",
+        "magic": 0,
+        "version": 1,
+        "vin": [
+            {
+                "prev_out_point": {
+                    "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                    "index": 4294967295
+                },
+                "script_sig": "AhhvAA==",
+                "sequence": 4294967295
+            }
+        ],
+        "vout": [
+            {
+                "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
+                "value": "5000000000"
+            }
+        ]
+    },
+    "code": 0,
+    "message": "ok"
+}
+
+```
+
+
 ## validateaddress
 Verify that the entered wallet address is valid
 
@@ -1163,7 +1418,6 @@ echo '{"hash":"7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2"
     "version": 1
 }
 ```
-
 
 ## viewblockdetail
 | Protocol | Method | API |
