@@ -764,7 +764,7 @@ You must use the command line " --wallet_dir  keyfile " to configure the file be
 
 | Protocol | Method | API |
 |----------|--------|-----|
-| SHELL |  |  tx created |
+| SHELL |  |  tx signrawtx |
 
 ###### Parameters
 `rawtx`
