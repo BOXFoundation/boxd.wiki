@@ -10,7 +10,6 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Get Block BY Height](#getBlockByHeight)
   * [Get Transaction Count BY Hash](#getTxCountByHash)
   * [Get Transaction Count BY Height](#getTxCountByHeight)
-
   * [Validate Address](#validateaddress)
   * [Sign Message](#signmessage)
   * [Get Balance](#getbalance)
