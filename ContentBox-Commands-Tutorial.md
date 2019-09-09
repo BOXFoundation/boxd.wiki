@@ -37,6 +37,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [View Transaction Detail](#viewtxdetail)
   * [View Block Detail](#viewblockdetail)
   * [Make Unsigned Contract Transaction](#makeunsignedcontracttx)
+  * [Get Logs](#getlogs)
   * [Get Estimate Gas](#getEstimateGas)
   * [Get Storage At](#getStorageAt)
   * [Get Code](#getCode)
@@ -1730,8 +1731,6 @@ This interface can be used to deploy and call contracts
 
 `amount` 
 
-`gas_price` 
-
 `gas_limit`
 
 `nonce` The order in which the contract is executed must be from the beginning and in order
@@ -1747,10 +1746,10 @@ This interface can be used to deploy and call contracts
 ###### Example
 `Deploy:` 
 ```
-echo '{"from":"","to":"","amount": ,"gas_price": ,"gas_limit": ,"nonce": ,"is_deploy": ,"data":"" }'|  http post http://localhost:19110/v1/tx/makeunsignedtx/contract
+echo '{"from":"","to":"","amount": ,"gas_limit": ,"nonce": ,"is_deploy": ,"data":"" }'|  http post http://localhost:19110/v1/tx/makeunsignedtx/contract
 ```
 ```
-echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":"","amount":10000,"gas_price":2,"gas_limit":100000,"nonce":1,"is_deploy":true,"data":"608060405260f7806100126000396000f3fe6080604052600436106039576000357c0100000000000000000000000000000000000000000000000000000000900480632e1a7d4d14603b575b005b348015604657600080fd5b50607060048036036020811015605b57600080fd5b81019080803590602001909291905050506072565b005b6127108111151515608257600080fd5b3373ffffffffffffffffffffffffffffffffffffffff166108fc829081150290604051600060405180830381858888f1935050505015801560c7573d6000803e3d6000fd5b505056fea165627a7a7230582041951f9857bb67cda6bccbb59f6fdbf38eeddc244530e577d8cad6194941d38c0029" }'|  http post http://localhost:19110/v1/tx/makeunsignedtx/contract
+echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":"","amount":10000,"gas_limit":100000,"nonce":1,"is_deploy":true,"data":"608060405260f7806100126000396000f3fe6080604052600436106039576000357c0100000000000000000000000000000000000000000000000000000000900480632e1a7d4d14603b575b005b348015604657600080fd5b50607060048036036020811015605b57600080fd5b81019080803590602001909291905050506072565b005b6127108111151515608257600080fd5b3373ffffffffffffffffffffffffffffffffffffffff166108fc829081150290604051600060405180830381858888f1935050505015801560c7573d6000803e3d6000fd5b505056fea165627a7a7230582041951f9857bb67cda6bccbb59f6fdbf38eeddc244530e577d8cad6194941d38c0029" }'|  http post http://localhost:19110/v1/tx/makeunsignedtx/contract
 
 //response
 {
@@ -1859,6 +1858,97 @@ echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":"b5nknz56bVCFshSvP16TZd
 }
 
 ```
+
+###### Example
+`deploy`
+```
+
+//request
+
+./box --wallet_dir keyfile  contract deploy b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m 0 1000000 4 608060405234801561001057600080fd5b50336000806101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555061042d806100606000396000f3fe608060405234801561001057600080fd5b506004361061004c5760003560e01c8063075461721461005157806327e235e31461009b57806340c10f19146100f3578063d0679d3414610141575b600080fd5b61005961018f565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b6100dd600480360360208110156100b157600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506101b4565b6040518082815260200191505060405180910390f35b61013f6004803603604081101561010957600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff169060200190929190803590602001909291905050506101cc565b005b61018d6004803603604081101561015757600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919080359060200190929190505050610277565b005b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b60016020528060005260406000206000915090505481565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461022557610273565b80600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055505b5050565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000205410156102c3576103fd565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000206000828254039250508190555080600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055507f3990db2d31862302a685e8086b5755072a6e2b5b780af1ee81ece35ee3cd3345338383604051808473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020018373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001828152602001935050505060405180910390a15b505056fea165627a7a72305820d4ff0436c11bf91157f3e014c548d6882bebfa6238aa6cbb2806c2abc271f4470029
+Please Input Your Passphrase
+
+//response
+
+successful deployment,transaction hash:  729bf4dcfcf002afb77ff43e8910ffd3c759e85efcfe7682e4328f5f85352612
+contract address:  b5YQtbybZWcwq89ZLv7wJHCfi9R2rqva8QQ
+```
+
+`call`
+need threes steps
+
+`No1.importabi`
+```
+
+//request
+
+./box contract importabi b5YQtbybZWcwq89ZLv7wJHCfi9R2rqva8QQ vm/test/coin_sol_Coin.abi
+
+//response
+```
+`No.2 encode`
+
+```
+
+//request
+
+./box contract encode b5YQtbybZWcwq89ZLv7wJHCfi9R2rqva8QQ minter
+
+//response
+
+07546172
+```
+`No.3 call contract`
+```
+
+//request
+
+./box --wallet_dir keyfile  contract send b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m b5kcrqGMZZ8yrxYs8TcGuv9wqvBFYHBmDTd 0 1000000 2 07546172
+
+//response
+
+transaction hash:  1a92a762cfb67e7371fb56440b4cb922c624852b1a936230259d3ee1a9221d8f
+```
+
+## getlogs
+
+This interface can be used to view estimate gas
+
+|  Protocol | Method | API |
+|-----------|--------|-----|
+| SHELL  |   |  contract getlogs |
+| HTTP   | POST | /v1/contract/estimateGas|
+
+
+###### Parameters
+`hash` The hash of block ,which you want to learn 
+
+`from`  the height of block 
+
+`to` the height of block
+
+`address` 
+ 
+`topics` the log
+
+###### returns
+
+`logs`
+
+###### Example
+
+```
+//request
+
+./box contract getlogs 1a92a762cfb67e7371fb56440b4cb922c624852b1a936230259d3ee1a9221d8f  200 210 b5kcrqGMZZ8yrxYs8TcGuv9wqvBFYHBmDTd  07546172
+
+//response
+
+getLogs called
+Successful, log information: []
+```
+
+
 
 ## getEstimateGas
 
