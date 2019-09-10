@@ -24,14 +24,14 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Dump Private Key](#dumpprivkey)
   * [Import Private Key](#importprivkey)
 * [Transaction Command](#transaction-commands)
-  * [Make Unsigned Transaction](#makeunsignedtx-process)
+  * [Transfer Transaction](#transferTransaction)
     * [Make Unsigned Transaction](#makeunsignedtx)
     * [Sign Transaction](#signtx)
     * [Send Raw Transaction](#sendrawtx)
     * [Get Raw Transaction](#getrawtx)
     * [Decode Raw Transaction](#decoderawtx)
     * [Send From](#sendfrom)
-  * [Make Unsigned Contract Transaction](#makeunsignedcontracttx-process)
+  * [Contract Transaction](#contractTransaction)
     * [Deploy Contract](#deployContract)
     * [Import ABI](#importAbi)
     * [Encode Method](#encodeMethod)
@@ -40,14 +40,12 @@ ContentBox command line tools provide some commands to observe the blockchain st
     * [Get Storage At](#getStorageAt)
     * [Get Code](#getCode)
     * [Get Estimate Gas](#getEstimateGas)
-  * [Make Unsigned SplitAddr Transaction](#makeUnsignedSplitAddrTx)
+  * [SplitAddr Transaction](#SplitAddrTransaction)
     * [create](#create)
-  * [Make Unsigned Token Transaction](#makeUnsignedTokenTx)
+  * [Token Transaction](#TokenTransaction)
     * [Issue Token](#issue-token)
     * [Transfer Token](#transfer-token)
     * [Get Token Balance](#get-token-balance)
-  * [Make Unsigned Token Transfer Transaction](#makeUnsignedTokenTransfer)
-  * [Make Unsigned Combine Transaction](#makeUnsignedCombineTx)
   * [Get Transaction Information](#getTransactionInformation)
     * [Get Transaction Count BY Hash](#getTxCountByHash)
     * [Get Transaction Count BY Height](#getTxCountByHeight)    
@@ -67,7 +65,7 @@ You can insert configuration files from the command line
 
 >--config="./integration_tests/.devconfig/.box-1.yaml"
 
-###### Example
+###### Usage
 ```
 ./box ctl --config="./integration_tests/.devconfig/.box-1.yaml" getbalance b1n4ffVkctWmXptM6ojVkrA3vsrtyf9nm1e 
 
@@ -78,13 +76,11 @@ You can insert configuration files from the command line
 ## debug level
 Sets the debug level of blockchain server.
 
-###### API
-`ctl debuglevel`
 ###### Parameters
 `level`  the value of parameter level must be one of the following:  debug|info|warning|error|fatal.
 ###### returns
 none
-###### Example
+###### Usage
 
 ```
 SHELL
@@ -99,12 +95,8 @@ success
 
  Return nodes informations
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP | POST |  /v1/ctl/getnodeinfo |
-
 ###### Parameters
-
+nil
 ###### returns
 `nodes`
 ###### Examples
@@ -257,98 +249,64 @@ HTTP
 
 ## getblockheight
 
-Getblockheight returns height of current tail block
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl getblockcount |
-| HTTP | POST |  /v1/ctl/getblockheight |
+Getblockheight returns height of current  block
 
 ###### Parameters
 none
 ###### returns
-`height`  block height
-###### Example
 
+`height`  block height
+
+###### Usage
 
 ```
 SHELL
 
 ./box ctl getblockcount
 
-//response
+//Response
+
 getblockcount called
 Current Height:  134
 
 ```
 
-```
-HTTP
-http post localhost:19190/v1/ctl/getblockheight
-
-//response
-{
-    "code": 0,
-    "height": 2227,
-    "message": "ok"
-}
-```
-
 ## getblockhash
 Getblockhash returns block hash of given height
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl getblockhash |
-| HTTP | POST |  /v1/ctl/getblockhash |
 
 ###### Parameters
 `height` the block height
 ###### returns
 `height`
+
 `hash` The hash value corresponding to the block height
-###### Example
+###### Usage
 ```
 SHELL
 ./box ctl getblockhash 134
 
-//response
+//Response
+
 getblockhash called
 Block hash of height 134 is 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
 
 ```
 
-```
-HTTP
-http --json localhost:19190/v1/ctl/getblockhash height=1234
-
-//response
-{
-    "code": 0,
-    "hash": "347e6f15ae6d495d77a1afe587cd7c35bba6da64d82adee5ada83a08508fbca9",
-    "message": "ok"
-}
-```
-
 ## getblockheader
-Return information about the block header
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl getblockheader |
-| HTTP | POST |  /v1/ctl/getblockheader |
+Return information about the block header which you input the hash of block
 
 ###### Parameters
 `block_hash`  
 ###### returns
 `blockinfo`
-###### Example
+###### Usage
+
 ```
 SHELL
 
 ./box ctl getblockheader 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
 
-//response
+//Response
 
 getblockheader called
 Block Header of hash 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a is
@@ -363,34 +321,8 @@ CandidatesHash:	56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d
 
 ```
 
-```
-HTTP
-
-http POST http://localhost:19190/v1/ctl/getblockheader block_hash=347e6f15ae6d495d77a1afe587cd7c35bba6da64d82adee5ada83a08508fbca9
-
-//response
-{
-    "code": 0,
-    "header": {
-        "candidates_hash": "Xfbg4nYTWdMKgnUFjimfzAOBU0VF9Vz0PkGYP11MlFY=",
-        "magic": 0,
-        "period_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-        "prev_block_hash": "ncjT4JAkObCGNIvuoGI5bYQWkub9y6tgWb/NXT2/SRU=",
-        "time_stamp": "1554107582",
-        "txs_root": "8YAQ1t0zMe5mv1xRJW2zxNDzF7jIS6/NnhCQd72s82k=",
-        "version": 0
-    },
-    "message": "ok"
-}
-```
-
 ## getBlockByHash
 Returns a block information corresponding to the input hash value
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl getblock |
-| HTTP | POST |  /v1/ctl/getblock |
 
 ###### Parameters
 `block_hash`  or `height` of the block height
@@ -399,9 +331,10 @@ Returns a block information corresponding to the input hash value
 ###### Example
 ```
 SHELL
+
 ./box ctl getblock 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
 
-//response
+//Response
 
 getblock called
 Block info of hash 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a is
@@ -437,76 +370,10 @@ IrreversibleInfo:	Nil
 Height:	134
 
 ```
-```
-HTTP
-
-//request use block_hash
-http post http://localhost:19190/v1/ctl/getblock block_hash=2f0ec14488bb6c134ae0708f7fbb78a5f999f312e4de26e975f7a8879a925fc8
-
-//response
-
-{
-    "block": {
-        "header": {
-            "bloom": "AwAAAAAAAACAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "book_keeper": "zoYFZ4bjQVUw+Mxzn7QUqHQ1tLY=",
-            "dynasty_hash": "fHd/tzOu2+fbDi7Z+EChiTxTT3J3zXpax4+oAtlyxlM=",
-            "gas_used": "21003",
-            "height": 6255,
-            "internal_txs_root": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "magic": 0,
-            "prev_block_hash": "K7wEWHn7lmLr7liQSCnh4vX6MpD8IlWWL5638cQDjKI=",
-            "receipt_hash": "9tX788xkikKrTFj5M5iG0mZN96r66phhWLUfbI2H5Qs=",
-            "root_hash": "nRRx+TOpKi9cJflYkJTJvIS9RtluX16ys5ZRzX6V3LU=",
-            "time_stamp": "1567060624",
-            "txs_root": "VBYF1LVQPw4wb2B+u7kRMOMsLZV7ao+6Pmo0ONfEJI4=",
-            "utxo_root": "+8lYzgg0nLPVCtyvwBEBlCICfA84a/GRHTmcVz2gk90=",
-            "version": 0
-        },
-        "internal_txs": [],
-        "irreversible_info": null,
-        "signature": "IHudxpBtDV//mC7CwPhMjAxkGTqzVFkDdcsr1+A9yrAHZC/33Czcw5H0UXFFS5jyOnvOL6uF+FTXZVIw70I1MS4=",
-        "txs": [
-            {
-                "data": {
-                    "content": "umECHw==",
-                    "type": 1
-                },
-                "lock_time": "0",
-                "magic": 0,
-                "version": 1,
-                "vin": [
-                    {
-                        "prev_out_point": {
-                            "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-                            "index": 4294967295
-                        },
-                        "script_sig": "AhhvAA==",
-                        "sequence": 4294967295
-                    }
-                ],
-                "vout": [
-                    {
-                        "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
-                        "value": "5000000000"
-                    }
-                ]
-            }
-        ]
-    },
-    "code": 0,
-    "message": "ok"
-}
-```
 
 ##getBlockByHeight
 
 Return block information by the block height
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl   | 
-|HTTP | POST | /v1/ctl/getBlockByHeight |
 
 ###### Parameters
 `height`
