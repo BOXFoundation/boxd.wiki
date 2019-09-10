@@ -16,5 +16,5 @@
 - [Transaction Pool](https://github.com/BOXFoundation/boxd/wiki/TransactionPool)
 
 ### DApp Development
-- [RPC/Commands API](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
-
+- [HTTP RPC API](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
+- [Commands Line](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
