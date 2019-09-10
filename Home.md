@@ -6,7 +6,8 @@ For getting started guides and documentation, please see here:
 
 * [Resources](https://github.com/BOXFoundation/boxd/wiki/Resources)
 * [Design Overview](https://github.com/BOXFoundation/boxd/wiki/BlockChain)
-* [RPC/Commands API](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
+* [RPC API](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
+* [Command Line](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Tutorial)
 
 
 
@@ -15,4 +16,3 @@ A functional equivalent [Contentbox Testnet](http://testnet.contentbox.one/testn
 
 ## License
 BOX Payout is released under the MIT License. Please refer to the LICENSE file that accompanies this project for more information including complete terms and conditions.
-
