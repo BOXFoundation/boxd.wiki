@@ -78,12 +78,6 @@ You can insert configuration files from the command line
 ## debug level
 Sets the debug level of blockchain server.
 
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl debuglevel |
-| HTTP | POST |  /v1/ctl/debuglevel |
-
 ###### API
 `ctl debuglevel`
 ###### Parameters
@@ -91,8 +85,6 @@ Sets the debug level of blockchain server.
 ###### returns
 none
 ###### Example
-
-
 
 ```
 SHELL
@@ -103,19 +95,6 @@ SHELL
 success
 ```
 
-
-```
-HTTP
-
-http --json localhost:19190/v1/ctl/debuglevel level=info
-
-//response
-{
-    "code": 0,
-    "message": "Set debug level: info"
-}
-
-```
 ## getNodeInfo
 
  Return nodes informations
