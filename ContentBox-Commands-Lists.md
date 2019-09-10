@@ -92,126 +92,45 @@ success
 ```
 
 ## getNodeInfo
-
  Return nodes informations
 
 ###### Parameters
 nil
 ###### returns
-`nodes`
-###### Examples
+`nodes information`
+###### Usage
 ```
-HTTP
+SHELL
 
 //request
 
-http POST http://127.0.0.1:19110/v1/ctl/getnodeinfo
+./box ctl getinfo
 
 //response
 
-{
-    "nodes": [
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19119",
-                "/ip4/127.0.0.1/tcp/19119",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWGgHsb5HdJUUhaSC5BSSHmuE1esTXT1W1XX5hibtraoGb",
-            "ttl": "2562047h45m8.873645806s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19189",
-                "/ip4/127.0.0.1/tcp/19189",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWKPRAK7vBBrVv9szEin55kBnJEEuHG4gDTQEM72ByZDpA",
-            "ttl": "2562047h45m21.051601807s"
-        },
-        {
-            "addrs": [
-                "/p2p-circuit",
-                "/ip4/127.0.0.1/tcp/19159",
-                "/ip4/192.168.21.76/tcp/19159"
-            ],
-            "id": "12D3KooWQSaxCgbWakLcU69f4gmNFMszwhyHbwx4xPAhV7erDC2P",
-            "ttl": "2562047h45m12.437320807s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19179",
-                "/ip4/127.0.0.1/tcp/19179",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWSdXLNeoRQQ2a7yiS6xLpTn3LdCr8B8fqPz94Bbi7itsi",
-            "ttl": "2562047h45m20.766078807s"
-        },
-        {
-            "addrs": [
-                "/ip4/127.0.0.1/tcp/19169",
-                "/ip4/192.168.21.76/tcp/19169",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWRHVAwymCVcA8jqyjpP3r3HBkCW2q5AZRTBvtaungzFSJ",
-            "ttl": "2562047h45m12.286544807s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19139",
-                "/ip4/127.0.0.1/tcp/19139",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooW9zwdCPaaHarsJ9H2boX6KbnTDGsx3WN6G1onHB8zjvqQ",
-            "ttl": "2562047h45m7.549583806s"
-        },
-        {
-            "addrs": [
-                "/ip4/127.0.0.1/tcp/19089",
-                "/p2p-circuit",
-                "/ip4/192.168.21.76/tcp/19089"
-            ],
-            "id": "12D3KooWBmHH8CfTfJ969aN6DxU1MQWBFGU7KxxRB3TYSrbz85oe",
-            "ttl": "2562047h45m9.039597806s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19109",
-                "/p2p-circuit",
-                "/ip4/127.0.0.1/tcp/19109"
-            ],
-            "id": "12D3KooWLb1mAnZZ6Fu9fu4moLxF6jyaAGmktWQqik8Ue2cELzt6",
-            "ttl": "2562047h45m8.760585806s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19149",
-                "/ip4/127.0.0.1/tcp/19149",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWNcJQzHaNpW5vZDQbTcoLXVCyGS755hTpendGzb5Hqtcu",
-            "ttl": "2562047h45m20.966277807s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19099",
-                "/ip4/127.0.0.1/tcp/19099",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWPZNzuty367uyowvqcYkCoRQwyHwKo5Fp5BR32qvGHZQj",
-            "ttl": "2562047h45m8.921170806s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19129",
-                "/ip4/127.0.0.1/tcp/19129",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWQiFFfDt8mBvgPdZgfJ8oktMhvx6PmB2z5ovG3Dm4xRMq",
-            "ttl": "2562047h45m8.798049806s"
-        }
-    ]
-}
+GetNodeInfoResponse
+Nodes:	Array
+--0	:Node
+--Id:	12D3KooW9zwdCPaaHarsJ9H2boX6KbnTDGsx3WN6G1onHB8zjvqQ
+--Addrs:	Array
+----0	:/ip4/192.168.21.76/tcp/19139
+----1	:/ip4/127.0.0.1/tcp/19139
+----2	:/p2p-circuit
+--Ttl:	9m46.999476s
+--1	:Node
+--Id:	12D3KooWFQ2naj8XZUVyGhFzBTEMrMc6emiCEDKLjaJMsK7p8Cza
+--Addrs:	Array
+----0	:/ip4/192.168.21.76/tcp/19199
+----1	:/ip4/127.0.0.1/tcp/19199
+----2	:/p2p-circuit
+--Ttl:	9m47.006105s
+--2	:Node
+--Id:	12D3KooWKPRAK7vBBrVv9szEin55kBnJEEuHG4gDTQEM72ByZDpA
+--Addrs:	Array
+----0	:/ip4/192.168.21.76/tcp/19189
+----1	:/ip4/127.0.0.1/tcp/19189
+----2	:/p2p-circuit
+--Ttl:	9m47.000171s
 
 ```
 
@@ -219,30 +138,22 @@ http POST http://127.0.0.1:19110/v1/ctl/getnodeinfo
 
  Return peer ID informations
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP | POST |  /v1/p2p/id |
-
 ###### Parameters
-
+nil
 ###### returns
 `peerID`
-###### Examples
+###### Usage
 
 ```
-HTTP
+SHELL
 
 //request
 
- http POST http://127.0.0.1:19190/v1/ctl/getnodeinfo
+ ./box ctl peerid
 
-//response
+//Response
 
-{
-    "code": 0,
-    "message": "",
-    "peerid": "12D3KooWFQ2naj8XZUVyGhFzBTEMrMc6emiCEDKLjaJMsK7p8Cza"
-}
+Peer ID :  12D3KooWGgHsb5HdJUUhaSC5BSSHmuE1esTXT1W1XX5hibtraoGb
 
 ```
 
@@ -252,11 +163,9 @@ HTTP
 Getblockheight returns height of current  block
 
 ###### Parameters
-none
+nil
 ###### returns
-
-`height`  block height
-
+`height` : current block height
 ###### Usage
 
 ```
@@ -275,10 +184,8 @@ Current Height:  134
 Getblockhash returns block hash of given height
 
 ###### Parameters
-`height` the block height
+`height` the height of block
 ###### returns
-`height`
-
 `hash` The hash value corresponding to the block height
 ###### Usage
 ```
@@ -296,7 +203,7 @@ Block hash of height 134 is 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e2
 Return information about the block header which you input the hash of block
 
 ###### Parameters
-`block_hash`  
+`block_hash`  : the hash of block
 ###### returns
 `blockinfo`
 ###### Usage
@@ -325,7 +232,7 @@ CandidatesHash:	56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d
 Returns a block information corresponding to the input hash value
 
 ###### Parameters
-`block_hash`  or `height` of the block height
+`block_hash` : the hash of block
 ###### returns
 `blockinfo`
 ###### Example
@@ -371,178 +278,73 @@ Height:	134
 
 ```
 
-##getBlockByHeight
+## getBlockByHeight
 
 Return block information by the block height
 
 ###### Parameters
-`height`
+`height` : the height of block ,which you want to know 
 ###### returns
-`blocking`
-###### Example
+`block information`
+###### Usage
 
-```
-HTTP
-
-//request use height
-
-http post http://localhost:19190/v1/ctl/getBlockByHeight height=6255
-
-//response
-
-{
-    "block": {
-        "header": {
-            "bloom": "AwAAAAAAAACAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "book_keeper": "zoYFZ4bjQVUw+Mxzn7QUqHQ1tLY=",
-            "dynasty_hash": "fHd/tzOu2+fbDi7Z+EChiTxTT3J3zXpax4+oAtlyxlM=",
-            "gas_used": "21003",
-            "height": 6255,
-            "internal_txs_root": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "magic": 0,
-            "prev_block_hash": "K7wEWHn7lmLr7liQSCnh4vX6MpD8IlWWL5638cQDjKI=",
-            "receipt_hash": "9tX788xkikKrTFj5M5iG0mZN96r66phhWLUfbI2H5Qs=",
-            "root_hash": "nRRx+TOpKi9cJflYkJTJvIS9RtluX16ys5ZRzX6V3LU=",
-            "time_stamp": "1567060624",
-            "txs_root": "VBYF1LVQPw4wb2B+u7kRMOMsLZV7ao+6Pmo0ONfEJI4=",
-            "utxo_root": "+8lYzgg0nLPVCtyvwBEBlCICfA84a/GRHTmcVz2gk90=",
-            "version": 0
-        },
-        "internal_txs": [],
-        "irreversible_info": null,
-        "signature": "IHudxpBtDV//mC7CwPhMjAxkGTqzVFkDdcsr1+A9yrAHZC/33Czcw5H0UXFFS5jyOnvOL6uF+FTXZVIw70I1MS4=",
-        "txs": [
-            {
-                "data": {
-                    "content": "umECHw==",
-                    "type": 1
-                },
-                "lock_time": "0",
-                "magic": 0,
-                "version": 1,
-                "vin": [
-                    {
-                        "prev_out_point": {
-                            "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-                            "index": 4294967295
-                        },
-                        "script_sig": "AhhvAA==",
-                        "sequence": 4294967295
-                    }
-                ],
-                "vout": [
-                    {
-                        "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
-                        "value": "5000000000"
-                    }
-                ]
-            }
-        ]
-    },
-    "code": 0,
-    "message": "ok"
-}
-
-```
-
-
-## validateaddress
-Verify that the entered wallet address is valid
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl validateaddress  | 
-
-###### Parameters
-`address`  
-###### returns
-`true or false`
-###### Example
-
-```
-
-./box ctl validateaddress b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm
-
-//response
-
-b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm  is a valid address
-```
-
-## signmessage
-Sign a message digest of 32 bytes using managed accounts
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl signmessage |
-
-###### Parameters
-`message`
-`address`  
-###### returns
-`signature`
-###### Example
-```
-eg: ./box ctl signmessage 01b7215f1d73ed85bf031fa15d44aa75abaa0a37112233445566778899001122 b1Z83fMhGd7dVGkBw5yXA9jj3yrwRRmehUf
-
-//response
-
-Signature:  304502210096ed85e89890ac6f636b84340981f69681ddb8f9f7c09d99e09d24dd1346aeaa0220063f3614d1a77c9ac8be26075b2d6ba72f7bb8a376d46676eb8a2ef2768c0630
-
-```
-
-## getbalance
-Get the balance of an address
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl getbalance |
-| HTTP | POST |  /v1/tx/getbalance |
-
-###### Parameters
-`wallet address`  
-###### returns
-`amount`
-###### Example
 ```
 SHELL
-./box ctl getbalance b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz
 
-//response
-b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz: 99999800
+//Request
 
+./box ctl getblockbyheight 5361
+
+//Response
+
+getblockbyheight called
+Block Information
+Block
+Hash:	c80bacdd081f370e9b28ee5be8595b922ca682c886b8505c598a9263f1a7e0f5
+Header:	BlockHeader
+--Version:	0
+--PrevBlockHash:	190af62fa57f4e4140e3411a94a94754d2f971f38f7549f18ace1456e5ce7dfb
+--TxsRoot:	08f039b3260f3e89605a93381a8d03a9ffbf9ed7a2ea39d21062326ffe1c79a0
+--InternalTxsRoot:	0000000000000000000000000000000000000000000000000000000000000000
+--UtxoRoot:	9cc7286cd7358028a3fe3d4a7524109c9cec66bdfbf40339c95c7e1d7100af9d
+--ReceiptHash:	70ebef7060109e62275a4883efbdabd245d473b05ef001e0def82b15373fb683
+--TimeStamp:	1568118364
+--Magic:	0
+--RootHash:	67f3fd06342dae3cc83a6e262c983baf66593bcb9ba4f717311a9330ac00a9e4
+--DynastyHash:	53c672d902a88fc75a7acd77724f533c89a140f8d92e0edbe7dbae33b77f777c
+--Height:	5361
+--GasUsed:	0
+--BookKeeper:	b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o
+--Bloom:	filter
+Txs:	Array
+--0	:Transaction
+--Version:	1
+--Vin:	Array
+----0	:TxIn
+----PrevOutPoint:	OutPoint
+------Hash:	0000000000000000000000000000000000000000000000000000000000000000
+------Index:	4294967295
+----ScriptSig:	0x3032313466313030
+----Sequence:	4294967295
+--Vout:	Array
+----0	:TxOut
+----Value:	5000000000
+----ScriptPubKey:	0x623131346365383630353637383665333431353533306638636337333966623431346138373433356234623631343739356436386562636136306663653732613165643866623532303333656633393762626338616630386632313430303030303030303030303030383030303030303030303030303030303030383030636139613362303030303030303030343030303030303030
+--Data:	Data
+----Type:	1
+----Content:	0x6261363130323166
+--Magic:	0
+--LockTime:	0
+InternalTxs:	Array
+Signature:	0x31663261343666323335346463313336353962663334643362376234393031383064336366633039323363373065343839623835353730643939333036633065306135616665323662613462646464326639323539333435396138366437363462383530366437626465653766623931343161393363373238663236666161646461
+IrreversibleInfo:	Nil
 ```
-
-
-
-```
-HTTP
-
-echo '{"addrs":["b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz"] }'|  http post http://localhost:19190/v1/tx/getbalance
-
-//response
-{
-    "balances": [
-        "999949805"
-    ],
-    "code": 0,
-    "message": "ok"
-}
-
-```
-
-
-
 
 
 ## getnetworkid
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP | POST |  /v1/ctl/getnetwork |
-
 ###### Parameters
-`id` 
-`literal` 
+nil
 ###### returns
 `networkid`
 ###### Example
@@ -625,6 +427,71 @@ Managed Accounts:
 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
 338435f54a5d3854750f5a9dbadfdd3f12f419ec
 ```
+
+
+## validateaddress
+Verify that the entered wallet address is valid
+
+###### Parameters
+`address`  
+###### returns
+`true or false`
+###### Usage
+
+```
+SHELL
+
+//Request
+
+./box ctl validateaddress b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm
+
+//response
+
+b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm  is a valid address
+```
+
+## signmessage
+Sign a message digest of 32 bytes using managed accounts
+
+###### Parameters
+`message`
+`address`  
+###### returns
+`signature`
+###### Example
+```
+SHELL
+
+//Request
+
+./box ctl signmessage 01b7215f1d73ed85bf031fa15d44aa75abaa0a37112233445566778899001122 b1Z83fMhGd7dVGkBw5yXA9jj3yrwRRmehUf
+
+//Response
+
+Signature:  304502210096ed85e89890ac6f636b84340981f69681ddb8f9f7c09d99e09d24dd1346aeaa0220063f3614d1a77c9ac8be26075b2d6ba72f7bb8a376d46676eb8a2ef2768c0630
+
+```
+
+## getbalance
+Get the balance of an address
+
+###### Parameters
+`wallet address`  
+###### returns
+`amount`
+###### Usage
+```
+SHELL
+
+//Request
+
+./box ctl getbalance b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz
+
+//response
+b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz: 99999800
+
+```
+
 ## dumpwallet
 Dump wallet to a file，The file is stored in the root directory of boxd.
  
