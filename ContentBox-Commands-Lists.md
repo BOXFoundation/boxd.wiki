@@ -24,29 +24,30 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Dump Private Key](#dumpprivkey)
   * [Import Private Key](#importprivkey)
 * [Transaction Command](#transaction-commands)
-  * [Transfer Transaction](#transferTransaction)
+  * [Transfer Transaction](#Transfer-Transaction)
     * [Make Unsigned Transaction](#makeunsignedtx)
     * [Sign Transaction](#signtx)
     * [Send Raw Transaction](#sendrawtx)
     * [Get Raw Transaction](#getrawtx)
     * [Decode Raw Transaction](#decoderawtx)
     * [Send From](#sendfrom)
-  * [Contract Transaction](#contractTransaction)
+  * [Contract Transaction](#Contract-Transaction)
+    * [Get Nonce](#getNonce)
     * [Deploy Contract](#deployContract)
     * [Import ABI](#importAbi)
     * [Encode Method](#encodeMethod)
     * [Call Contract](#callContract)
     * [Get Logs](#getlogs)
-    * [Get Storage At](#getStorageAt)
-    * [Get Code](#getCode)
+    * [Get Storage At](#getStorageAt) 
     * [Get Estimate Gas](#getEstimateGas)
+    * [Get Code](#getCode)
   * [SplitAddr Transaction](#SplitAddrTransaction)
     * [create](#create)
   * [Token Transaction](#TokenTransaction)
     * [Issue Token](#issue-token)
     * [Transfer Token](#transfer-token)
     * [Get Token Balance](#get-token-balance)
-  * [Get Transaction Information](#getTransactionInformation)
+  * [Transaction Information](#Transaction-Information)
     * [Get Transaction Count BY Hash](#getTxCountByHash)
     * [Get Transaction Count BY Height](#getTxCountByHeight)    
     * [Get Transaction BY Hash](#getTxByHash)
@@ -711,23 +712,20 @@ echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","addrs":["b1gFAdBjy8gu3vFRbg
 
 # Transaction Commands
 
+## Transfer Transaction
+### makeunsignedtx
 
-## makeunsignedtx
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  tx created |
-| HTTP |  |  /v1/tx/makeunsignedtx |
+If you want to make normal transaction , maybe you will need some of the commands below.
 ###### Parameters
-`from addr`
-`to addrs`
-`amounts`
+`from` : Original sending address
+ 
+`to` : send address
+
+`amounts` : you want to send the amount of box
 ###### returns
 `txinfo`
 
-###### Example
-
-
+###### Usage
 ```
 SHELL
 
@@ -761,59 +759,11 @@ raw transaction:  12240a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84
 rawMsgs:  Array
 0	:123f0a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c803b54121976a914816666b318349468f8146e76e4e3751d937c14cb88ac1a1d080a121976a9146aeacee33019c341b1700de7a0485ce13f3d02b988ac1a1d0814121976a914886d68724989517491e92c420a820a9e9d5b41d688ac1a2408d2f499ecb3aacf3a121976a914816666b318349468f8146e76e4e3751d937c14cb88ac
 ```
-```
-HTTP
 
-echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":["b1dZ8aPQ2UPeYHfGV5hshyswbxRBZQjuz2L","b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1"],"amounts":[10,20]}' | http post http://127.0.0.1:19190/v1/tx/makeunsignedtx
-
-//response
-
-{
-    "code": 0,
-    "message": "",
-    "rawMsgs": [
-        "Ej8KIgogIGApUTN35F/tXPhIa3ZmSGSoE40cxSSMhCAuqyyAO1QSGXapFIFmZrMYNJRo+BRuduTjdR2TfBTLiKwaHQgKEhl2qRRq6s7jMBnDQbFwDeegSFzhPz0CuYisGh0IFBIZdqkUiG1ockmJUXSR6SxCCoIKnp1bQdaIrBokCNL0meyzqs86Ehl2qRSBZmazGDSUaPgUbnbk43Udk3wUy4is"
-    ],
-    "tx": {
-        "data": null,
-        "lock_time": "0",
-        "magic": 0,
-        "version": 0,
-        "vin": [
-            {
-                "prev_out_point": {
-                    "hash": "IGApUTN35F/tXPhIa3ZmSGSoE40cxSSMhCAuqyyAO1Q=",
-                    "index": 0
-                },
-                "script_sig": null,
-                "sequence": 0
-            }
-        ],
-        "vout": [
-            {
-                "script_pub_key": "dqkUaurO4zAZw0GxcA3noEhc4T89ArmIrA==",
-                "value": "10"
-            },
-            {
-                "script_pub_key": "dqkUiG1ockmJUXSR6SxCCoIKnp1bQdaIrA==",
-                "value": "20"
-            },
-            {
-                "script_pub_key": "dqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrA==",
-                "value": "32999999998949970"
-            }
-        ]
-    }
-}
-```
-## signtx
+### signtx
 
 You must use the command line " --wallet_dir  keyfile " to configure the file before signing. If you don't configure this ,it will report an error .Error :"account for b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m not initialled"
 And the parameter rawtx comes from the result of using the command line input with function makeunsignedtx. 
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  tx signrawtx |
 
 ###### Parameters
 `addr` : from address
@@ -821,7 +771,7 @@ And the parameter rawtx comes from the result of using the command line input wi
 ###### returns
 `txinfo`
 
-###### Example
+###### Usage
 
 ```
 SHELL
@@ -858,16 +808,10 @@ rawtx:  1290010a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c
 
 ```
 
-
-
-## getrawtx
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  tx getrawtx |
+### getrawtx
 
 ###### Parameters
-`txhash`
+`txhash` : the hash of the transaction
 ###### returns
 `txinfo`
 ###### Example
@@ -903,48 +847,14 @@ LockTime:	0
 
 ```
 
-## createrawtx
- Create a raw transaction
- 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  tx createrawtx |
-
-###### Parameters
-`from` Original sending address
-
-`txid` The hash of the transaction, separated by a comma
-
-`vout` Transaction corresponding index, same amount as txid
-
-`to`  Send address
-
-`amount` The amount of each address corresponding to the amount sent
-###### returns
-`txstring` Serialized string of unsigned transactions
-###### Example
-```
-./box tx createrawtx b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28 1 b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ,b1nYPEQWC34ca2XBBD9moV4FFMJz95inY24 90,30
-
-RESPONSE
-createRawTx called
-12260a240a2028ac97d5c3e96d9e583e26d7cd42a200e4062f8a7d7e20e58022ff08803edf6510011a1d085a121976a9141a817f3d668c39c50966aed54de330203e1e500088ac1a1d081e121976a914cd7fc20f160f110845359caed7a986ab4bbe266c88ac
-
-```
-
-## sendrawtx
+### sendrawtx
  Send a raw transaction with a hex data string
-
-| Protocol | Method | API |
-|----------|--------|-----|
-|   SHELL|       |     tx sendrawtx      |
-| HTTP | POST |  /v1/tx/sendrawtransaction |
 
 ###### Parameters
 `tx` a string containing the transaction information in hexadecimal description
 ###### returns
 `txhash` The hash of the transaction
-###### Example
+###### Usage
 
 ```
 
@@ -957,29 +867,9 @@ SHELL
 sendrawtx called
 ffb400570d9d68e043f7c88f640d18ba1e89c608459f684a733edb638adad28e
 ```
-```
-HTTP
 
-echo '{"tx":"1291010a240a20fb0905a592bc10702eae7045b2fff1b7bedd9283006575c423e94c41fb0690a710011269463044022001bc88943d5fabfc2e70a241a82c345d04983e4c0802090c5b6432f62e901e74022026467e02d17fd7cef5117ca0d9755eb6b87ee578eed4bcf41cfd62119e83a1042102f32aa1ffea2f31794949747b8655794a6fac1f2517c1e1d94bcd7de8a5eb034f1a1d0855121976a9140569f8bbea56d19ec38aa4fdfecba1cfc6db4c9288ac1a1f08e8ac15121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac"}' | http post localhost:19190/v1/tx/sendrawtransaction
-
-RESPONSE
-
-{
-    "code": 0,
-    "hash": "e3ae5d03582f6c92ab209f6e8ef796a20607b2e0b8d737b049a66c3769d9dd69",
-    "message": "success"
-}
-
-
-```
-
-
-## decoderawtx
+### decoderawtx
 Convert the bytecode of the transaction to the transaction details
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | tx decoderawtx |
 
 ###### Parameters
 `txstring` Serialized string of unsigned transactions
@@ -1014,17 +904,11 @@ LockTime:	0
 
 ```
 
-
-
-## sendfrom
+### sendfrom
 Sendfrom function sends an amount of box from a managed account to another account. There are 3 internal steps during excution:
 1. Get valid utxos of the managed account
 2. Generate a transaction using part of the utxos and input params
 3. Unlock the managed account and sign the transaction
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | tx sendfrom|
 
 ###### Parameters
 `from address`
@@ -1063,7 +947,156 @@ LockTime:	0
 23deMacBook-Pro:boxd mac$ ./box ctl getbalance b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN
 b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN: 50000
 ```
+## Contract Transaction
 
+If you want to make the transaction about  , you will need the commands below
+
+### getNonce
+you better get nonce first
+
+###### Parameters
+`addr` : The address used to send the transaction
+###### Returns
+`nonce`
+###### Usage
+
+```
+SHELL
+
+//Request
+
+./box contract nonce b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m
+
+//Response
+
+get nonce called
+Nonce :  2
+```
+
+### deployContract
+
+This interface can be used to deploy contracts
+###### Parameters
+`from` : The address used to send the transaction
+
+`amount`  
+
+`gas_limit`
+
+`nonce` The order in which the contract is executed must be from the beginning and in order
+
+`data` Encoded contract source code
+
+###### Returns
+`transaction hash`
+`contract address`
+###### Usage
+```
+SHELL
+
+//Request
+
+./box --wallet_dir keyfile contract deploy b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m 0 10000000 3 608060405234801561001057600080fd5b50336000806101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555061042d806100606000396000f3fe608060405234801561001057600080fd5b506004361061004c5760003560e01c8063075461721461005157806327e235e31461009b57806340c10f19146100f3578063d0679d3414610141575b600080fd5b61005961018f565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b6100dd600480360360208110156100b157600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506101b4565b6040518082815260200191505060405180910390f35b61013f6004803603604081101561010957600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff169060200190929190803590602001909291905050506101cc565b005b61018d6004803603604081101561015757600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919080359060200190929190505050610277565b005b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b60016020528060005260406000206000915090505481565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461022557610273565b80600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055505b5050565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000205410156102c3576103fd565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000206000828254039250508190555080600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055507f3990db2d31862302a685e8086b5755072a6e2b5b780af1ee81ece35ee3cd3345338383604051808473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020018373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001828152602001935050505060405180910390a15b505056fea165627a7a72305820d4ff0436c11bf91157f3e014c548d6882bebfa6238aa6cbb2806c2abc271f4470029
+
+//Response
+
+successful deployment,transaction hash:  299794883420ffacefefe6ab4ab806ed65dfab94a5b604e3003767bf3e2267df
+contract address:  b5h5QdPdnZJrJGougGTaYK8QyKB5Gv5Pqg9
+```
+
+### importAbi
+
+###### Parameters
+`contract_address` : from address
+
+`abi_file_name` 
+###### Return
+nil
+###### Usage
+```
+SHELL
+
+//Request
+
+./box contract importabi b5h5QdPdnZJrJGougGTaYK8QyKB5Gv5Pqg9 vm/test/coin_sol_Coin.abi
+
+//Response
+
+```
+
+### encodeMethod
+encode the method , which you want to use
+
+###### Parameters
+`contract_address`
+`methodname`
+`args` 
+###### Return
+`encode info`
+###### Usage
+```
+SHELL
+
+//Request
+
+./box contract encode b5h5QdPdnZJrJGougGTaYK8QyKB5Gv5Pqg9 minter
+
+//Response
+
+encode information :07546172
+```
+
+### callContract
+
+This interface can be used to call contracts
+###### Parameters
+`from` : The address used to send the transaction
+
+`contract_address`
+
+`amount`  
+
+`gas_limit`
+
+`nonce` The order in which the contract is executed must be from the beginning and in order
+
+`data` Encoded contract source code
+
+###### Returns
+`transaction hash`
+`contract address`
+###### Usage
+
+```
+SHELL
+
+//request
+./box --wallet_dir keyfile  contract send b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m b5eMCFy3RWDp4WnqYb8MPocu3KsVbcaE9Qj 0 1000000 7 07546172
+
+//Response
+
+Successful call,transaction hash:  c201a10f0c4714ea64842941e4490f78aa5080531cebd2ee108931ea7c0a6ffc
+```
+
+### getCode
+
+###### Parameters
+`contract_address`
+###### Returns
+`code`
+###### Usage
+```
+SHELL
+
+//Request
+
+./box contract getcode b5eMCFy3RWDp4WnqYb8MPocu3KsVbcaE9Qj
+
+//Response
+
+get code called
+Code :  608060405234801561001057600080fd5b506004361061004c5760003560e01c8063075461721461005157806327e235e31461009b57806340c10f19146100f3578063d0679d3414610141575b600080fd5b61005961018f565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b6100dd600480360360208110156100b157600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506101b4565b6040518082815260200191505060405180910390f35b61013f6004803603604081101561010957600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff169060200190929190803590602001909291905050506101cc565b005b61018d6004803603604081101561015757600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919080359060200190929190505050610277565b005b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b60016020528060005260406000206000915090505481565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461022557610273565b80600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055505b5050565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000205410156102c3576103fd565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000206000828254039250508190555080600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055507f3990db2d31862302a685e8086b5755072a6e2b5b780af1ee81ece35ee3cd3345338383604051808473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020018373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001828152602001935050505060405180910390a15b505056fea165627a7a72305820d4ff0436c11bf91157f3e014c548d6882bebfa6238aa6cbb2806c2abc271f4470029
+```
 
 ## makeunsignedcontracttx
 
@@ -1491,7 +1524,7 @@ echo '{"addr":["6YKdG2aRZdpHBktxTE2ka37CH29P5CKy5XTBY3PYWknLUczpK7M"],"token_has
 
 ```
 
-## getTransactionInformation
+## Transaction Information
 
 ### getTxCountByHash
 You can get the number of transactions in a block through the hash of the block.
