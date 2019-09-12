@@ -6,7 +6,7 @@ For getting started guides and documentation, please see here:
 
 * [Resources](https://github.com/BOXFoundation/boxd/wiki/Resources)
 * [Design Overview](https://github.com/BOXFoundation/boxd/wiki/BlockChain)
-* [RPC API](https://github.com/BOXFoundation/boxd/wiki/CententBox-RPC-tutorial)
+* [RPC API](https://github.com/BOXFoundation/boxd/wiki/CententBox-RPC-Lists)
 * [Command Line](https://github.com/BOXFoundation/boxd/wiki/ContentBox-Commands-Lists)
 
 
