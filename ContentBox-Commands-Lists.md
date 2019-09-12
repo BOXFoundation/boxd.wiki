@@ -41,9 +41,9 @@ ContentBox command line tools provide some commands to observe the blockchain st
     * [Get Logs](#getlogs)
     * [Get Storage At](#getStorageAt) 
     * [Get Estimate Gas](#getEstimateGas)
-  * [SplitAddr Transaction](#SplitAddrTransaction)
+  * [SplitAddr Transaction](#SplitAddr-Transaction)
     * [create](#create)
-  * [Token Transaction](#TokenTransaction)
+  * [Token Transaction](#Token-Transaction)
     * [Issue Token](#issue-token)
     * [Transfer Token](#transfer-token)
     * [Get Token Balance](#get-token-balance)
@@ -531,7 +531,7 @@ SHELL
 
 //Request
 
-./box ctl signmessage 01b7215f1d73ed85bf031fa15d44aa75abaa0a37112233445566778899001122 b1Z83fMhGd7dVGkBw5yXA9jj3yrwRRmehUf
+./box wallet signmessage 01b7215f1d73ed85bf031fa15d44aa75abaa0a37112233445566778899001122 b1Z83fMhGd7dVGkBw5yXA9jj3yrwRRmehUf
 
 //Response
 
@@ -552,24 +552,20 @@ SHELL
 
 //Request
 
-./box ctl getbalance b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz
+./box wallet getbalance b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz
 
 //response
 b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz: 99999800
 
 ```
 
-## dumpwallet
+### dumpwallet
 Dump wallet to a file，The file is stored in the root directory of boxd.
- 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | wallet dumpwallet|
 ###### Parameters
 `file name` The format of the file must be .txt
 ###### returns
 `info` Return the exported information
-###### Example
+###### Usage
 ```
 ./box wallet dumpwallet a.txt
 
@@ -577,19 +573,14 @@ Dump wallet to a file，The file is stored in the root directory of boxd.
 All wallets are dumped. 1 successful 10 failed
 ```
 
-
-
 ## dumpprivkey
 Dumpprivkey command dumps the private key of an account in hex string format
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | wallet dumpprivkey|
 ###### Parameters
 `wallet address`
 ###### returns
 `private key`
-###### Example
+###### Usage
 
 ```
 ./box wallet dumpprivkey 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
@@ -600,114 +591,16 @@ Address: 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
 Private Key: 997b4c62e8a876b80xxx6efadb8c8e5fxxxc9a2d0b75a49f1ce791a8ac9de22f
 ```
 
-
-
-
 ## importprivkey
 Import a private key from other wallets
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | wallet importprivkey|
 ###### Parameters
 private key
 ###### returns
 none
-###### Example
+###### Usage
 ```
 ./box wallet importprivkey bb8e90f95d7f96b6e8a03c5d8be4de100af5f52e2228e8defbe12dbbf9be828f
-```
-# Split Address Commands
-
-Split address subcommand
-## create 
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | splitaddr create|
-| HTTP | POST |v1/tx/makeunsignedtx/splitaddr|
-
-###### Parameters
-`address`
-`weight`
-###### returns
-`split address`
-`transaction info`
-###### Example
-```
-SHELL
-./box splitaddr create b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz b1po5j2EXGrMP8XuiYrFHqhK9ZYxyHN5Bye 1 b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ 2
-
-//response
-
-splitaddr create called
-Please Input Your Passphrase
-SplitAddr generated: b2TTE1EDPMBZP5NzPJQosij8uzZ9Vxt5EGm
-Tx Hash:  b756aa1441a5d2e9678febcdccf14710c8308d12ea7ff320c0c7a2ffb90404aa
-Transaction
-Version:	0
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	00a4b19348dc580b2cffd6bdf0a3adb8e9b3fb46e9db7f9d7711d7321ff76a3b
-----Index:	1
---ScriptSig:	0x3437333034353032323130306161373630666463336139373562333631393262303566313730323136653331633131653066383666353162363331346566313331313731333161333139303030323230316234613862343738636238313433383366316535353434353761303338326630326331623965613139663231623538373838633236663661626539356361373231303266333261613166666561326633313739343934393734376238363535373934613666616331663235313763316531643934626364376465386135656230333466
---Sequence:	0
-Vout:	Array
---0	:TxOut
---Value:	0
---ScriptPubKey:	0x36613134373835326531396538363831386165393262386361626238303734326663303837656638343836333134653633376132396638343830643039313436346465303033663965306161326463326534643765613031303131343161383137663364363638633339633530393636616564353464653333303230336531653530303030313032
---1	:TxOut
---Value:	99999790
---ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
-Data:	Nil
-Magic:	0
-LockTime:	0
-
-
-```
-
-
-```
-HTTP
-
-echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","addrs":["b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1","b1eS3j8bVa4epiBjvfvw8jnzsN167fjhP8a"],"weights":[1,2],"fee":20}' | http --json localhost:19190/v1/tx/makeunsignedtx/splitaddr
-
-//response
-{
-    "code": 0,
-    "message": "success",
-    "rawMsgs": [
-        "Ej8KIgog1kYRkS9d+JreE9b0MJDVf4Uj+1AaDMlWPPkBxdEICUoSGXapFOY3op+EgNCRRk3gA/ngqi3C5NfqiKwaGBIWahS0cqJm0L2JwTcGpBMsz7FvfDufyxohCP6T69wDEhl2qRTmN6KfhIDQkUZN4AP54KotwuTX6ois"
-    ],
-    "splitAddr": "b2Yw8aymEZMDPgnooq2QxV3Qpt7z2LKhXhM",
-    "tx": {
-        "data": null,
-        "lock_time": "0",
-        "magic": 0,
-        "version": 0,
-        "vin": [
-            {
-                "prev_out_point": {
-                    "hash": "1kYRkS9d+JreE9b0MJDVf4Uj+1AaDMlWPPkBxdEICUo=",
-                    "index": 0
-                },
-                "script_sig": null,
-                "sequence": 0
-            }
-        ],
-        "vout": [
-            {
-                "script_pub_key": "ahS0cqJm0L2JwTcGpBMsz7FvfDufyw==",
-                "value": "0"
-            },
-            {
-                "script_pub_key": "dqkU5jein4SA0JFGTeAD+eCqLcLk1+qIrA==",
-                "value": "999999998"
-            }
-        ]
-    }
-}
 ```
 
 # Transaction Commands
@@ -1160,15 +1053,55 @@ SHELL
 
 //Response
 ```
+## SplitAddr Transaction
+Split address subcommand
+### create 
+create a transaction about split address
+###### Parameters
+`address`
+`weight`
+###### returns
+`split address`
+`transaction info`
+###### Example
+```
+SHELL
+./box splitaddr create b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz b1po5j2EXGrMP8XuiYrFHqhK9ZYxyHN5Bye 1 b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ 2
 
-# Token Commands
+//response
 
-## issue token
+splitaddr create called
+Please Input Your Passphrase
+SplitAddr generated: b2TTE1EDPMBZP5NzPJQosij8uzZ9Vxt5EGm
+Tx Hash:  b756aa1441a5d2e9678febcdccf14710c8308d12ea7ff320c0c7a2ffb90404aa
+Transaction
+Version:	0
+Vin:	Array
+--0	:TxIn
+--PrevOutPoint:	OutPoint
+----Hash:	00a4b19348dc580b2cffd6bdf0a3adb8e9b3fb46e9db7f9d7711d7321ff76a3b
+----Index:	1
+--ScriptSig:	0x3437333034353032323130306161373630666463336139373562333631393262303566313730323136653331633131653066383666353162363331346566313331313731333161333139303030323230316234613862343738636238313433383366316535353434353761303338326630326331623965613139663231623538373838633236663661626539356361373231303266333261613166666561326633313739343934393734376238363535373934613666616331663235313763316531643934626364376465386135656230333466
+--Sequence:	0
+Vout:	Array
+--0	:TxOut
+--Value:	0
+--ScriptPubKey:	0x36613134373835326531396538363831386165393262386361626238303734326663303837656638343836333134653633376132396638343830643039313436346465303033663965306161326463326534643765613031303131343161383137663364363638633339633530393636616564353464653333303230336531653530303030313032
+--1	:TxOut
+--Value:	99999790
+--ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
+Data:	Nil
+Magic:	0
+LockTime:	0
+
+
+```
+
+## Token Transaction
+
+### issue token
 "Issue" command creates a new token with a certain name and total amount.
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  token issue |
 ###### Parameters
 `issuer` the address to create the token, and to pay for the mining fee
 
@@ -1184,10 +1117,7 @@ SHELL
 
 ###### returns
 `token address`
-###### Example
-
-
-
+###### Usage
 
 ```
 SHELL
@@ -1198,18 +1128,9 @@ SHELL
 Created Token Address:  6DXwtJyfvK5eeo2UrnvuUXm6bvv2k1fc75aBRojFhucdTQ8KgLP
 ```
 
-## transfer token
+### transfer token
 Transfer command transfer token from a managed account to another account.
 
-Params:
-- fromAddr: address of the token owner
-- tokenAddr: address of the token
-- toAddr: transfer target account address
-- amount: number of tokens to transfer
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  token transfer |
 ###### Parameters
 `fromAddr`address of the token owner
 `tokenAddr`address of the token
@@ -1217,7 +1138,7 @@ Params:
 `amount`number of tokens to transfer
 ###### returns
 `transaction hash`
-###### Example
+###### Usage
 ```
 SHELL
 
@@ -1225,14 +1146,10 @@ SHELL
 ```
 
 
-## get token balance
+### get token balance
 Get the token balance of an account
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP |  POST |  /v1/tx/gettokenbalance |
 ###### Parameters
-`token address`
+`token ID`
 `token hash`
 `token index`
 
