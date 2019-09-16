@@ -998,13 +998,13 @@ This interface can be used to view estimate gas
 ###### Parameters
 `hash` The hash of block ,which you want to learn 
 
-`from`  the height of block 
+`from`  Minimum value of block height interval 
 
-`to` the height of block
+`to` Maximum block height interval
 
-`address` 
+`address` contract address
  
-`topics` the log
+`topics` data
 
 ###### returns
 
@@ -1025,23 +1025,40 @@ Successful, log information: []
 ### getStorageAt
 This interface can be used to get the position of variables
 ###### Parameters
-`address`
-`position`
-`height`
+`address` ：contract address 
+
+`position` ： the position of variable
+
+`height` ： block height
 ###### Returns
+`position`
+###### Usage
+
+```
+SHELL
+
+//Request
+
+./box contract getstorage b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk 0 25
+
+//Response
+
+get code called
+position :  b6b43574a814b49f73ccf8305541e386670586ce000000000000000000000000
+```
 
 ### getEstimateGas
 This interface can be used to get estimate gas
 ###### Parameters
-`from` : 
+`from` :  The address used to send the transaction
 
-`to` : 
+`to` : contract address
 
-`data` : 
+`data` : data
 
-`height` : 
+`height` : In order to get an accurate result, you'd better set it to the height of the current block.
 
-`data` : 
+`timeout` : you'd better set it to 0 
 
 ###### Returns
 `estimate gas`
@@ -1051,7 +1068,11 @@ SHELL
 
 //Request
 
+./box contract estimategas b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk ba61021f 88 0
+
 //Response
+get estimate gas called
+Estimate Gas :  10335
 ```
 ## SplitAddr Transaction
 Split address subcommand
@@ -1121,11 +1142,12 @@ LockTime:	0
 
 ```
 SHELL
-./box token issue b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz box box-symbol 10000 10
-
+./box --wallet_dir keyfile  token issue b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz box box-symbol 10000 7
 //response
 
-Created Token Address:  6DXwtJyfvK5eeo2UrnvuUXm6bvv2k1fc75aBRojFhucdTQ8KgLP
+createToken called
+Please Input Your Passphrase
+Created Token Address:  7qVHZtUXCZSFR2Ez5UGfPVysG5hWsP4PvzmrEWRbyLrkrH5iqSo
 ```
 
 ### transfer token
@@ -1142,7 +1164,7 @@ Transfer command transfer token from a managed account to another account.
 ```
 SHELL
 
-./box --wallet_dir keyfile token transfer b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu  b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v  400
+## ./box --wallet_dir keyfile token transfer b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu  b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v  400
 ```
 
 
@@ -1150,16 +1172,22 @@ SHELL
 Get the token balance of an account
 ###### Parameters
 `token ID`
-`token hash`
-`token index`
+`addr`
 
 ###### returns
 `balance`
 ###### Example
 ```
-HTTP
+SHELL
 
-echo '{"addr":["6YKdG2aRZdpHBktxTE2ka37CH29P5CKy5XTBY3PYWknLUczpK7M"],"token_hash":"b365f282520a53717665fcfb32fc8db549961447b90e40f919107a1b6d8aa48f","token_index":1}'| http post localhost:19190/v1/tx/gettokenbalance
+//Request
+
+../box --config .devconfig/.box-1.yaml token getbalance 2beGDq54u8YB3CGZ4TG8XGgCrUuPyTb5Jj7DfLaLVM53a8mhMRZ  b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m
+
+//Response
+
+getTokenBalance called
+b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m: 100000000000
 
 ```
 
@@ -1327,50 +1355,6 @@ Magic:	0
 LockTime:	0
 ```
 
-### fetchutxos
-
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP | v1/tx/fetchutxos |
-
-###### Parameters
-`adddr`
-`amount`
-`token_hash`
-`token_index`
-###### returns
-`utxos`
-###### Example
-```
-HTTP
-
-echo '{"addr":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","amount":10,"token_hash":"","token_index":1}'| http post localhost:19190/v1/tx/fetchutxos
-
-
-RESPONSE
-
-{
-    "code": 0,
-    "message": "ok",
-    "utxos": [
-        {
-            "block_height": 9097,
-            "is_coinbase": false,
-            "is_spent": false,
-            "out_point": {
-                "hash": "4JOA0prUaV7A1ji5vHCEaWF73wOYYXBaWMHrvC2h9o0=",
-                "index": 1
-            },
-            "tx_out": {
-                "script_pub_key": "dqkUMa1NVlHigNALpLLsPZWI6eeCdZiIrA==",
-                "value": "449895"
-            }
-        }
-    ]
-}
-
-```
 
 
  
