@@ -13,16 +13,6 @@ ContentBox command line tools provide some commands to observe the blockchain st
     * [Get Block BY Hash](#getBlockByHash)
     * [Get Block BY Height](#getBlockByHeight)
     * [View Block Detail](#viewblockdetail)
-* [Wallet Command](#wallet-commands)
-  * [New Account](#newaccount)
-  * [List Accounts](#listaccounts)
-  * [Get Wallet Info](#getwalletinfo)
-  * [Validate Address](#validateaddress)
-  * [Sign Message](#signmessage)
-  * [Get Balance](#getbalance)
-  * [Dump Wallet](#dumpwallet)
-  * [Dump Private Key](#dumpprivkey)
-  * [Import Private Key](#importprivkey)
 * [Transaction Command](#transaction-commands)
   * [Make Unsigned Transaction](#makeunsignedtx-process)
     * [Make Unsigned Transaction](#makeunsignedtx)
@@ -124,33 +114,6 @@ http POST http://127.0.0.1:19110/v1/ctl/getnodeinfo
             ],
             "id": "12D3KooWGgHsb5HdJUUhaSC5BSSHmuE1esTXT1W1XX5hibtraoGb",
             "ttl": "2562047h45m8.873645806s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19189",
-                "/ip4/127.0.0.1/tcp/19189",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWKPRAK7vBBrVv9szEin55kBnJEEuHG4gDTQEM72ByZDpA",
-            "ttl": "2562047h45m21.051601807s"
-        },
-        {
-            "addrs": [
-                "/p2p-circuit",
-                "/ip4/127.0.0.1/tcp/19159",
-                "/ip4/192.168.21.76/tcp/19159"
-            ],
-            "id": "12D3KooWQSaxCgbWakLcU69f4gmNFMszwhyHbwx4xPAhV7erDC2P",
-            "ttl": "2562047h45m12.437320807s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19179",
-                "/ip4/127.0.0.1/tcp/19179",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWSdXLNeoRQQ2a7yiS6xLpTn3LdCr8B8fqPz94Bbi7itsi",
-            "ttl": "2562047h45m20.766078807s"
         },
     ]
 }
