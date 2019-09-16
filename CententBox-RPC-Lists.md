@@ -77,32 +77,11 @@ You can insert configuration files from the command line
 
 ## debug level
 Sets the debug level of blockchain server.
-
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl debuglevel |
-| HTTP | POST |  /v1/ctl/debuglevel |
-
-###### API
-`ctl debuglevel`
 ###### Parameters
 `level`  the value of parameter level must be one of the following:  debug|info|warning|error|fatal.
 ###### returns
 none
-###### Example
-
-
-
-```
-SHELL
-
-./box ctl debuglevel info
-
-//response
-success
-```
-
+###### Usage
 
 ```
 HTTP
@@ -120,15 +99,12 @@ http --json localhost:19190/v1/ctl/debuglevel level=info
 
  Return nodes informations
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP | POST |  /v1/ctl/getnodeinfo |
 
 ###### Parameters
 
 ###### returns
 `nodes`
-###### Examples
+###### Usage
 ```
 HTTP
 
@@ -176,69 +152,6 @@ http POST http://127.0.0.1:19110/v1/ctl/getnodeinfo
             "id": "12D3KooWSdXLNeoRQQ2a7yiS6xLpTn3LdCr8B8fqPz94Bbi7itsi",
             "ttl": "2562047h45m20.766078807s"
         },
-        {
-            "addrs": [
-                "/ip4/127.0.0.1/tcp/19169",
-                "/ip4/192.168.21.76/tcp/19169",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWRHVAwymCVcA8jqyjpP3r3HBkCW2q5AZRTBvtaungzFSJ",
-            "ttl": "2562047h45m12.286544807s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19139",
-                "/ip4/127.0.0.1/tcp/19139",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooW9zwdCPaaHarsJ9H2boX6KbnTDGsx3WN6G1onHB8zjvqQ",
-            "ttl": "2562047h45m7.549583806s"
-        },
-        {
-            "addrs": [
-                "/ip4/127.0.0.1/tcp/19089",
-                "/p2p-circuit",
-                "/ip4/192.168.21.76/tcp/19089"
-            ],
-            "id": "12D3KooWBmHH8CfTfJ969aN6DxU1MQWBFGU7KxxRB3TYSrbz85oe",
-            "ttl": "2562047h45m9.039597806s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19109",
-                "/p2p-circuit",
-                "/ip4/127.0.0.1/tcp/19109"
-            ],
-            "id": "12D3KooWLb1mAnZZ6Fu9fu4moLxF6jyaAGmktWQqik8Ue2cELzt6",
-            "ttl": "2562047h45m8.760585806s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19149",
-                "/ip4/127.0.0.1/tcp/19149",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWNcJQzHaNpW5vZDQbTcoLXVCyGS755hTpendGzb5Hqtcu",
-            "ttl": "2562047h45m20.966277807s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19099",
-                "/ip4/127.0.0.1/tcp/19099",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWPZNzuty367uyowvqcYkCoRQwyHwKo5Fp5BR32qvGHZQj",
-            "ttl": "2562047h45m8.921170806s"
-        },
-        {
-            "addrs": [
-                "/ip4/192.168.21.76/tcp/19129",
-                "/ip4/127.0.0.1/tcp/19129",
-                "/p2p-circuit"
-            ],
-            "id": "12D3KooWQiFFfDt8mBvgPdZgfJ8oktMhvx6PmB2z5ovG3Dm4xRMq",
-            "ttl": "2562047h45m8.798049806s"
-        }
     ]
 }
 
@@ -248,15 +161,11 @@ http POST http://127.0.0.1:19110/v1/ctl/getnodeinfo
 
  Return peer ID informations
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP | POST |  /v1/p2p/id |
-
 ###### Parameters
 
 ###### returns
 `peerID`
-###### Examples
+###### Usage
 
 ```
 HTTP
@@ -280,28 +189,12 @@ HTTP
 
 Getblockheight returns height of current tail block
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl getblockcount |
-| HTTP | POST |  /v1/ctl/getblockheight |
-
 ###### Parameters
 none
 ###### returns
 `height`  block height
-###### Example
+###### Usage
 
-
-```
-SHELL
-
-./box ctl getblockcount
-
-//response
-getblockcount called
-Current Height:  134
-
-```
 
 ```
 HTTP
@@ -318,26 +211,13 @@ http post localhost:19190/v1/ctl/getblockheight
 ## getblockhash
 Getblockhash returns block hash of given height
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl getblockhash |
-| HTTP | POST |  /v1/ctl/getblockhash |
 
 ###### Parameters
 `height` the block height
 ###### returns
 `height`
 `hash` The hash value corresponding to the block height
-###### Example
-```
-SHELL
-./box ctl getblockhash 134
-
-//response
-getblockhash called
-Block hash of height 134 is 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
-
-```
+###### Usage
 
 ```
 HTTP
@@ -354,35 +234,12 @@ http --json localhost:19190/v1/ctl/getblockhash height=1234
 ## getblockheader
 Return information about the block header
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl getblockheader |
-| HTTP | POST |  /v1/ctl/getblockheader |
 
 ###### Parameters
 `block_hash`  
 ###### returns
 `blockinfo`
-###### Example
-```
-SHELL
-
-./box ctl getblockheader 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
-
-//response
-
-getblockheader called
-Block Header of hash 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a is
-BlockHeader
-Version:	0
-PrevBlockHash:	1549bf3d5dcdbf5960abcbfde69216846d3962a0ee8b3486b0392490e0d3c89d
-TxsRoot:	69f3acbd7790109ecdaf4bc8b817f3d0c4b36d25515cbf66ee3133ddd61080f1
-TimeStamp:	1554107582
-Magic:	0
-PeriodHash:	0000000000000000000000000000000000000000000000000000000000000000
-CandidatesHash:	56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d
-
-```
+###### Usage
 
 ```
 HTTP
@@ -408,56 +265,12 @@ http POST http://localhost:19190/v1/ctl/getblockheader block_hash=347e6f15ae6d49
 ## getBlockByHash
 Returns a block information corresponding to the input hash value
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl getblock |
-| HTTP | POST |  /v1/ctl/getblock |
-
 ###### Parameters
 `block_hash`  or `height` of the block height
 ###### returns
 `blockinfo`
-###### Example
-```
-SHELL
-./box ctl getblock 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
+###### Usage
 
-//response
-
-getblock called
-Block info of hash 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a is
-Block
-Hash:	922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
-Header:	BlockHeader
---Version:	0
---PrevBlockHash:	1549bf3d5dcdbf5960abcbfde69216846d3962a0ee8b3486b0392490e0d3c89d
---TxsRoot:	69f3acbd7790109ecdaf4bc8b817f3d0c4b36d25515cbf66ee3133ddd61080f1
---TimeStamp:	1554107582
---Magic:	0
---PeriodHash:	0000000000000000000000000000000000000000000000000000000000000000
---CandidatesHash:	56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d
-Txs:	Array
---0	:Transaction
---Version:	1
---Vin:	Array
-----0	:TxIn
-----PrevOutPoint:	OutPoint
-------Hash:	0000000000000000000000000000000000000000000000000000000000000000
-------Index:	4294967295
-----ScriptSig:	0x303138363030
-----Sequence:	4294967295
---Vout:	Array
-----0	:TxOut
-----Value:	5000000000
-----ScriptPubKey:	0x3736613931346365383630353637383665333431353533306638636337333966623431346138373433356234623638386163
---Data:	Nil
---Magic:	0
---LockTime:	0
-Signature:	0x32306164663863626132386465323462383835393730613865333236376532363437383431333063336362633638396437663531633935323535653735663238353531626536346136663930366664386365323361326135626663373064343436303039343865373761653432363061363635653738323338323464313964313635
-IrreversibleInfo:	Nil
-Height:	134
-
-```
 ```
 HTTP
 
@@ -524,16 +337,11 @@ http post http://localhost:19190/v1/ctl/getblock block_hash=2f0ec14488bb6c134ae0
 
 Return block information by the block height
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl   | 
-|HTTP | POST | /v1/ctl/getBlockByHeight |
-
 ###### Parameters
 `height`
 ###### returns
 `blocking`
-###### Example
+###### Usage
 
 ```
 HTTP
@@ -599,73 +407,13 @@ http post http://localhost:19190/v1/ctl/getBlockByHeight height=6255
 
 ```
 
-
-## validateaddress
-Verify that the entered wallet address is valid
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl validateaddress  | 
-
-###### Parameters
-`address`  
-###### returns
-`true or false`
-###### Example
-
-```
-
-./box ctl validateaddress b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm
-
-//response
-
-b1pXf4SkERk7FS1rbJ3SsuXLHA5zEzejFWm  is a valid address
-```
-
-## signmessage
-Sign a message digest of 32 bytes using managed accounts
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl signmessage |
-
-###### Parameters
-`message`
-`address`  
-###### returns
-`signature`
-###### Example
-```
-eg: ./box ctl signmessage 01b7215f1d73ed85bf031fa15d44aa75abaa0a37112233445566778899001122 b1Z83fMhGd7dVGkBw5yXA9jj3yrwRRmehUf
-
-//response
-
-Signature:  304502210096ed85e89890ac6f636b84340981f69681ddb8f9f7c09d99e09d24dd1346aeaa0220063f3614d1a77c9ac8be26075b2d6ba72f7bb8a376d46676eb8a2ef2768c0630
-
-```
-
 ## getbalance
 Get the balance of an address
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl getbalance |
-| HTTP | POST |  /v1/tx/getbalance |
-
 ###### Parameters
 `wallet address`  
 ###### returns
 `amount`
-###### Example
-```
-SHELL
-./box ctl getbalance b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz
-
-//response
-b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz: 99999800
-
-```
-
+###### Usage
 
 
 ```
@@ -684,22 +432,14 @@ echo '{"addrs":["b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz"] }'|  http post http://loc
 
 ```
 
-
-
-
-
 ## getnetworkid
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP | POST |  /v1/ctl/getnetwork |
 
 ###### Parameters
 `id` 
 `literal` 
 ###### returns
 `networkid`
-###### Example
+###### Usage
 ```
 http post http://localhost:19190/v1/ctl/getnetwork 
 
@@ -713,237 +453,15 @@ RESPONSE
 ```
 
 
-# Wallet Commands
-
-## newaccount
-New account command creates a new pair of secp256k1 key and store it in a new keystore file. The keystore file is in the wallet folder which is specified by tag "wallet_dir", and the default path of the folder is $USER_HOME/.box_keystore. 
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  wallet newaccount |
-
-###### Parameters
-none 
-###### returns
-none
-###### Example
-
-```
-./box wallet newaccount
-
-//response
-Please Input Your Passphrase
-Created new account: fd4b3ab8da1e735c759896a2beed54fbbd0de48d
-Address:b1ru6jrkmK1K7yk8AUrfTYoPGv1Nwnj4KNQ
-```
-
-## listaccounts
-List accounts command prints all the valid accounts in the keystore folder.
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | wallet listaccounts|
-###### Parameters
-none 
-###### returns
-none
-###### Example
-
-
-```
-./box wallet listaccounts
-
-//response
-Managed Accounts:
-01b7215f1d73ed85bf031fa15d44aa75abaa0a37
-338435f54a5d3854750f5a9dbadfdd3f12f419ec
-```
-## getwalletinfo
-List accounts command prints all the valid accounts in the keystore folder.
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | wallet listaccounts|
-###### Parameters
-none 
-###### returns
-none
-###### Example
-
-
-```
-./box wallet listaccounts
-
-//response
-Managed Accounts:
-01b7215f1d73ed85bf031fa15d44aa75abaa0a37
-338435f54a5d3854750f5a9dbadfdd3f12f419ec
-```
-## dumpwallet
-Dump wallet to a file，The file is stored in the root directory of boxd.
- 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | wallet dumpwallet|
-###### Parameters
-`file name` The format of the file must be .txt
-###### returns
-`info` Return the exported information
-###### Example
-```
-./box wallet dumpwallet a.txt
-
-//response
-All wallets are dumped. 1 successful 10 failed
-```
-
-
-
-## dumpprivkey
-Dumpprivkey command dumps the private key of an account in hex string format
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | wallet dumpprivkey|
-###### Parameters
-`wallet address`
-###### returns
-`private key`
-###### Example
-
-```
-./box wallet dumpprivkey 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
-
-//response
-Please Input Your Passphrase
-Address: 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
-Private Key: 997b4c62e8a876b80xxx6efadb8c8e5fxxxc9a2d0b75a49f1ce791a8ac9de22f
-```
-
-
-
-
-## importprivkey
-Import a private key from other wallets
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | wallet importprivkey|
-###### Parameters
-private key
-###### returns
-none
-###### Example
-```
-./box wallet importprivkey bb8e90f95d7f96b6e8a03c5d8be4de100af5f52e2228e8defbe12dbbf9be828f
-```
-# Split Address Commands
-
-Split address subcommand
-## create 
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | splitaddr create|
-| HTTP | POST |v1/tx/makeunsignedtx/splitaddr|
-
-###### Parameters
-`address`
-`weight`
-###### returns
-`split address`
-`transaction info`
-###### Example
-```
-SHELL
-./box splitaddr create b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz b1po5j2EXGrMP8XuiYrFHqhK9ZYxyHN5Bye 1 b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ 2
-
-//response
-
-splitaddr create called
-Please Input Your Passphrase
-SplitAddr generated: b2TTE1EDPMBZP5NzPJQosij8uzZ9Vxt5EGm
-Tx Hash:  b756aa1441a5d2e9678febcdccf14710c8308d12ea7ff320c0c7a2ffb90404aa
-Transaction
-Version:	0
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	00a4b19348dc580b2cffd6bdf0a3adb8e9b3fb46e9db7f9d7711d7321ff76a3b
-----Index:	1
---ScriptSig:	0x3437333034353032323130306161373630666463336139373562333631393262303566313730323136653331633131653066383666353162363331346566313331313731333161333139303030323230316234613862343738636238313433383366316535353434353761303338326630326331623965613139663231623538373838633236663661626539356361373231303266333261613166666561326633313739343934393734376238363535373934613666616331663235313763316531643934626364376465386135656230333466
---Sequence:	0
-Vout:	Array
---0	:TxOut
---Value:	0
---ScriptPubKey:	0x36613134373835326531396538363831386165393262386361626238303734326663303837656638343836333134653633376132396638343830643039313436346465303033663965306161326463326534643765613031303131343161383137663364363638633339633530393636616564353464653333303230336531653530303030313032
---1	:TxOut
---Value:	99999790
---ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
-Data:	Nil
-Magic:	0
-LockTime:	0
-
-
-```
-
-
-```
-HTTP
-
-echo '{"from":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","addrs":["b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1","b1eS3j8bVa4epiBjvfvw8jnzsN167fjhP8a"],"weights":[1,2],"fee":20}' | http --json localhost:19190/v1/tx/makeunsignedtx/splitaddr
-
-//response
-{
-    "code": 0,
-    "message": "success",
-    "rawMsgs": [
-        "Ej8KIgog1kYRkS9d+JreE9b0MJDVf4Uj+1AaDMlWPPkBxdEICUoSGXapFOY3op+EgNCRRk3gA/ngqi3C5NfqiKwaGBIWahS0cqJm0L2JwTcGpBMsz7FvfDufyxohCP6T69wDEhl2qRTmN6KfhIDQkUZN4AP54KotwuTX6ois"
-    ],
-    "splitAddr": "b2Yw8aymEZMDPgnooq2QxV3Qpt7z2LKhXhM",
-    "tx": {
-        "data": null,
-        "lock_time": "0",
-        "magic": 0,
-        "version": 0,
-        "vin": [
-            {
-                "prev_out_point": {
-                    "hash": "1kYRkS9d+JreE9b0MJDVf4Uj+1AaDMlWPPkBxdEICUo=",
-                    "index": 0
-                },
-                "script_sig": null,
-                "sequence": 0
-            }
-        ],
-        "vout": [
-            {
-                "script_pub_key": "ahS0cqJm0L2JwTcGpBMsz7FvfDufyw==",
-                "value": "0"
-            },
-            {
-                "script_pub_key": "dqkU5jein4SA0JFGTeAD+eCqLcLk1+qIrA==",
-                "value": "999999998"
-            }
-        ]
-    }
-}
-```
-
 # Transaction Commands
 
 ## getTxCountByHash
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl   | 
-| HTTP  | POST | /v1/ctl/block/txCountByHash|
 
 ###### Parameters
 `block_hash`  
 ###### returns
 `txCountInfo`
-###### Example
+###### Usage
 
 ```
 HTTP
@@ -963,16 +481,12 @@ http post http://localhost:19190/v1/ctl/block/txCountByHash  block_hash=2f0ec144
 
 ## getTxCountByHeight
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | ctl   | 
-| HTTP  | POST | /v1/ctl/block/txCountByHeight|
 
 ###### Parameters
 `height` of the block  
 ###### returns
 `txCountInfo`
-###### Example
+###### Usage
 
 ```
 HTTP
@@ -991,15 +505,12 @@ http post http://localhost:19190/v1/ctl/block/txCountByHeight height=6255
 ```
 
 ## getTxByHash
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |    |   |
-| HTTP | POST |  /v1/ctl/getTxByHash |
+
 ###### Parameters
 `block_hash`  `index` of the tx
 ###### returns
 `transaction info`
-###### Example
+###### Usage
 
 ```
 HTTP
@@ -1043,15 +554,12 @@ echo '{"block_hash":"2f0ec14488bb6c134ae0708f7fbb78a5f999f312e4de26e975f7a8879a9
 ```
 
 ## getTxByHeight
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |    |   |
-| HTTP | POST | /v1/ctl/getTxByHeiht |
+
 ###### Parameters
 `height` of the block  `index` of the tx 
 ###### returns
 `transaction info`
-###### Example
+###### Usage
 
 ```
 HTTP
@@ -1097,10 +605,6 @@ echo '{"height":6255 ,"index":0}' | http post http://127.0.0.1:19190/v1/ctl/getT
 
 ## makeunsignedtx
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  tx created |
-| HTTP |  |  /v1/tx/makeunsignedtx |
 ###### Parameters
 `from addr`
 `to addrs`
@@ -1108,42 +612,8 @@ echo '{"height":6255 ,"index":0}' | http post http://127.0.0.1:19190/v1/ctl/getT
 ###### returns
 `txinfo`
 
-###### Example
+###### Usage
 
-
-```
-SHELL
-
-./box tx createtx b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m b1dZ8aPQ2UPeYHfGV5hshyswbxRBZQjuz2L,b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1 10,20
-
-//response
-
-transaction:  Transaction
-Version:	0
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	0x32303630323935313333373765343566656435636638343836623736363634383634613831333864316363353234386338343230326561623263383033623534
-----Index:	0
---ScriptSig:	Array
---Sequence:	0
-Vout:	Array
---0	:TxOut
---Value:	10
---ScriptPubKey:	0x3736613931343661656163656533333031396333343162313730306465376130343835636531336633643032623938386163
---1	:TxOut
---Value:	20
---ScriptPubKey:	0x3736613931343838366436383732343938393531373439316539326334323061383230613965396435623431643638386163
---2	:TxOut
---Value:	32999999998949970
---ScriptPubKey:	0x3736613931343831363636366233313833343934363866383134366537366534653337353164393337633134636238386163
-Data:	Nil
-Magic:	0
-LockTime:	0
-raw transaction:  12240a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c803b541a1d080a121976a9146aeacee33019c341b1700de7a0485ce13f3d02b988ac1a1d0814121976a914886d68724989517491e92c420a820a9e9d5b41d688ac1a2408d2f499ecb3aacf3a121976a914816666b318349468f8146e76e4e3751d937c14cb88ac
-rawMsgs:  Array
-0	:123f0a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c803b54121976a914816666b318349468f8146e76e4e3751d937c14cb88ac1a1d080a121976a9146aeacee33019c341b1700de7a0485ce13f3d02b988ac1a1d0814121976a914886d68724989517491e92c420a820a9e9d5b41d688ac1a2408d2f499ecb3aacf3a121976a914816666b318349468f8146e76e4e3751d937c14cb88ac
-```
 ```
 HTTP
 
@@ -1286,60 +756,15 @@ LockTime:	0
 
 ```
 
-## createrawtx
- Create a raw transaction
- 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  tx createrawtx |
-
-###### Parameters
-`from` Original sending address
-
-`txid` The hash of the transaction, separated by a comma
-
-`vout` Transaction corresponding index, same amount as txid
-
-`to`  Send address
-
-`amount` The amount of each address corresponding to the amount sent
-###### returns
-`txstring` Serialized string of unsigned transactions
-###### Example
-```
-./box tx createrawtx b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28 1 b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ,b1nYPEQWC34ca2XBBD9moV4FFMJz95inY24 90,30
-
-RESPONSE
-createRawTx called
-12260a240a2028ac97d5c3e96d9e583e26d7cd42a200e4062f8a7d7e20e58022ff08803edf6510011a1d085a121976a9141a817f3d668c39c50966aed54de330203e1e500088ac1a1d081e121976a914cd7fc20f160f110845359caed7a986ab4bbe266c88ac
-
-```
-
 ## sendrawtx
  Send a raw transaction with a hex data string
-
-| Protocol | Method | API |
-|----------|--------|-----|
-|   SHELL|       |     tx sendrawtx      |
-| HTTP | POST |  /v1/tx/sendrawtransaction |
 
 ###### Parameters
 `tx` a string containing the transaction information in hexadecimal description
 ###### returns
 `txhash` The hash of the transaction
-###### Example
+###### Usage
 
-```
-
-SHELL
-
-./box tx sendrawtx 1290010a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c803b54126a473045022100dc42cfb8348bb10d91278069912351e7271c4e4744fd0f91de6451c6c227a6f602200ebf1c3fcfd47e609a539e59769b77e83690dc628bf246b9cfe49ca2154648bb2103ac5906f34b6f12150d49942dcd3df4b30716cb78abc9e3f6e488e2c1f28ab8bd1a1d080a121976a9146aeacee33019c341b1700de7a0485ce13f3d02b988ac1a1d0814121976a914886d68724989517491e92c420a820a9e9d5b41d688ac1a24089297cdecb3aacf3a121976a914816666b318349468f8146e76e4e3751d937c14cb88ac
-
-//response
-
-sendrawtx called
-ffb400570d9d68e043f7c88f640d18ba1e89c608459f684a733edb638adad28e
-```
 ```
 HTTP
 
@@ -1496,43 +921,11 @@ RESPONSE
 
 ## viewtxdetail
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |    |  tx viewtxdetail |
-| HTTP | POST |  /v1/tx/detail |
 ###### Parameters
 `transaction hash` 
 ###### returns
 `transaction info`
-###### Example
-
-
-```
-SHELL
-
-./box tx viewtxdetail 7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2
-
-//response
-getrawtx called
-Transaction
-Version:	1
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	0000000000000000000000000000000000000000000000000000000000000000
-----Index:	4294967295
---ScriptSig:	0x303136343030
---Sequence:	4294967295
-Vout:	Array
---0	:TxOut
---Value:	5000000000
---ScriptPubKey:	0x623131346365383630353637383665333431353533306638636337333966623431346138373433356234623631343739356436386562636136306663653732613165643866623532303333656633393762626338616630383635303030303030303030303030303030383030303030303030303030303030303030383030636139613362303030303030303030343030303030303030
-Data:	Data
---Type:	1
---Content:	0x6261363130323166
-Magic:	0
-LockTime:	0
-```
+###### Usage
 
 ```
 HTTP
@@ -1595,64 +988,12 @@ echo '{"hash":"7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2"
 ```
 
 ## viewblockdetail
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |    |  tx viewblockdetail |
-| HTTP | POST |  /v1/block/detail |
+
 ###### Parameters
 `block hash` 
 ###### returns
 `block info`
-###### Example
-
-
-```
-SHELL
-
-./box tx  viewblockdetail  cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14
-
-//response
-getBlockDetail called
-Block
-Hash:	cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14
-Header:	BlockHeader
---Version:	0
---PrevBlockHash:	61fec09b2b03a87345a836b5fa60feaaad047e7b8b5009deed8345b3b897a8d9
---TxsRoot:	8fac9ab883d4f90979603e43f102b48291ae37d12b63524ee1233bdaa4771753
---InternalTxsRoot:	0000000000000000000000000000000000000000000000000000000000000000
---UtxoRoot:	1936582307c8ba032ff90f90cf766e89fddec3923f3b49202de14c3ea5ed5443
---ReceiptHash:	ee3103b210294c89e5bc4c0aace4e11605b95d13a4ef8ad490756b8f3ffb2d65
---TimeStamp:	1566991503
---Magic:	0
---RootHash:	b4d6593165ad717e379f129d6c54d360cb95432617c001026a19acc81faed61e
---DynastyHash:	53c672d902a88fc75a7acd77724f533c89a140f8d92e0edbe7dbae33b77f777c
---Height:	3558
---GasUsed:	21003
---BookKeeper:	b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o
---Bloom:	filter
-Txs:	Array
---0	:Transaction
---Version:	1
---Vin:	Array
-----0	:TxIn
-----PrevOutPoint:	OutPoint
-------Hash:	0000000000000000000000000000000000000000000000000000000000000000
-------Index:	4294967295
-----ScriptSig:	0x3032306465363030
-----Sequence:	4294967295
---Vout:	Array
-----0	:TxOut
-----Value:	5000000000
-----ScriptPubKey:	0x623131346365383630353637383665333431353533306638636337333966623431346138373433356234623631343739356436386562636136306663653732613165643866623532303333656633393762626338616630386537306430303030303030303030303030383030303030303030303030303030303030383030636139613362303030303030303030343030303030303030
---Data:	Data
-----Type:	1
-----Content:	0x6261363130323166
---Magic:	0
---LockTime:	0
-InternalTxs:	Array
-Signature:	0x32303739613761326632313339333762353635636232363737396163643130393233313563373036623131383735613062663732636262656530653434333436373033313434663265306165313637626137623765343733646563313138663565386162303333366633376263653537613933383238303161623564323761323561
-IrreversibleInfo:	Nil
-```
+###### Usage
 
 ```
 HTTP
@@ -1920,13 +1261,7 @@ transaction hash:  1a92a762cfb67e7371fb56440b4cb922c624852b1a936230259d3ee1a9221
 
 ## getlogs
 
-This interface can be used to view estimate gas
-
-|  Protocol | Method | API |
-|-----------|--------|-----|
-| SHELL  |   |  contract getlogs |
-| HTTP   | POST | /v1/contract/estimateGas|
-
+This interface can be used to view logs
 
 ###### Parameters
 `hash` The hash of block ,which you want to learn 
@@ -1943,7 +1278,7 @@ This interface can be used to view estimate gas
 
 `logs`
 
-###### Example
+###### Usage
 
 ```
 //request
@@ -1962,12 +1297,6 @@ Successful, log information: []
 
 This interface can be used to view estimate gas
 
-|  Protocol | Method | API |
-|-----------|--------|-----|
-| SHELL  |   |   |
-| HTTP   | POST | /v1/contract/estimateGas|
-
-
 ###### Parameters
 `from` The address used to send the transaction
 `to`  to address
@@ -1979,7 +1308,7 @@ This interface can be used to view estimate gas
 
 `estimate gas`
 
-###### Example
+###### Usage
 
 ```
 HTTP
@@ -2001,9 +1330,6 @@ echo '{"from":"b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o","to":"b5gFZApjM5oDMNFre49ZRk
 
 Returns the value from a storage position at a given address.
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP| POST  | /v1/contract/getStorage |
 
 ###### Parameters
 
@@ -2014,7 +1340,7 @@ Returns the value from a storage position at a given address.
 ###### returns
 `data`: the value at the storage portion
 
-###### Example
+###### Usage
 ```
 HTTP
 
@@ -2036,9 +1362,6 @@ HTTP
 
 Returns code at a given address.
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP | POST  | /v1/contract/code  |
 
 ###### Parameters
 
@@ -2046,7 +1369,7 @@ Returns code at a given address.
 
 ###### returns
 `data` : DATA - the code from the given address. 
-###### Example
+###### Usage
 
 ```
 HTTP
