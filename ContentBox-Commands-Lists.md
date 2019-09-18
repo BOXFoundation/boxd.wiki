@@ -1,59 +1,58 @@
-ContentBox command line tools provide some commands to observe the blockchain status and control the server behavior. For some commands, http requests are also supported. In the following sections, instructions are given using both "./box" binary which can be compiled from boxd project source and "http" which is the command of [httpie tool](https://httpie.org/)
+ContentBox command line tools provide some commands to observe the blockchain status and control the server behavior. In the following sections, instructions are given using both "./box" binary which can be compiled from boxd project source.
 
 # Contents
 * [Control Command](#control-commands)
   * [Debug Level](#debug-level)
-  * [Get Node Info](#getNodeInfo)
-  * [Get Peer ID](#getPeerID)
-  * [Get NetworkId](#getNetWorkid)
-  * [Get Block Information](#getBlockInformation)
-    * [Get Block Height](#getBlockHeight)
-    * [Get Block Hash](#getBlockHash)
-    * [Get Block Header](#getBlockHeader)
-    * [Get Block BY Hash](#getBlockByHash)
-    * [Get Block BY Height](#getBlockByHeight)
-    * [View Block Detail](#viewBlockDetail)
+  * [Get Node Info](#get-node-info)
+  * [Get Peer ID](#get-peer-ID)
+  * [Get NetworkId](#get-netWork-ID)
+  * [Get Block Information](#get-block-Information)
+    * [Get Block Height](#get-block-height)
+    * [Get Block Hash](#get-block-hash)
+    * [Get Block Header](#get-block-header)
+    * [Get Block BY Hash](#get-block-by-hash)
+    * [Get Block BY Height](#get-block-by-height)
+    * [View Block Detail](#view-block-detail)
 * [Wallet Command](#wallet-commands)
-  * [New Account](#newaccount)
-  * [List Accounts](#listaccounts)
-  * [Get Wallet Info](#getwalletinfo)
-  * [Validate Address](#validateaddress)
-  * [Sign Message](#signmessage)
-  * [Get Balance](#getbalance)
-  * [Dump Wallet](#dumpwallet)
-  * [Dump Private Key](#dumpprivkey)
-  * [Import Private Key](#importprivkey)
+  * [New Account](#new-account)
+  * [List Accounts](#list-accounts)
+  * [Get Wallet Info](#get-wallet-info)
+  * [Validate Address](#validate-address)
+  * [Sign Message](#sign-message)
+  * [Get Balance](#get-balance)
+  * [Dump Wallet](#dump-wallet)
+  * [Dump Private Key](#dump-privkey)
+  * [Import Private Key](#import-privkey)
 * [Transaction Command](#transaction-commands)
-  * [Transfer Transaction](#Transfer-Transaction)
-    * [Make Unsigned Transaction](#makeunsignedtx)
-    * [Sign Transaction](#signtx)
-    * [Send Raw Transaction](#sendrawtx)
-    * [Get Raw Transaction](#getrawtx)
-    * [Decode Raw Transaction](#decoderawtx)
-    * [Send From](#sendfrom)
-  * [Contract Transaction](#Contract-Transaction)
-    * [Get Nonce](#getNonce)
-    * [Deploy Contract](#deployContract)
-    * [Import ABI](#importAbi)
-    * [Encode Method](#encodeMethod)
-    * [Call Contract](#callContract)
-    * [Get Code](#getCode)
-    * [Get Logs](#getlogs)
-    * [Get Storage At](#getStorageAt) 
-    * [Get Estimate Gas](#getEstimateGas)
-  * [SplitAddr Transaction](#SplitAddr-Transaction)
+  * [Transfer Transaction](#transfer-transaction)
+    * [Make Unsigned Transaction](#make-unsigned-tx)
+    * [Sign Transaction](#sign-tx)
+    * [Send Raw Transaction](#send-raw-tx)
+    * [Get Raw Transaction](#get-raw-tx)
+    * [Decode Raw Transaction](#decode-rawtx)
+    * [Send From](#send-from)
+  * [Contract Transaction](#contract-transaction)
+    * [Get Nonce](#get-nonce)
+    * [Deploy Contract](#deploy-contract)
+    * [Import ABI](#import-abi)
+    * [Encode Method](#encode-method)
+    * [Call Contract](#call-contract)
+    * [Get Code](#get-code)
+    * [Get Logs](#get-logs)
+    * [Get Storage At](#get-storage-at) 
+    * [Get Estimate Gas](#get-estimate-gas)
+  * [SplitAddr Transaction](#splitAddr-transaction)
     * [create](#create)
-  * [Token Transaction](#Token-Transaction)
+  * [Token Transaction](#token-transaction)
     * [Issue Token](#issue-token)
     * [Transfer Token](#transfer-token)
     * [Get Token Balance](#get-token-balance)
-  * [Transaction Information](#Transaction-Information)
-    * [Get Transaction Count BY Hash](#getTxCountByHash)
-    * [Get Transaction Count BY Height](#getTxCountByHeight)    
-    * [Get Transaction BY Hash](#getTxByHash)
-    * [Get Transaction BY Height](#getTxByHeight)
-    * [View Transaction Detail](#viewtxdetail)
-    * [Fetch Utxo](#fetchutxos) 
+  * [Transaction Information](#transaction-information)
+    * [Get Transaction Count BY Hash](#get-tx-count-by-hash)
+    * [Get Transaction Count BY Height](#get-tx-count-by-height)    
+    * [Get Transaction BY Hash](#get-tx-by-hash)
+    * [Get Transaction BY Height](#get-tx-by-height)
+    * [View Transaction Detail](#view-tx-detail)
 ## Endpoint
 Default endpoints:
 
@@ -92,7 +91,7 @@ SHELL
 success
 ```
 
-## getNodeInfo
+## get node info
  Return nodes informations
 
 ###### Parameters
@@ -135,7 +134,7 @@ Nodes:	Array
 
 ```
 
-## getPeerID
+## get peer ID
 
  Return peer ID informations
 
@@ -158,7 +157,7 @@ Peer ID :  12D3KooWGgHsb5HdJUUhaSC5BSSHmuE1esTXT1W1XX5hibtraoGb
 
 ```
 
-## getnetworkid
+## get network ID
 
 ###### Parameters
 nil
@@ -180,10 +179,10 @@ Id:	299792458
 Literal:	Mainnet
 
 ```
-## getBlockInformation
+## get block information
 You can get the block information through the following command lines.
 
-### getBlockHeight
+### get block height
 
 Getblockheight returns height of current  block
 
@@ -205,7 +204,7 @@ Current Height:  134
 
 ```
 
-### getBlockHash
+### get block hash
 Getblockhash returns block hash of given height
 
 ###### Parameters
@@ -224,7 +223,7 @@ Block hash of height 134 is 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e2
 
 ```
 
-### getBlockHeader
+### get block header
 Return information about the block header which you input the hash of block
 
 ###### Parameters
@@ -253,7 +252,7 @@ CandidatesHash:	56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d
 
 ```
 
-### getBlockByHash
+### get block by hash
 Returns a block information corresponding to the input hash value
 
 ###### Parameters
@@ -303,7 +302,7 @@ Height:	134
 
 ```
 
-### getBlockByHeight
+### get block by height
 
 Return block information by the block height
 
@@ -365,7 +364,7 @@ Signature:	0x3166326134366632333534646331333635396266333464336237623439303138306
 IrreversibleInfo:	Nil
 ```
 
-### viewBlockDetail
+### view block detail
 You can view block details by using the hash of block.
 ###### Parameters
 `block hash` 
@@ -426,7 +425,7 @@ IrreversibleInfo:	Nil
 
 # Wallet Commands
 
-## newaccount
+## new account
 New account command creates a new pair of secp256k1 key and store it in a new keystore file. The keystore file is in the wallet folder which is specified by tag "wallet_dir", and the default path of the folder is $USER_HOME/.box_keystore. 
 
 ###### Parameters
@@ -449,7 +448,7 @@ Created new account: fd4b3ab8da1e735c759896a2beed54fbbd0de48d
 Address:b1ru6jrkmK1K7yk8AUrfTYoPGv1Nwnj4KNQ
 ```
 
-## listaccounts
+## list accounts
 List accounts command prints all the valid accounts in the keystore folder.
 
 ###### Parameters
@@ -471,7 +470,7 @@ Managed Accounts:
 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
 338435f54a5d3854750f5a9dbadfdd3f12f419ec
 ```
-## getwalletinfo
+## get wallet info
 List accounts command prints all the valid accounts in the keystore folder.
 
 ###### Parameters
@@ -495,7 +494,7 @@ Managed Accounts:
 ```
 
 
-## validateaddress
+## validate address
 Verify that the entered wallet address is valid
 
 ###### Parameters
@@ -516,7 +515,7 @@ SHELL
 b1fBA6qDFe3oZKkuiVpdv77oSXNQocBJL3p  is a valid address
 ```
 
-## signmessage
+## sign message
 Sign a message digest of 32 bytes using managed accounts
 
 ###### Parameters
@@ -539,7 +538,7 @@ Signature:  304502210096ed85e89890ac6f636b84340981f69681ddb8f9f7c09d99e09d24dd13
 
 ```
 
-## getbalance
+## get balance
 Get the balance of an address
 
 ###### Parameters
@@ -559,7 +558,7 @@ b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz: 99999800
 
 ```
 
-### dumpwallet
+### dump wallet
 Dump wallet to a file，The file is stored in the root directory of boxd.
 ###### Parameters
 `file name` The format of the file must be .txt
@@ -573,7 +572,7 @@ Dump wallet to a file，The file is stored in the root directory of boxd.
 All wallets are dumped. 1 successful 10 failed
 ```
 
-## dumpprivkey
+## dump privkey
 Dumpprivkey command dumps the private key of an account in hex string format
 
 ###### Parameters
@@ -591,7 +590,7 @@ Address: 01b7215f1d73ed85bf031fa15d44aa75abaa0a37
 Private Key: 997b4c62e8a876b80xxx6efadb8c8e5fxxxc9a2d0b75a49f1ce791a8ac9de22f
 ```
 
-## importprivkey
+## import privkey
 Import a private key from other wallets
 
 ###### Parameters
@@ -603,10 +602,10 @@ none
 ./box wallet importprivkey bb8e90f95d7f96b6e8a03c5d8be4de100af5f52e2228e8defbe12dbbf9be828f
 ```
 
-# Transaction Commands
+# transaction commands
 
-## Transfer Transaction
-### makeunsignedtx
+## transfer transaction
+### make unsigned tx
 
 If you want to make normal transaction , maybe you will need some of the commands below.
 ###### Parameters
@@ -653,7 +652,7 @@ rawMsgs:  Array
 0	:123f0a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c803b54121976a914816666b318349468f8146e76e4e3751d937c14cb88ac1a1d080a121976a9146aeacee33019c341b1700de7a0485ce13f3d02b988ac1a1d0814121976a914886d68724989517491e92c420a820a9e9d5b41d688ac1a2408d2f499ecb3aacf3a121976a914816666b318349468f8146e76e4e3751d937c14cb88ac
 ```
 
-### signtx
+### sign tx
 
 You must use the command line " --wallet_dir  keyfile " to configure the file before signing. If you don't configure this ,it will report an error .Error :"account for b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m not initialled"
 And the parameter rawtx comes from the result of using the command line input with function makeunsignedtx. 
@@ -701,7 +700,7 @@ rawtx:  1290010a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c
 
 ```
 
-### getrawtx
+### get raw tx
 
 ###### Parameters
 `txhash` : the hash of the transaction
@@ -740,7 +739,7 @@ LockTime:	0
 
 ```
 
-### sendrawtx
+### send raw tx
  Send a raw transaction with a hex data string
 
 ###### Parameters
@@ -761,7 +760,7 @@ sendrawtx called
 ffb400570d9d68e043f7c88f640d18ba1e89c608459f684a733edb638adad28e
 ```
 
-### decoderawtx
+### decode raw tx
 Convert the bytecode of the transaction to the transaction details
 
 ###### Parameters
@@ -797,7 +796,7 @@ LockTime:	0
 
 ```
 
-### sendfrom
+### send from
 Sendfrom function sends an amount of box from a managed account to another account. There are 3 internal steps during excution:
 1. Get valid utxos of the managed account
 2. Generate a transaction using part of the utxos and input params
@@ -840,11 +839,11 @@ LockTime:	0
 23deMacBook-Pro:boxd mac$ ./box ctl getbalance b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN
 b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN: 50000
 ```
-## Contract Transaction
+## contract transaction
 
 If you want to make the transaction about  , you will need the commands below
 
-### getNonce
+### get nonce
 you better get nonce first
 
 ###### Parameters
@@ -866,7 +865,7 @@ get nonce called
 Nonce :  2
 ```
 
-### deployContract
+### deploy contract
 
 This interface can be used to deploy contracts
 ###### Parameters
@@ -897,7 +896,7 @@ successful deployment,transaction hash:  299794883420ffacefefe6ab4ab806ed65dfab9
 contract address:  b5h5QdPdnZJrJGougGTaYK8QyKB5Gv5Pqg9
 ```
 
-### importAbi
+### import abi
 
 ###### Parameters
 `contract_address` : from address
@@ -917,7 +916,7 @@ SHELL
 
 ```
 
-### encodeMethod
+### encode method
 encode the method , which you want to use
 
 ###### Parameters
@@ -939,7 +938,7 @@ SHELL
 encode information :07546172
 ```
 
-### callContract
+### call contract
 
 This interface can be used to call contracts
 ###### Parameters
@@ -971,7 +970,7 @@ SHELL
 Successful call,transaction hash:  c201a10f0c4714ea64842941e4490f78aa5080531cebd2ee108931ea7c0a6ffc
 ```
 
-### getCode
+### get code
 
 ###### Parameters
 `contract_address`
@@ -991,7 +990,7 @@ get code called
 Code :  608060405234801561001057600080fd5b506004361061004c5760003560e01c8063075461721461005157806327e235e31461009b57806340c10f19146100f3578063d0679d3414610141575b600080fd5b61005961018f565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b6100dd600480360360208110156100b157600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506101b4565b6040518082815260200191505060405180910390f35b61013f6004803603604081101561010957600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff169060200190929190803590602001909291905050506101cc565b005b61018d6004803603604081101561015757600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919080359060200190929190505050610277565b005b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b60016020528060005260406000206000915090505481565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461022557610273565b80600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055505b5050565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000205410156102c3576103fd565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000206000828254039250508190555080600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055507f3990db2d31862302a685e8086b5755072a6e2b5b780af1ee81ece35ee3cd3345338383604051808473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020018373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001828152602001935050505060405180910390a15b505056fea165627a7a72305820d4ff0436c11bf91157f3e014c548d6882bebfa6238aa6cbb2806c2abc271f4470029
 ```
 
-### getlogs
+### get logs
 
 This interface can be used to view estimate gas
 
@@ -1022,7 +1021,7 @@ This interface can be used to view estimate gas
 getLogs called
 Successful, log information: []
 ```
-### getStorageAt
+### get storage at
 This interface can be used to get the position of variables
 ###### Parameters
 `address` ：contract address 
@@ -1047,7 +1046,7 @@ get code called
 position :  b6b43574a814b49f73ccf8305541e386670586ce000000000000000000000000
 ```
 
-### getEstimateGas
+### get estimate gas
 This interface can be used to get estimate gas
 ###### Parameters
 `from` :  The address used to send the transaction
@@ -1074,7 +1073,7 @@ SHELL
 get estimate gas called
 Estimate Gas :  10335
 ```
-## SplitAddr Transaction
+## split addr transaction
 Split address subcommand
 ### create 
 create a transaction about split address
@@ -1118,7 +1117,7 @@ LockTime:	0
 
 ```
 
-## Token Transaction
+## token transaction
 
 ### issue token
 "Issue" command creates a new token with a certain name and total amount.
@@ -1191,9 +1190,9 @@ b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m: 100000000000
 
 ```
 
-## Transaction Information
+## transaction information
 
-### getTxCountByHash
+### get tx count by hash
 You can get the number of transactions in a block through the hash of the block.
 ###### Parameters
 `block_hash` : the hash of block 
@@ -1213,7 +1212,7 @@ getTxCountByHash called
 transaction amount : 1
 ```
 
-### getTxCountByHeight
+### get tx count by height
 You can get the number of transactions in a block through the hash of the block.
 
 ###### Parameters
@@ -1235,7 +1234,7 @@ getTxCountByHeigh  called
 transaction amount : 1
 ```
 
-### getTxByHash
+### get tx by hash
 
 You can get the transactions in a block through the hash of the block and tx_index.
 ###### Parameters
@@ -1277,7 +1276,7 @@ LockTime:	0
 
 ```
 
-### getTxByHeight
+### get tx by height
 
 ###### Parameters
 `height` : the height of the block
@@ -1318,7 +1317,7 @@ LockTime:	0
 
 ```
 
-### viewtxdetail
+### view tx detail
 
 you can view the detail of the transaction by the hash of the transaction
 ###### Parameters
