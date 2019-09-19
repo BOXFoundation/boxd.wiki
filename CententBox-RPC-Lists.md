@@ -1,50 +1,37 @@
-ContentBox command line tools provide some commands to observe the blockchain status and control the server behavior. For some commands, http requests are also supported. In the following sections, instructions are given using both "./box" binary which can be compiled from boxd project source and "http" which is the command of [httpie tool](https://httpie.org/)
+JSON-RPC is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. 
 
 # Contents
 * [Control Command](#control-commands)
   * [Debug Level](#debug-level)
-  * [Get Node Info](#getNodeInfo)
-  * [Get Peer ID](#getPeerID)
-  * [Get NetworkId](#getnetworkid)
-  * [Get Block Information](#GetBlockInformation)
-    * [Get Block Height](#getblockheight)
-    * [Get Block Hash](#getblockhash)
-    * [Get Block Header](#getblockheader)
-    * [Get Block BY Hash](#getBlockByHash)
-    * [Get Block BY Height](#getBlockByHeight)
-    * [View Block Detail](#viewblockdetail)
+  * [Get Node Info](#get-node-info)
+  * [Get Peer ID](#get-peer-ID)
+  * [Get NetworkId](#get-network-ID)
+  * [Block Information](#block-information)
+    * [Get Block Height](#get-block-height)
+    * [Get Block Hash](#get-block-hash)
+    * [Get Block Header](#get-block-header)
+    * [Get Block BY Hash](#get-block-by-hash)
+    * [Get Block BY Height](#get-block-by-height)
+    * [View Block Detail](#view-block-detail)
 * [Transaction Command](#transaction-commands)
-  * [Make Unsigned Transaction](#makeunsignedtx-process)
-    * [Make Unsigned Transaction](#makeunsignedtx)
-    * [Sign Transaction](#signtx)
-    * [Send Raw Transaction](#sendrawtx)
-    * [Get Raw Transaction](#getrawtx)
-    * [Decode Raw Transaction](#decoderawtx)
-    * [Send From](#sendfrom)
-  * [Make Unsigned Contract Transaction](#makeunsignedcontracttx-process)
-    * [Deploy Contract](#deployContract)
-    * [Import ABI](#importAbi)
-    * [Encode Method](#encodeMethod)
-    * [Call Contract](#callContract)
-    * [Get Logs](#getlogs)
-    * [Get Storage At](#getStorageAt)
-    * [Get Code](#getCode)
-    * [Get Estimate Gas](#getEstimateGas)
-  * [Make Unsigned SplitAddr Transaction](#makeUnsignedSplitAddrTx)
+  * [Transfer Transaction](#transfer-transaction)
+    * [Make Unsigned Transaction](#make-unsigned-tx)
+    * [Send Raw Transaction](#send-raw-tx)
+    * [Get Raw Transaction](#get-raw-tx)
+  * [Make Unsigned Contract Transaction](#contract-transaction)
+  * [SplitAddr Transaction](#makeUnsignedSplitAddrTx)
     * [create](#create)
-  * [Make Unsigned Token Transaction](#makeUnsignedTokenTx)
+  * [Token Transaction](#token-transaction)
     * [Issue Token](#issue-token)
     * [Transfer Token](#transfer-token)
     * [Get Token Balance](#get-token-balance)
-  * [Make Unsigned Token Transfer Transaction](#makeUnsignedTokenTransfer)
-  * [Make Unsigned Combine Transaction](#makeUnsignedCombineTx)
-  * [Get Transaction Information](#getTransactionInformation)
-    * [Get Transaction Count BY Hash](#getTxCountByHash)
-    * [Get Transaction Count BY Height](#getTxCountByHeight)    
-    * [Get Transaction BY Hash](#getTxByHash)
-    * [Get Transaction BY Height](#getTxByHeight)
-    * [View Transaction Detail](#viewtxdetail)
-    * [Fetch Utxo](#fetchutxos) 
+  * [Transaction Information](#transaction-information)
+    * [Get Transaction Count BY Hash](#get-tx-count-by-hash)
+    * [Get Transaction Count BY Height](#get-tx-count-by-height)    
+    * [Get Transaction BY Hash](#get-tx-by-hash)
+    * [Get Transaction BY Height](#get-tx-by-height)
+    * [View Transaction Detail](#view-tx-detail)
+    * [Fetch Utxo](#fetch-utxos) 
 ## Endpoint
 Default endpoints:
 
@@ -66,7 +53,7 @@ You can insert configuration files from the command line
 # control commands
 
 ## debug level
-Sets the debug level of blockchain server.
+Sets the debug level of blockchain server.However, this interface limit to local IP access.
 ###### Parameters
 `level`  the value of parameter level must be one of the following:  debug|info|warning|error|fatal.
 ###### returns
@@ -85,15 +72,15 @@ http --json localhost:19190/v1/ctl/debuglevel level=info
 }
 
 ```
-## getNodeInfo
+## get node info
 
- Return nodes informations
+ NodeInfo contains status info about a peer, including peer id, protocol, ip addresses and ttl. However, this interface limit to local IP access.
 
 
 ###### Parameters
 
 ###### returns
-`nodes`
+`nodes info`
 ###### Usage
 ```
 HTTP
@@ -120,10 +107,8 @@ http POST http://127.0.0.1:19110/v1/ctl/getnodeinfo
 
 ```
 
-## getPeerID
-
- Return peer ID informations
-
+## get peer ID
+This interface return peer ID. However, this interface limit to local IP access.
 ###### Parameters
 
 ###### returns
@@ -135,7 +120,7 @@ HTTP
 
 //request
 
- http POST http://127.0.0.1:19190/v1/ctl/getnodeinfo
+ http POST http://127.0.0.1:19190/v1/p2p/id
 
 //response
 
@@ -148,9 +133,34 @@ HTTP
 ```
 
 
-## getblockheight
 
-Getblockheight returns height of current tail block
+## get network ID
+
+###### Parameters
+`nil`
+###### returns
+`networkid`
+`literal`
+###### Usage
+```
+http post http://localhost:19190/v1/ctl/getnetwork 
+
+RESPONSE
+
+{
+    "id": 299792458,
+    "literal": "Mainnet"
+}
+
+```
+
+## block information
+
+The following interface contains the information of the block
+
+### get block height
+
+Getblockheight returns height of the height of current tail block
 
 ###### Parameters
 none
@@ -171,14 +181,13 @@ http post localhost:19190/v1/ctl/getblockheight
 }
 ```
 
-## getblockhash
+### get block hash
 Getblockhash returns block hash of given height
 
 
 ###### Parameters
-`height` the block height
+`height` the height of block
 ###### returns
-`height`
 `hash` The hash value corresponding to the block height
 ###### Usage
 
@@ -194,7 +203,7 @@ http --json localhost:19190/v1/ctl/getblockhash height=1234
 }
 ```
 
-## getblockheader
+### get block header
 Return information about the block header
 
 
@@ -225,7 +234,7 @@ http POST http://localhost:19190/v1/ctl/getblockheader block_hash=347e6f15ae6d49
 }
 ```
 
-## getBlockByHash
+### get block by hash
 Returns a block information corresponding to the input hash value
 
 ###### Parameters
@@ -296,14 +305,14 @@ http post http://localhost:19190/v1/ctl/getblock block_hash=2f0ec14488bb6c134ae0
 }
 ```
 
-##getBlockByHeight
+### get block by height
 
 Return block information by the block height
 
 ###### Parameters
 `height`
 ###### returns
-`blocking`
+`block info`
 ###### Usage
 
 ```
@@ -370,587 +379,8 @@ http post http://localhost:19190/v1/ctl/getBlockByHeight height=6255
 
 ```
 
-## getbalance
-Get the balance of an address
-###### Parameters
-`wallet address`  
-###### returns
-`amount`
-###### Usage
 
-
-```
-HTTP
-
-echo '{"addrs":["b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz"] }'|  http post http://localhost:19190/v1/tx/getbalance
-
-//response
-{
-    "balances": [
-        "999949805"
-    ],
-    "code": 0,
-    "message": "ok"
-}
-
-```
-
-## getnetworkid
-
-###### Parameters
-`id` 
-`literal` 
-###### returns
-`networkid`
-###### Usage
-```
-http post http://localhost:19190/v1/ctl/getnetwork 
-
-RESPONSE
-
-{
-    "id": 299792458,
-    "literal": "Mainnet"
-}
-
-```
-
-
-# Transaction Commands
-
-## getTxCountByHash
-
-###### Parameters
-`block_hash`  
-###### returns
-`txCountInfo`
-###### Usage
-
-```
-HTTP
-
-//request
-http post http://localhost:19190/v1/ctl/block/txCountByHash  block_hash=2f0ec14488bb6c134ae0708f7fbb78a5f999f312e4de26e975f7a8879a925fc8
-
-//response
-
-{
-    "code": 0,
-    "count": 1,
-    "message": "ok"
-}
-
-```
-
-## getTxCountByHeight
-
-
-###### Parameters
-`height` of the block  
-###### returns
-`txCountInfo`
-###### Usage
-
-```
-HTTP
- //request
-
-http post http://localhost:19190/v1/ctl/block/txCountByHeight height=6255
-
-//response
-
-{
-    "code": 0,
-    "count": 1,
-    "message": "ok"
-}
-
-```
-
-## getTxByHash
-
-###### Parameters
-`block_hash`  `index` of the tx
-###### returns
-`transaction info`
-###### Usage
-
-```
-HTTP
-
-//request 
-
-echo '{"block_hash":"2f0ec14488bb6c134ae0708f7fbb78a5f999f312e4de26e975f7a8879a925fc8","index":0}' | http post http://127.0.0.1:19190/v1/ctl/getTxByHash
-
-//response
-
-{
-    "Tx": {
-        "data": {
-            "content": "umECHw==",
-            "type": 1
-        },
-        "lock_time": "0",
-        "magic": 0,
-        "version": 1,
-        "vin": [
-            {
-                "prev_out_point": {
-                    "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-                    "index": 4294967295
-                },
-                "script_sig": "AhhvAA==",
-                "sequence": 4294967295
-            }
-        ],
-        "vout": [
-            {
-                "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
-                "value": "5000000000"
-            }
-        ]
-    },
-    "code": 0,
-    "message": "ok"
-}
-
-```
-
-## getTxByHeight
-
-###### Parameters
-`height` of the block  `index` of the tx 
-###### returns
-`transaction info`
-###### Usage
-
-```
-HTTP
-
-//request
-
-echo '{"height":6255 ,"index":0}' | http post http://127.0.0.1:19190/v1/ctl/getTxByHeight
-
-//response
-
-{
-    "Tx": {
-        "data": {
-            "content": "umECHw==",
-            "type": 1
-        },
-        "lock_time": "0",
-        "magic": 0,
-        "version": 1,
-        "vin": [
-            {
-                "prev_out_point": {
-                    "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-                    "index": 4294967295
-                },
-                "script_sig": "AhhvAA==",
-                "sequence": 4294967295
-            }
-        ],
-        "vout": [
-            {
-                "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
-                "value": "5000000000"
-            }
-        ]
-    },
-    "code": 0,
-    "message": "ok"
-}
-
-```
-
-
-## makeunsignedtx
-
-###### Parameters
-`from addr`
-`to addrs`
-`amounts`
-###### returns
-`txinfo`
-
-###### Usage
-
-```
-HTTP
-
-echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":["b1dZ8aPQ2UPeYHfGV5hshyswbxRBZQjuz2L","b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1"],"amounts":[10,20]}' | http post http://127.0.0.1:19190/v1/tx/makeunsignedtx
-
-//response
-
-{
-    "code": 0,
-    "message": "",
-    "rawMsgs": [
-        "Ej8KIgogIGApUTN35F/tXPhIa3ZmSGSoE40cxSSMhCAuqyyAO1QSGXapFIFmZrMYNJRo+BRuduTjdR2TfBTLiKwaHQgKEhl2qRRq6s7jMBnDQbFwDeegSFzhPz0CuYisGh0IFBIZdqkUiG1ockmJUXSR6SxCCoIKnp1bQdaIrBokCNL0meyzqs86Ehl2qRSBZmazGDSUaPgUbnbk43Udk3wUy4is"
-    ],
-    "tx": {
-        "data": null,
-        "lock_time": "0",
-        "magic": 0,
-        "version": 0,
-        "vin": [
-            {
-                "prev_out_point": {
-                    "hash": "IGApUTN35F/tXPhIa3ZmSGSoE40cxSSMhCAuqyyAO1Q=",
-                    "index": 0
-                },
-                "script_sig": null,
-                "sequence": 0
-            }
-        ],
-        "vout": [
-            {
-                "script_pub_key": "dqkUaurO4zAZw0GxcA3noEhc4T89ArmIrA==",
-                "value": "10"
-            },
-            {
-                "script_pub_key": "dqkUiG1ockmJUXSR6SxCCoIKnp1bQdaIrA==",
-                "value": "20"
-            },
-            {
-                "script_pub_key": "dqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrA==",
-                "value": "32999999998949970"
-            }
-        ]
-    }
-}
-```
-## signtx
-
-You must use the command line " --wallet_dir  keyfile " to configure the file before signing. If you don't configure this ,it will report an error .Error :"account for b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m not initialled"
-And the parameter rawtx comes from the result of using the command line input with function makeunsignedtx. 
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  tx signrawtx |
-
-###### Parameters
-`addr` : from address
-`rawtx`:raw transaction is given by serializing a transaction 
-###### returns
-`txinfo`
-
-###### Example
-
-```
-SHELL
-
-./box --wallet_dir keyfile tx signrawtx b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m 12240a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c803b541a1d080a121976a9146aeacee33019c341b1700de7a0485ce13f3d02b988ac1a1d0814121976a914886d68724989517491e92c420a820a9e9d5b41d688ac1a2408d2f499ecb3aacf3a121976a914816666b318349468f8146e76e4e3751d937c14cb88ac
-
-//response
-
-signrawtx called
-Please Input Your Passphrase
-Transaction
-Version:	0
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	543b802cab2e20848c24c51c8d13a8644866766b48f85ced5fe4773351296020
-----Index:	0
---ScriptSig:	0x3437333034353032323130306432626433653738373961316430613864393833663531333533656134316663616437653434383531643762653864343833666236663966303164666561323730323230313439316333333361623633643065633039613366376630343533623865666432363039333032313835643630373630393362366330373639396462333338313231303361633539303666333462366631323135306434393934326463643364663462333037313663623738616263396533663665343838653263316632386162386264
---Sequence:	0
-Vout:	Array
---0	:TxOut
---Value:	10
---ScriptPubKey:	0x3736613931343661656163656533333031396333343162313730306465376130343835636531336633643032623938386163
---1	:TxOut
---Value:	20
---ScriptPubKey:	0x3736613931343838366436383732343938393531373439316539326334323061383230613965396435623431643638386163
---2	:TxOut
---Value:	32999999998949970
---ScriptPubKey:	0x3736613931343831363636366233313833343934363866383134366537366534653337353164393337633134636238386163
-Data:	Nil
-Magic:	0
-LockTime:	0
-rawtx:  1290010a220a20206029513377e45fed5cf8486b76664864a8138d1cc5248c84202eab2c803b54126a473045022100d2bd3e7879a1d0a8d983f51353ea41fcad7e44851d7be8d483fb6f9f01dfea2702201491c333ab63d0ec09a3f7f0453b8efd2609302185d6076093b6c07699db33812103ac5906f34b6f12150d49942dcd3df4b30716cb78abc9e3f6e488e2c1f28ab8bd1a1d080a121976a9146aeacee33019c341b1700de7a0485ce13f3d02b988ac1a1d0814121976a914886d68724989517491e92c420a820a9e9d5b41d688ac1a2408d2f499ecb3aacf3a121976a914816666b318349468f8146e76e4e3751d937c14cb88ac
-
-```
-
-
-
-## getrawtx
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  tx getrawtx |
-
-###### Parameters
-`txhash`
-###### returns
-`txinfo`
-###### Example
-
-```
-
-SHELL
-
-./box tx getrawtx 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28
-
-//response
-
-getrawtx called
-Transaction
-Version:	0
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	00273c0ea5c46499fba864befc622030059b6f9d38753e4f8067a3e946146e6d
-----Index:	0
---ScriptSig:	0x343633303434303232303661636462343438356239386365366566326435373532333539643934333865646639323764376162623632323032323862303933303965366336336638376330323230346265326636363961653462373834623464356364343466346431373330353161626632353533356634343065363836353735306430373035393038326635383231303337666663636333663261623061613436393066353037643130353535326165346533333834303636313563616463376437643938616264373133666437313061
---Sequence:	0
-Vout:	Array
---0	:TxOut
---Value:	100000000
---ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
---1	:TxOut
---Value:	4899999000
---ScriptPubKey:	0x3736613931346365383630353637383665333431353533306638636337333966623431346138373433356234623638386163
-Data:	Nil
-Magic:	0
-LockTime:	0
-
-```
-
-## sendrawtx
- Send a raw transaction with a hex data string
-
-###### Parameters
-`tx` a string containing the transaction information in hexadecimal description
-###### returns
-`txhash` The hash of the transaction
-###### Usage
-
-```
-HTTP
-
-echo '{"tx":"1291010a240a20fb0905a592bc10702eae7045b2fff1b7bedd9283006575c423e94c41fb0690a710011269463044022001bc88943d5fabfc2e70a241a82c345d04983e4c0802090c5b6432f62e901e74022026467e02d17fd7cef5117ca0d9755eb6b87ee578eed4bcf41cfd62119e83a1042102f32aa1ffea2f31794949747b8655794a6fac1f2517c1e1d94bcd7de8a5eb034f1a1d0855121976a9140569f8bbea56d19ec38aa4fdfecba1cfc6db4c9288ac1a1f08e8ac15121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac"}' | http post localhost:19190/v1/tx/sendrawtransaction
-
-RESPONSE
-
-{
-    "code": 0,
-    "hash": "e3ae5d03582f6c92ab209f6e8ef796a20607b2e0b8d737b049a66c3769d9dd69",
-    "message": "success"
-}
-
-
-```
-
-
-## decoderawtx
-Convert the bytecode of the transaction to the transaction details
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | tx decoderawtx |
-
-###### Parameters
-`txstring` Serialized string of unsigned transactions
-###### returns
-`txdetail` Deserialized transaction details
-###### Example
-```
-./box tx decoderawtx 12260a240a2028ac97d5c3e96d9e583e26d7cd42a200e4062f8a7d7e20e58022ff08803edf6510011a1d085a121976a9141a817f3d668c39c50966aed54de330203e1e500088ac1a1d081e121976a914cd7fc20f160f110845359caed7a986ab4bbe266c88ac
-
-RESPONSE
-
-decoderawtx called
-Transaction
-Version:	0
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28
-----Index:	1
---ScriptSig:	Array
---Sequence:	0
-Vout:	Array
---0	:TxOut
---Value:	90
---ScriptPubKey:	0x3736613931343161383137663364363638633339633530393636616564353464653333303230336531653530303038386163
---1	:TxOut
---Value:	30
---ScriptPubKey:	0x3736613931346364376663323066313630663131303834353335396361656437613938366162346262653236366338386163
-Data:	Nil
-Magic:	0
-LockTime:	0
-
-```
-
-
-
-## sendfrom
-Sendfrom function sends an amount of box from a managed account to another account. There are 3 internal steps during excution:
-1. Get valid utxos of the managed account
-2. Generate a transaction using part of the utxos and input params
-3. Unlock the managed account and sign the transaction
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  | tx sendfrom|
-
-###### Parameters
-`from address`
-`to address`
-`amount`
-###### returns
-`transaction info`
-###### Example
-```
-SHELL
-
-./box tx sendfrom b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN 50000
-
-//response
-
-Tx Hash: 91a3f13a229e206b9c2f7bb1fdb925f89037fd6eeb502e9164bd6e1a2557eaca
-Transaction
-Version:	0
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	45f8a2f50453ef10d64beec9e398220aedb0c6d84291d7c0eb758f9375cdeca3
-----Index:	0
---ScriptSig:	0x3437333034353032323130306432623761383037386532373139663330336435636636393664653362643034336338363662613534653861366338616566616335323039323062396532346130323230323938346337373834663066366634376432373566633536613831663065373832326335333033353636376532623037316538353635393831626263316665643231303266333261613166666561326633313739343934393734376238363535373934613666616331663235313763316531643934626364376465386135656230333466
---Sequence:	0
-Vout:	Array
---0	:TxOut
---Value:	50000
---ScriptPubKey:	0x3736613931343035363966386262656135366431396563333861613466646665636261316366633664623463393238386163
---1	:TxOut
---Value:	999949995
---ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
-Data:	Nil
-Magic:	0
-LockTime:	0
-23deMacBook-Pro:boxd mac$ ./box ctl getbalance b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN
-b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN: 50000
-```
-
-## fetchutxos
-
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP | v1/tx/fetchutxos |
-
-###### Parameters
-`adddr`
-`amount`
-`token_hash`
-`token_index`
-###### returns
-`utxos`
-###### Example
-```
-HTTP
-
-echo '{"addr":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","amount":10,"token_hash":"","token_index":1}'| http post localhost:19190/v1/tx/fetchutxos
-
-
-RESPONSE
-
-{
-    "code": 0,
-    "message": "ok",
-    "utxos": [
-        {
-            "block_height": 9097,
-            "is_coinbase": false,
-            "is_spent": false,
-            "out_point": {
-                "hash": "4JOA0prUaV7A1ji5vHCEaWF73wOYYXBaWMHrvC2h9o0=",
-                "index": 1
-            },
-            "tx_out": {
-                "script_pub_key": "dqkUMa1NVlHigNALpLLsPZWI6eeCdZiIrA==",
-                "value": "449895"
-            }
-        }
-    ]
-}
-
-```
-
-
-
-## viewtxdetail
-
-###### Parameters
-`transaction hash` 
-###### returns
-`transaction info`
-###### Usage
-
-```
-HTTP
-
-echo '{"hash":"7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2"}' | http POST http://127.0.0.1:19190/v1/tx/detail
-
-//response
-{
-    "block_height": 100,
-    "block_time": "1566961321",
-    "code": 0,
-    "detail": {
-        "hash": "7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2",
-        "vin": [
-            {
-                "prev_out_detail": null,
-                "prev_out_point": "",
-                "script_sig": "",
-                "sequence": 0
-            }
-        ],
-        "vout": [
-            {
-                "addr": "b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk",
-                "contract_info": {
-                    "data": "ba61021f",
-                    "failed": false,
-                    "fee": 0,
-                    "gas_limit": "1000000000",
-                    "gas_price": "0",
-                    "gas_used": "21003",
-                    "logs": [
-                        {
-                            "address": "b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk",
-                            "block_hash": "f359abcfaecedf6e0e348c0d3d0d4774f3e693f6211166a3cdae4a9b08dfe7b2",
-                            "block_number": "100",
-                            "data": "000000000000000000000000ce86056786e3415530f8cc739fb414a87435b4b6000000000000000000000000000000000000000000000000000000012a05f200",
-                            "index": 0,
-                            "removed": false,
-                            "topics": [
-                                "7aaa74e406a2cb9e060fd22ca236d3bd8f7eb405be960c42d6bf498581c10722"
-                            ],
-                            "tx_hash": "c2d949ca8d9178cb9bf3fae0f3df153cb9713ded689f3392ccf274fcfca3137a",
-                            "tx_index": 0
-                        }
-                    ],
-                    "nonce": "101"
-                },
-                "script_disasm": "OP_CONTRACT ce86056786e3415530f8cc739fb414a87435b4b6 795d68ebca60fce72a1ed8fb52033ef397bbc8af 6500000000000000 0000000000000000 00ca9a3b00000000 00000000",
-                "script_pub_key": "b114ce86056786e3415530f8cc739fb414a87435b4b614795d68ebca60fce72a1ed8fb52033ef397bbc8af0865000000000000000800000000000000000800ca9a3b000000000400000000",
-                "type": "contract_call",
-                "value": "5000000000"
-            }
-        ]
-    },
-    "message": "",
-    "status": "onchain",
-    "version": 1
-}
-```
-
-## viewblockdetail
+### view block detail
 
 ###### Parameters
 `block hash` 
@@ -1026,6 +456,131 @@ echo '{"hash":"cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14"
     },
     "message": ""
 }
+
+```
+# transaction commands
+
+## transfer transaction
+
+### make unsigned tx
+
+###### Parameters
+`from addr`
+`to addrs`
+`amounts`
+###### returns
+`txinfo`
+
+###### Usage
+
+```
+HTTP
+
+echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":["b1dZ8aPQ2UPeYHfGV5hshyswbxRBZQjuz2L","b1gFAdBjy8gu3vFRbg1qJEXtiV9xZTVTKx1"],"amounts":[10,20]}' | http post http://127.0.0.1:19190/v1/tx/makeunsignedtx
+
+//response
+
+{
+    "code": 0,
+    "message": "",
+    "rawMsgs": [
+        "Ej8KIgogIGApUTN35F/tXPhIa3ZmSGSoE40cxSSMhCAuqyyAO1QSGXapFIFmZrMYNJRo+BRuduTjdR2TfBTLiKwaHQgKEhl2qRRq6s7jMBnDQbFwDeegSFzhPz0CuYisGh0IFBIZdqkUiG1ockmJUXSR6SxCCoIKnp1bQdaIrBokCNL0meyzqs86Ehl2qRSBZmazGDSUaPgUbnbk43Udk3wUy4is"
+    ],
+    "tx": {
+        "data": null,
+        "lock_time": "0",
+        "magic": 0,
+        "version": 0,
+        "vin": [
+            {
+                "prev_out_point": {
+                    "hash": "IGApUTN35F/tXPhIa3ZmSGSoE40cxSSMhCAuqyyAO1Q=",
+                    "index": 0
+                },
+                "script_sig": null,
+                "sequence": 0
+            }
+        ],
+        "vout": [
+            {
+                "script_pub_key": "dqkUaurO4zAZw0GxcA3noEhc4T89ArmIrA==",
+                "value": "10"
+            },
+            {
+                "script_pub_key": "dqkUiG1ockmJUXSR6SxCCoIKnp1bQdaIrA==",
+                "value": "20"
+            },
+            {
+                "script_pub_key": "dqkUgWZmsxg0lGj4FG525ON1HZN8FMuIrA==",
+                "value": "32999999998949970"
+            }
+        ]
+    }
+}
+```
+
+
+## get raw tx
+
+###### Parameters
+`txhash`
+###### returns
+`txinfo`
+###### Example
+
+```
+
+SHELL
+
+./box tx getrawtx 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28
+
+//response
+
+getrawtx called
+Transaction
+Version:	0
+Vin:	Array
+--0	:TxIn
+--PrevOutPoint:	OutPoint
+----Hash:	00273c0ea5c46499fba864befc622030059b6f9d38753e4f8067a3e946146e6d
+----Index:	0
+--ScriptSig:	0x343633303434303232303661636462343438356239386365366566326435373532333539643934333865646639323764376162623632323032323862303933303965366336336638376330323230346265326636363961653462373834623464356364343466346431373330353161626632353533356634343065363836353735306430373035393038326635383231303337666663636333663261623061613436393066353037643130353535326165346533333834303636313563616463376437643938616264373133666437313061
+--Sequence:	0
+Vout:	Array
+--0	:TxOut
+--Value:	100000000
+--ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
+--1	:TxOut
+--Value:	4899999000
+--ScriptPubKey:	0x3736613931346365383630353637383665333431353533306638636337333966623431346138373433356234623638386163
+Data:	Nil
+Magic:	0
+LockTime:	0
+
+```
+
+## send raw tx
+ Send a raw transaction with a hex data string
+
+###### Parameters
+`tx` a string containing the transaction information in hexadecimal description
+###### returns
+`txhash` The hash of the transaction
+###### Usage
+
+```
+HTTP
+
+echo '{"tx":"1291010a240a20fb0905a592bc10702eae7045b2fff1b7bedd9283006575c423e94c41fb0690a710011269463044022001bc88943d5fabfc2e70a241a82c345d04983e4c0802090c5b6432f62e901e74022026467e02d17fd7cef5117ca0d9755eb6b87ee578eed4bcf41cfd62119e83a1042102f32aa1ffea2f31794949747b8655794a6fac1f2517c1e1d94bcd7de8a5eb034f1a1d0855121976a9140569f8bbea56d19ec38aa4fdfecba1cfc6db4c9288ac1a1f08e8ac15121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac"}' | http post localhost:19190/v1/tx/sendrawtransaction
+
+RESPONSE
+
+{
+    "code": 0,
+    "hash": "e3ae5d03582f6c92ab209f6e8ef796a20607b2e0b8d737b049a66c3769d9dd69",
+    "message": "success"
+}
+
 
 ```
 
@@ -1171,58 +726,7 @@ echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":"b5nknz56bVCFshSvP16TZd
 
 ```
 
-###### Example
-`deploy`
-```
-
-//request
-
-./box --wallet_dir keyfile  contract deploy b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m 0 1000000 4 608060405234801561001057600080fd5b50336000806101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555061042d806100606000396000f3fe608060405234801561001057600080fd5b506004361061004c5760003560e01c8063075461721461005157806327e235e31461009b57806340c10f19146100f3578063d0679d3414610141575b600080fd5b61005961018f565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b6100dd600480360360208110156100b157600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506101b4565b6040518082815260200191505060405180910390f35b61013f6004803603604081101561010957600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff169060200190929190803590602001909291905050506101cc565b005b61018d6004803603604081101561015757600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919080359060200190929190505050610277565b005b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b60016020528060005260406000206000915090505481565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461022557610273565b80600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055505b5050565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000205410156102c3576103fd565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000206000828254039250508190555080600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055507f3990db2d31862302a685e8086b5755072a6e2b5b780af1ee81ece35ee3cd3345338383604051808473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020018373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001828152602001935050505060405180910390a15b505056fea165627a7a72305820d4ff0436c11bf91157f3e014c548d6882bebfa6238aa6cbb2806c2abc271f4470029
-Please Input Your Passphrase
-
-//response
-
-successful deployment,transaction hash:  729bf4dcfcf002afb77ff43e8910ffd3c759e85efcfe7682e4328f5f85352612
-contract address:  b5YQtbybZWcwq89ZLv7wJHCfi9R2rqva8QQ
-```
-
-`call`
-need threes steps
-
-`No1.importabi`
-```
-
-//request
-
-./box contract importabi b5YQtbybZWcwq89ZLv7wJHCfi9R2rqva8QQ vm/test/coin_sol_Coin.abi
-
-//response
-```
-`No.2 encode`
-
-```
-
-//request
-
-./box contract encode b5YQtbybZWcwq89ZLv7wJHCfi9R2rqva8QQ minter
-
-//response
-
-07546172
-```
-`No.3 call contract`
-```
-
-//request
-
-./box --wallet_dir keyfile  contract send b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m b5kcrqGMZZ8yrxYs8TcGuv9wqvBFYHBmDTd 0 1000000 2 07546172
-
-//response
-
-transaction hash:  1a92a762cfb67e7371fb56440b4cb922c624852b1a936230259d3ee1a9221d8f
-```
-
-## getlogs
+### get logs
 
 This interface can be used to view logs
 
@@ -1256,7 +760,7 @@ Successful, log information: []
 
 
 
-## getEstimateGas
+### get estimate gas
 
 This interface can be used to view estimate gas
 
@@ -1289,7 +793,7 @@ echo '{"from":"b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o","to":"b5gFZApjM5oDMNFre49ZRk
 }
 
 ```
-## getStorageAt
+### get storage at
 
 Returns the value from a storage position at a given address.
 
@@ -1321,17 +825,17 @@ HTTP
 
 ```
 
-## getCode
+### get code
 
 Returns code at a given address.
 
 
 ###### Parameters
 
-`address` : the given address
+`address`: contract address
 
 ###### returns
-`data` : DATA - the code from the given address. 
+`data` : DATA - the code from the contract address. 
 ###### Usage
 
 ```
@@ -1352,14 +856,11 @@ echo '{"address":"b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk"}' | http POST http://127.
 ```
 
 
-# Token Commands
+# token commands
 
 ## issue token
 "Issue" command creates a new token with a certain name and total amount.
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  token issue |
 ###### Parameters
 `issuer` the address to create the token, and to pay for the mining fee
 
@@ -1375,10 +876,7 @@ echo '{"address":"b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk"}' | http POST http://127.
 
 ###### returns
 `token address`
-###### Example
-
-
-
+###### Usage
 
 ```
 SHELL
@@ -1397,10 +895,6 @@ Params:
 - tokenAddr: address of the token
 - toAddr: transfer target account address
 - amount: number of tokens to transfer
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| SHELL |  |  token transfer |
 ###### Parameters
 `fromAddr`address of the token owner
 `tokenAddr`address of the token
@@ -1415,13 +909,8 @@ SHELL
 ./box --wallet_dir keyfile token transfer b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o b4W3xWaXJKJQcHKVrmS1vTFEdgqN7wBC5ShurrupGgEq4ewT6efXpGAwu  b1TxsicFLcgZ1HKp22z9QsyBCpqDq5ejP6v  400
 ```
 
-
-## get token balance
+### get token balance
 Get the token balance of an account
-
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP |  POST |  /v1/tx/gettokenbalance |
 ###### Parameters
 `token address`
 `token hash`
@@ -1437,4 +926,260 @@ echo '{"addr":["6YKdG2aRZdpHBktxTE2ka37CH29P5CKy5XTBY3PYWknLUczpK7M"],"token_has
 
 ```
 
- 
+## transaction information
+The following interface contains the information of the transaction
+
+### get tx count by hash
+
+###### Parameters
+`block_hash`  
+###### returns
+`txCount`
+###### Usage
+
+```
+HTTP
+
+//request
+http post http://localhost:19190/v1/ctl/block/txCountByHash  block_hash=2f0ec14488bb6c134ae0708f7fbb78a5f999f312e4de26e975f7a8879a925fc8
+
+//response
+
+{
+    "code": 0,
+    "count": 1,
+    "message": "ok"
+}
+
+```
+
+### get tx count by height
+###### Parameters
+`height`:the height of the block  
+###### returns
+`txCount`
+###### Usage
+
+```
+HTTP
+ //request
+
+http post http://localhost:19190/v1/ctl/block/txCountByHeight height=6255
+
+//response
+
+{
+    "code": 0,
+    "count": 1,
+    "message": "ok"
+}
+
+```
+
+### get tx by hash
+
+###### Parameters
+`block_hash`
+
+`index`: the index of tx in the block
+###### returns
+`transaction info`
+###### Usage
+
+```
+HTTP
+
+//request 
+
+echo '{"block_hash":"2f0ec14488bb6c134ae0708f7fbb78a5f999f312e4de26e975f7a8879a925fc8","index":0}' | http post http://127.0.0.1:19190/v1/ctl/getTxByHash
+
+//response
+
+{
+    "Tx": {
+        "data": {
+            "content": "umECHw==",
+            "type": 1
+        },
+        "lock_time": "0",
+        "magic": 0,
+        "version": 1,
+        "vin": [
+            {
+                "prev_out_point": {
+                    "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                    "index": 4294967295
+                },
+                "script_sig": "AhhvAA==",
+                "sequence": 4294967295
+            }
+        ],
+        "vout": [
+            {
+                "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
+                "value": "5000000000"
+            }
+        ]
+    },
+    "code": 0,
+    "message": "ok"
+}
+
+```
+
+### get tx by height
+
+###### Parameters
+`height` of the block  `index` of the tx 
+###### returns
+`transaction info`
+###### Usage
+
+```
+HTTP
+
+//request
+
+echo '{"height":6255 ,"index":0}' | http post http://127.0.0.1:19190/v1/ctl/getTxByHeight
+
+//response
+
+{
+    "Tx": {
+        "data": {
+            "content": "umECHw==",
+            "type": 1
+        },
+        "lock_time": "0",
+        "magic": 0,
+        "version": 1,
+        "vin": [
+            {
+                "prev_out_point": {
+                    "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                    "index": 4294967295
+                },
+                "script_sig": "AhhvAA==",
+                "sequence": 4294967295
+            }
+        ],
+        "vout": [
+            {
+                "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
+                "value": "5000000000"
+            }
+        ]
+    },
+    "code": 0,
+    "message": "ok"
+}
+
+```
+
+### view tx detail
+
+###### Parameters
+`transaction hash` 
+###### returns
+`transaction info`
+###### Usage
+
+```
+HTTP
+
+echo '{"hash":"7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2"}' | http POST http://127.0.0.1:19190/v1/tx/detail
+
+//response
+{
+    "block_height": 100,
+    "block_time": "1566961321",
+    "code": 0,
+    "detail": {
+        "hash": "7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2",
+        "vin": [
+            {
+                "prev_out_detail": null,
+                "prev_out_point": "",
+                "script_sig": "",
+                "sequence": 0
+            }
+        ],
+        "vout": [
+            {
+                "addr": "b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk",
+                "contract_info": {
+                    "data": "ba61021f",
+                    "failed": false,
+                    "fee": 0,
+                    "gas_limit": "1000000000",
+                    "gas_price": "0",
+                    "gas_used": "21003",
+                    "logs": [
+                        {
+                            "address": "b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk",
+                            "block_hash": "f359abcfaecedf6e0e348c0d3d0d4774f3e693f6211166a3cdae4a9b08dfe7b2",
+                            "block_number": "100",
+                            "data": "000000000000000000000000ce86056786e3415530f8cc739fb414a87435b4b6000000000000000000000000000000000000000000000000000000012a05f200",
+                            "index": 0,
+                            "removed": false,
+                            "topics": [
+                                "7aaa74e406a2cb9e060fd22ca236d3bd8f7eb405be960c42d6bf498581c10722"
+                            ],
+                            "tx_hash": "c2d949ca8d9178cb9bf3fae0f3df153cb9713ded689f3392ccf274fcfca3137a",
+                            "tx_index": 0
+                        }
+                    ],
+                    "nonce": "101"
+                },
+                "script_disasm": "OP_CONTRACT ce86056786e3415530f8cc739fb414a87435b4b6 795d68ebca60fce72a1ed8fb52033ef397bbc8af 6500000000000000 0000000000000000 00ca9a3b00000000 00000000",
+                "script_pub_key": "b114ce86056786e3415530f8cc739fb414a87435b4b614795d68ebca60fce72a1ed8fb52033ef397bbc8af0865000000000000000800000000000000000800ca9a3b000000000400000000",
+                "type": "contract_call",
+                "value": "5000000000"
+            }
+        ]
+    },
+    "message": "",
+    "status": "onchain",
+    "version": 1
+}
+```
+
+### fetch utxos
+
+###### Parameters
+`adddr`
+`amount`
+`token_hash`
+`token_index`
+###### returns
+`utxos`
+###### Example
+```
+HTTP
+
+echo '{"addr":"b1YLUNwJD124sv9piRvkqcmfcujTZtHhHSz","amount":10,"token_hash":"","token_index":1}'| http post localhost:19190/v1/tx/fetchutxos
+
+
+RESPONSE
+
+{
+    "code": 0,
+    "message": "ok",
+    "utxos": [
+        {
+            "block_height": 9097,
+            "is_coinbase": false,
+            "is_spent": false,
+            "out_point": {
+                "hash": "4JOA0prUaV7A1ji5vHCEaWF73wOYYXBaWMHrvC2h9o0=",
+                "index": 1
+            },
+            "tx_out": {
+                "script_pub_key": "dqkUMa1NVlHigNALpLLsPZWI6eeCdZiIrA==",
+                "value": "449895"
+            }
+        }
+    ]
+}
+
+``` 
