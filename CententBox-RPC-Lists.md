@@ -19,8 +19,12 @@ JSON-RPC is a stateless, light-weight remote procedure call (RPC) protocol. Prim
     * [Send Raw Transaction](#send-raw-tx)
     * [Get Raw Transaction](#get-raw-tx)
   * [Make Unsigned Contract Transaction](#contract-transaction)
-  * [SplitAddr Transaction](#makeUnsignedSplitAddrTx)
-    * [create](#create)
+    * [Make Contract Transaction](#make-contract-transaction)
+    * [Get Code](#get-code)
+    * [Get Estimate Gas](#get-estimate-gas)
+    * [Get Logs](#get-logs)
+    * [get Storage](get-storage)
+  * [SplitAddr Transaction](#splitAddr-transaction)
   * [Token Transaction](#token-transaction)
     * [Issue Token](#issue-token)
     * [Transfer Token](#transfer-token)
@@ -53,7 +57,7 @@ You can insert configuration files from the command line
 # control commands
 
 ## debug level
-Sets the debug level of blockchain server.However, this interface limit to local IP access.
+Sets the debug level of blockchain server. However, this interface limit to local IP access.
 ###### Parameters
 `level`  the value of parameter level must be one of the following:  debug|info|warning|error|fatal.
 ###### returns
@@ -110,7 +114,7 @@ http POST http://127.0.0.1:19110/v1/ctl/getnodeinfo
 ## get peer ID
 This interface return peer ID. However, this interface limit to local IP access.
 ###### Parameters
-
+nil
 ###### returns
 `peerID`
 ###### Usage
@@ -135,7 +139,7 @@ HTTP
 
 
 ## get network ID
-
+ This interface limit to local IP access.
 ###### Parameters
 `nil`
 ###### returns
@@ -163,7 +167,7 @@ The following interface contains the information of the block
 Getblockheight returns height of the height of current tail block
 
 ###### Parameters
-none
+nil
 ###### returns
 `height`  block height
 ###### Usage
@@ -519,8 +523,32 @@ echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":["b1dZ8aPQ2UPeYHfGV5hsh
 }
 ```
 
+### send raw tx
+ Send a raw transaction with a hex data string
 
-## get raw tx
+###### Parameters
+`tx` a string containing the transaction information in hexadecimal description
+###### returns
+`txhash` The hash of the transaction
+###### Usage
+
+```
+HTTP
+
+echo '{"tx":"1291010a240a20fb0905a592bc10702eae7045b2fff1b7bedd9283006575c423e94c41fb0690a710011269463044022001bc88943d5fabfc2e70a241a82c345d04983e4c0802090c5b6432f62e901e74022026467e02d17fd7cef5117ca0d9755eb6b87ee578eed4bcf41cfd62119e83a1042102f32aa1ffea2f31794949747b8655794a6fac1f2517c1e1d94bcd7de8a5eb034f1a1d0855121976a9140569f8bbea56d19ec38aa4fdfecba1cfc6db4c9288ac1a1f08e8ac15121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac"}' | http post localhost:19190/v1/tx/sendrawtransaction
+
+RESPONSE
+
+{
+    "code": 0,
+    "hash": "e3ae5d03582f6c92ab209f6e8ef796a20607b2e0b8d737b049a66c3769d9dd69",
+    "message": "success"
+}
+
+
+```
+
+### get raw tx
 
 ###### Parameters
 `txhash`
@@ -564,35 +592,11 @@ echo '{"hash":"cd22b39940b9dfcb88509d21ff647a9e15f0225d7946531dbd0793e212514bed"
     }
 }
 ```
-
-## send raw tx
- Send a raw transaction with a hex data string
-
-###### Parameters
-`tx` a string containing the transaction information in hexadecimal description
-###### returns
-`txhash` The hash of the transaction
-###### Usage
-
-```
-HTTP
-
-echo '{"tx":"1291010a240a20fb0905a592bc10702eae7045b2fff1b7bedd9283006575c423e94c41fb0690a710011269463044022001bc88943d5fabfc2e70a241a82c345d04983e4c0802090c5b6432f62e901e74022026467e02d17fd7cef5117ca0d9755eb6b87ee578eed4bcf41cfd62119e83a1042102f32aa1ffea2f31794949747b8655794a6fac1f2517c1e1d94bcd7de8a5eb034f1a1d0855121976a9140569f8bbea56d19ec38aa4fdfecba1cfc6db4c9288ac1a1f08e8ac15121976a91431ad4d5651e280d00ba4b2ec3d9588e9e782759888ac"}' | http post localhost:19190/v1/tx/sendrawtransaction
-
-RESPONSE
-
-{
-    "code": 0,
-    "hash": "e3ae5d03582f6c92ab209f6e8ef796a20607b2e0b8d737b049a66c3769d9dd69",
-    "message": "success"
-}
-
-
-```
-
-## makeunsignedcontracttx
+## contract transaction
 
 This interface can be used to deploy and call contracts
+
+### make contract transaction
 
 ###### Parameters
 `from` The address used to send the transaction
@@ -728,106 +732,6 @@ echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":"b5nknz56bVCFshSvP16TZd
 }
 
 ```
-
-### get logs
-
-This interface can be used to view logs
-
-###### Parameters
-`hash` The hash of block ,which you want to learn 
-
-`from`  the height of block 
-
-`to` the height of block
-
-`address` 
- 
-`topics` the log
-
-###### returns
-
-`logs`
-
-###### Usage
-
-```
-//request
-
-./box contract getlogs 1a92a762cfb67e7371fb56440b4cb922c624852b1a936230259d3ee1a9221d8f  200 210 b5kcrqGMZZ8yrxYs8TcGuv9wqvBFYHBmDTd  07546172
-
-//response
-
-getLogs called
-Successful, log information: []
-```
-
-
-
-### get estimate gas
-
-This interface can be used to view estimate gas
-
-###### Parameters
-`from` The address used to send the transaction
-`to`  to address
-`data` Encoded contract source code
-`height` the height of the block obtained the tx 
-`timeout` timeout is 0 by default
-
-###### returns
-
-`estimate gas`
-
-###### Usage
-
-```
-HTTP
-
-//requese
-
-echo '{"from":"b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o","to":"b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk","data":"ba61021f","height":25,"timeout":0}'
-
-//response
-
-{
-    "code": 0,
-    "gas": 21003,
-    "message": ""
-}
-
-```
-### get storage at
-
-Returns the value from a storage position at a given address.
-
-
-###### Parameters
-
-`address` : the address of contract transaction
-`position` : storage position at 0
-`height`: the height of the block obtained contract transaction
-
-###### returns
-`data`: the value at the storage portion
-
-###### Usage
-```
-HTTP
-
-//request
-
- echo '{"address":"b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk","position":"o" ,"height":25}' | http POST http://127.0.0.1:19190/v1/contract/getStorageAt
-
-//response
-
-{
-    "code": 0,
-    "data": "b6b43574a814b49f73ccf8305541e386670586ce000000000000000000000000",
-    "message": ""
-}
-
-```
-
 ### get code
 
 Returns code at a given address.
@@ -859,9 +763,115 @@ echo '{"address":"b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk"}' | http POST http://127.
 ```
 
 
-# token commands
+### get estimate gas
 
-## issue token
+Makes a call or transaction, which won't be added to the blockchain and returns the used gas, which can be used for estimating the used gas.
+
+###### Parameters
+`from` The address used to send the transaction
+
+`to`  to address
+
+`data` Encoded the method in the contract 
+
+`height` by default, it's current block height
+
+`timeout` timeout is 0 by default
+
+###### returns
+
+`estimate gas`
+
+###### Usage
+
+```
+HTTP
+
+//requese
+
+echo '{"from":"b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o","to":"b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk","data":"ba61021f","height":25,"timeout":0}' | http post http://localhost:19110/v1/contract/estimateGas
+
+//response
+
+{
+    "code": 0,
+    "gas": 21003,
+    "message": ""
+}
+
+```
+### get logs
+
+Returns an array of all logs matching a given filter object.
+
+###### Parameters
+`hash` The hash of block
+
+`start height` If you want to know the log information of an interval, please enter the starting height
+
+`end height` If you want to know the log information of an interval, please enter the final height
+
+`address` you want to know the log of the address
+ 
+`topics` Index of events
+
+###### returns
+
+`logs information`
+
+###### Usage
+
+```
+//request
+
+./box contract getlogs 1a92a762cfb67e7371fb56440b4cb922c624852b1a936230259d3ee1a9221d8f  200 210 b5kcrqGMZZ8yrxYs8TcGuv9wqvBFYHBmDTd  07546172
+
+//response
+
+getLogs called
+Successful, log information: []
+```
+
+### get storage at
+
+Returns the value from a storage position at a given address.
+
+
+###### Parameters
+
+`address` : the address of contract transaction
+`position` : the position of variable in solidity in solidity
+`height`: the height of the block obtained contract transaction
+
+###### returns
+`data`: the value at the storage portion
+
+###### Usage
+```
+HTTP
+
+//request
+
+ echo '{"address":"b5gFZApjM5oDMNFre49ZRkofSciTxwAnyJk","position":"o" ,"height":25}' | http POST http://127.0.0.1:19190/v1/contract/getStorageAt
+
+//response
+
+{
+    "code": 0,
+    "data": "b6b43574a814b49f73ccf8305541e386670586ce000000000000000000000000",
+    "message": ""
+}
+
+```
+
+## splitAddr transaction
+
+###### Parameters
+###### Returns
+###### Usage
+## token transaction
+
+### issue token
 "Issue" command creates a new token with a certain name and total amount.
 
 ###### Parameters
@@ -890,7 +900,7 @@ SHELL
 Created Token Address:  6DXwtJyfvK5eeo2UrnvuUXm6bvv2k1fc75aBRojFhucdTQ8KgLP
 ```
 
-## transfer token
+### transfer token
 Transfer command transfer token from a managed account to another account.
 
 Params:
@@ -905,7 +915,7 @@ Params:
 `amount`number of tokens to transfer
 ###### returns
 `transaction hash`
-###### Example
+###### usage
 ```
 SHELL
 
@@ -921,7 +931,7 @@ Get the token balance of an account
 
 ###### returns
 `balance`
-###### Example
+###### Usage
 ```
 HTTP
 
