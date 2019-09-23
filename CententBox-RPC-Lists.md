@@ -529,34 +529,40 @@ echo '{"from":"b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m","to":["b1dZ8aPQ2UPeYHfGV5hsh
 ###### Example
 
 ```
+HTTP
 
-SHELL
-
-./box tx getrawtx 65df3e8008ff2280e5207e7d8a2f06e400a242cdd7263e589e6de9c3d597ac28
+echo '{"hash":"cd22b39940b9dfcb88509d21ff647a9e15f0225d7946531dbd0793e212514bed"}' | http POST localhost:19110/v1/tx/getrawtransaction
 
 //response
-
-getrawtx called
-Transaction
-Version:	0
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	00273c0ea5c46499fba864befc622030059b6f9d38753e4f8067a3e946146e6d
-----Index:	0
---ScriptSig:	0x343633303434303232303661636462343438356239386365366566326435373532333539643934333865646639323764376162623632323032323862303933303965366336336638376330323230346265326636363961653462373834623464356364343466346431373330353161626632353533356634343065363836353735306430373035393038326635383231303337666663636333663261623061613436393066353037643130353535326165346533333834303636313563616463376437643938616264373133666437313061
---Sequence:	0
-Vout:	Array
---0	:TxOut
---Value:	100000000
---ScriptPubKey:	0x3736613931343331616434643536353165323830643030626134623265633364393538386539653738323735393838386163
---1	:TxOut
---Value:	4899999000
---ScriptPubKey:	0x3736613931346365383630353637383665333431353533306638636337333966623431346138373433356234623638386163
-Data:	Nil
-Magic:	0
-LockTime:	0
-
+{
+    "code": 0,
+    "message": "success",
+    "tx": {
+        "data": {
+            "content": "umECHw==",
+            "type": 1
+        },
+        "lock_time": "0",
+        "magic": 0,
+        "version": 1,
+        "vin": [
+            {
+                "prev_out_point": {
+                    "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                    "index": 4294967295
+                },
+                "script_sig": "ASEA",
+                "sequence": 4294967295
+            }
+        ],
+        "vout": [
+            {
+                "script_pub_key": "sRQGSzd8lVW4OkPQXHc873w6YgkVTxTm5+qvnTaC/yQSYbZRWYrNwuFI/ggGAAAAAAAAAAgAypo7AAAAAAQAAAAA",
+                "value": "5000000000"
+            }
+        ]
+    }
+}
 ```
 
 ## send raw tx
@@ -588,9 +594,6 @@ RESPONSE
 
 This interface can be used to deploy and call contracts
 
-| Protocol | Method | API |
-|----------|--------|-----|
-| HTTP |  | /v1/tx/makeunsignedtx/contract  |
 ###### Parameters
 `from` The address used to send the transaction
 
