@@ -32,11 +32,15 @@ ContentBox command line tools provide some commands to observe the blockchain st
     * [Decode Raw Transaction](#decode-rawtx)
     * [Send From](#send-from)
   * [Contract Transaction](#contract-transaction)
-    * [Get Nonce](#get-nonce)
-    * [Deploy Contract](#deploy-contract)
     * [Import ABI](#import-abi)
-    * [Encode Method](#encode-method)
+    * [List Contract](#list-contract)
+    * [Set Sender](#set-sender)
+    * [Deploy Contract](#deploy-contract)
+    * [Attach Index](#attach-index)
+    * [Send Contract](#send-contract)
     * [Call Contract](#call-contract)
+    * [Encode Method](#encode-method)
+    * [Get Nonce](#get-nonce)
     * [Get Code](#get-code)
     * [Get Logs](#get-logs)
     * [Get Storage At](#get-storage-at) 
@@ -843,65 +847,12 @@ b1UJRzHvXoHA8DGGGGZaCSQBkVyoPEqmQUN: 50000
 
 If you want to make the transaction about  , you will need the commands below
 
-### get nonce
-you better get nonce first
-
-###### Parameters
-`addr` : The address used to send the transaction
-###### Returns
-`nonce`
-###### Usage
-
-```
-SHELL
-
-//Request
-
-./box contract nonce b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m
-
-//Response
-
-get nonce called
-Nonce :  2
-```
-
-### deploy contract
-
-This interface can be used to deploy contracts
-###### Parameters
-`from` : The address used to send the transaction
-
-`amount`  
-
-`gas_limit`
-
-`nonce` The order in which the contract is executed must be from the beginning and in order
-
-`data` Encoded contract source code
-
-###### Returns
-`transaction hash`
-`contract address`
-###### Usage
-```
-SHELL
-
-//Request
-
-./box --wallet_dir keyfile contract deploy b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m 0 10000000 3 608060405234801561001057600080fd5b50336000806101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff16021790555061042d806100606000396000f3fe608060405234801561001057600080fd5b506004361061004c5760003560e01c8063075461721461005157806327e235e31461009b57806340c10f19146100f3578063d0679d3414610141575b600080fd5b61005961018f565b604051808273ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200191505060405180910390f35b6100dd600480360360208110156100b157600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506101b4565b6040518082815260200191505060405180910390f35b61013f6004803603604081101561010957600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff169060200190929190803590602001909291905050506101cc565b005b61018d6004803603604081101561015757600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff16906020019092919080359060200190929190505050610277565b005b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b60016020528060005260406000206000915090505481565b6000809054906101000a900473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff161461022557610273565b80600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055505b5050565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000205410156102c3576103fd565b80600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000206000828254039250508190555080600160008473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055507f3990db2d31862302a685e8086b5755072a6e2b5b780af1ee81ece35ee3cd3345338383604051808473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020018373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001828152602001935050505060405180910390a15b505056fea165627a7a72305820d4ff0436c11bf91157f3e014c548d6882bebfa6238aa6cbb2806c2abc271f4470029
-
-//Response
-
-successful deployment,transaction hash:  299794883420ffacefefe6ab4ab806ed65dfab94a5b604e3003767bf3e2267df
-contract address:  b5h5QdPdnZJrJGougGTaYK8QyKB5Gv5Pqg9
-```
-
 ### import abi
 
 ###### Parameters
-`contract_address` : from address
+`abi_file_name` :the position of abi_file
 
-`abi_file_name` 
+`description`:the information of abi_file 
 ###### Return
 nil
 ###### Usage
@@ -910,15 +861,65 @@ SHELL
 
 //Request
 
-./box contract importabi b5h5QdPdnZJrJGougGTaYK8QyKB5Gv5Pqg9 vm/test/coin_sol_Coin.abi
+./box contract importabi vm/test/coin_sol_Coin.abi "coin"
 
 //Response
 
 ```
+### list contract
 
+###### Parameters
+nil
+###### Return
+`contract list`
+###### Usage
+```
+//Request
+./box contract list
+
+//Response
+
+abi list:
+	1: simple abi Sep 26 14:34:36
+	2: simple abi Sep 26 14:50:07
+	3: simple abi Sep 26 15:16:49
+```
+### set sender
+###### Parameters
+`waller_dir`:unlocked account
+
+`address`
+
+###### Return
+nil
+###### Usage
+```
+//Request
+
+./box contract setsender b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m
+//Response
+
+```
+### deploy contract
+###### Parameters
+`contract`
+`amount`
+###### Return
+``
+###### Usage
+```
+//Request
+./box contract deploy vm/test/coin_sol_Coin.bin 0 --rpc-port=19191
+//Resopnse
+contract deployed successfully
+contract address: b5dNZ4BmPHV6dnbWsMZVJ3q2ykepY2Hsu64
+tx hash: ac3476a4a6246907aaf755b8cbe4b750bc500981de48ecff50391e0d203abeec
+```
+### attach index
+### send contract
+### call contract
 ### encode method
 encode the method , which you want to use
-
 ###### Parameters
 `contract_address`
 `methodname`
