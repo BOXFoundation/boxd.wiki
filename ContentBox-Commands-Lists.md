@@ -938,39 +938,6 @@ SHELL
 
 encode information :07546172
 ```
-
-### call contract
-
-This interface can be used to call contracts
-###### Parameters
-`from` : The address used to send the transaction
-
-`contract_address`
-
-`amount`  
-
-`gas_limit`
-
-`nonce` The order in which the contract is executed must be from the beginning and in order
-
-`data` Encoded contract source code
-
-###### Returns
-`transaction hash`
-`contract address`
-###### Usage
-
-```
-SHELL
-
-//request
-./box --wallet_dir keyfile  contract send b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m b5eMCFy3RWDp4WnqYb8MPocu3KsVbcaE9Qj 0 1000000 7 07546172
-
-//Response
-
-Successful call,transaction hash:  c201a10f0c4714ea64842941e4490f78aa5080531cebd2ee108931ea7c0a6ffc
-```
-
 ### get code
 
 ###### Parameters
