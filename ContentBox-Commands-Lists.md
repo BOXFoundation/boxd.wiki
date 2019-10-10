@@ -916,8 +916,38 @@ contract address: b5dNZ4BmPHV6dnbWsMZVJ3q2ykepY2Hsu64
 tx hash: ac3476a4a6246907aaf755b8cbe4b750bc500981de48ecff50391e0d203abeec
 ```
 ### attach index
+###### Parameters
+``
+``
+###### Return
+``
+###### Usage
+```
+//Request
+./box contract attach 7 b5YQtbybZWcwq89ZLv7wJHCfi9R2rqva8QQ  --rpc-port=19191
+//Response
+{7 "bonus Oct 10 20:08:07" .cmd/contract/abi/7} > b5YQtbybZWcwq89ZLv7wJHCfi9R2rqva8QQ
+```
 ### send contract
+###### Parameters
+###### Return
+###### Usage
+```
+//Request
+./box contract send 6 0 approve 5623d8b0dd0136197531fd86110d509ce0030d9e 20000 --rpc-port=19191
+//Response
+
+```
 ### call contract
+###### Parameters
+###### Return
+###### Usage
+```
+//Request
+./box contract call 6 allowance 816666b318349468f8146e76e4e3751d937c14cb 5623d8b0dd0136197531fd86110d509ce0030d9e --rpc-port=19191
+//Response
+output: [20000]
+```
 ### encode method
 encode the method , which you want to use
 ###### Parameters
