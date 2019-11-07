@@ -7,11 +7,9 @@ JSON-RPC is a stateless, light-weight remote procedure call (RPC) protocol. Prim
   * [Get Peer ID](#get-peer-ID)
   * [Get NetworkId](#get-network-ID)
   * [Block Information](#block-information)
-    * [Get Block Height](#get-block-height)
+    * [Get Block Count](#get-block-count)
     * [Get Block Hash](#get-block-hash)
     * [Get Block Header](#get-block-header)
-    * [Get Block BY Hash](#get-block-by-hash)
-    * [Get Block BY Height](#get-block-by-height)
     * [View Block Detail](#view-block-detail)
 * [Transaction Command](#transaction-commands)
   * [Transfer Transaction](#transfer-transaction)
@@ -22,6 +20,7 @@ JSON-RPC is a stateless, light-weight remote procedure call (RPC) protocol. Prim
     * [Make Contract Transaction](#make-contract-transaction)
     * [Get Code](#get-code)
     * [Get Estimate Gas](#get-estimate-gas)
+    * [Get Code](#get-code)
     * [Get Logs](#get-logs)
     * [get Storage](get-storage)
   * [SplitAddr Transaction](#splitAddr-transaction)
@@ -30,10 +29,7 @@ JSON-RPC is a stateless, light-weight remote procedure call (RPC) protocol. Prim
     * [Transfer Token](#transfer-token)
     * [Get Token Balance](#get-token-balance)
   * [Transaction Information](#transaction-information)
-    * [Get Transaction Count BY Hash](#get-tx-count-by-hash)
-    * [Get Transaction Count BY Height](#get-tx-count-by-height)    
-    * [Get Transaction BY Hash](#get-tx-by-hash)
-    * [Get Transaction BY Height](#get-tx-by-height)
+    * [Get Transaction Count](#get-tx-count)   
     * [View Transaction Detail](#view-tx-detail)
     * [Fetch Utxo](#fetch-utxos) 
 ## Endpoint
@@ -238,163 +234,17 @@ http POST http://localhost:19190/v1/ctl/getblockheader block_hash=347e6f15ae6d49
 }
 ```
 
-### get block by hash
-Returns a block information corresponding to the input hash value
-
-###### Parameters
-`block_hash`  or `height` of the block height
-###### returns
-`blockinfo`
-###### Usage
-
-```
-HTTP
-
-//request use block_hash
-http post http://localhost:19190/v1/ctl/getblock block_hash=2f0ec14488bb6c134ae0708f7fbb78a5f999f312e4de26e975f7a8879a925fc8
-
-//response
-
-{
-    "block": {
-        "header": {
-            "bloom": "AwAAAAAAAACAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "book_keeper": "zoYFZ4bjQVUw+Mxzn7QUqHQ1tLY=",
-            "dynasty_hash": "fHd/tzOu2+fbDi7Z+EChiTxTT3J3zXpax4+oAtlyxlM=",
-            "gas_used": "21003",
-            "height": 6255,
-            "internal_txs_root": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "magic": 0,
-            "prev_block_hash": "K7wEWHn7lmLr7liQSCnh4vX6MpD8IlWWL5638cQDjKI=",
-            "receipt_hash": "9tX788xkikKrTFj5M5iG0mZN96r66phhWLUfbI2H5Qs=",
-            "root_hash": "nRRx+TOpKi9cJflYkJTJvIS9RtluX16ys5ZRzX6V3LU=",
-            "time_stamp": "1567060624",
-            "txs_root": "VBYF1LVQPw4wb2B+u7kRMOMsLZV7ao+6Pmo0ONfEJI4=",
-            "utxo_root": "+8lYzgg0nLPVCtyvwBEBlCICfA84a/GRHTmcVz2gk90=",
-            "version": 0
-        },
-        "internal_txs": [],
-        "irreversible_info": null,
-        "signature": "IHudxpBtDV//mC7CwPhMjAxkGTqzVFkDdcsr1+A9yrAHZC/33Czcw5H0UXFFS5jyOnvOL6uF+FTXZVIw70I1MS4=",
-        "txs": [
-            {
-                "data": {
-                    "content": "umECHw==",
-                    "type": 1
-                },
-                "lock_time": "0",
-                "magic": 0,
-                "version": 1,
-                "vin": [
-                    {
-                        "prev_out_point": {
-                            "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-                            "index": 4294967295
-                        },
-                        "script_sig": "AhhvAA==",
-                        "sequence": 4294967295
-                    }
-                ],
-                "vout": [
-                    {
-                        "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
-                        "value": "5000000000"
-                    }
-                ]
-            }
-        ]
-    },
-    "code": 0,
-    "message": "ok"
-}
-```
-
-### get block by height
-
-Return block information by the block height
-
-###### Parameters
-`height`
-###### returns
-`block info`
-###### Usage
-
-```
-HTTP
-
-//request use height
-
-http post http://localhost:19190/v1/ctl/getBlockByHeight height=6255
-
-//response
-
-{
-    "block": {
-        "header": {
-            "bloom": "AwAAAAAAAACAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "book_keeper": "zoYFZ4bjQVUw+Mxzn7QUqHQ1tLY=",
-            "dynasty_hash": "fHd/tzOu2+fbDi7Z+EChiTxTT3J3zXpax4+oAtlyxlM=",
-            "gas_used": "21003",
-            "height": 6255,
-            "internal_txs_root": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-            "magic": 0,
-            "prev_block_hash": "K7wEWHn7lmLr7liQSCnh4vX6MpD8IlWWL5638cQDjKI=",
-            "receipt_hash": "9tX788xkikKrTFj5M5iG0mZN96r66phhWLUfbI2H5Qs=",
-            "root_hash": "nRRx+TOpKi9cJflYkJTJvIS9RtluX16ys5ZRzX6V3LU=",
-            "time_stamp": "1567060624",
-            "txs_root": "VBYF1LVQPw4wb2B+u7kRMOMsLZV7ao+6Pmo0ONfEJI4=",
-            "utxo_root": "+8lYzgg0nLPVCtyvwBEBlCICfA84a/GRHTmcVz2gk90=",
-            "version": 0
-        },
-        "internal_txs": [],
-        "irreversible_info": null,
-        "signature": "IHudxpBtDV//mC7CwPhMjAxkGTqzVFkDdcsr1+A9yrAHZC/33Czcw5H0UXFFS5jyOnvOL6uF+FTXZVIw70I1MS4=",
-        "txs": [
-            {
-                "data": {
-                    "content": "umECHw==",
-                    "type": 1
-                },
-                "lock_time": "0",
-                "magic": 0,
-                "version": 1,
-                "vin": [
-                    {
-                        "prev_out_point": {
-                            "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-                            "index": 4294967295
-                        },
-                        "script_sig": "AhhvAA==",
-                        "sequence": 4294967295
-                    }
-                ],
-                "vout": [
-                    {
-                        "script_pub_key": "sRTOhgVnhuNBVTD4zHOftBSodDW0thR5XWjrymD85yoe2PtSAz7zl7vIrwhwGAAAAAAAAAgAAAAAAAAAAAgAypo7AAAAAAQAAAAA",
-                        "value": "5000000000"
-                    }
-                ]
-            }
-        ]
-    },
-    "code": 0,
-    "message": "ok"
-}
-
-```
-
-
 ### view block detail
 
 ###### Parameters
-`block hash` 
+`block hash` or `block height`
 ###### returns
 `block info`
 ###### Usage
 
 ```
 HTTP
-
+// using block hash
 echo '{"hash":"cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14"}' | http POST localhost:19190/v1/block/detail
 
 //response
@@ -460,6 +310,15 @@ echo '{"hash":"cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14"
     },
     "message": ""
 }
+
+```
+
+```
+HTTP
+// using block height
+//Request
+
+//Response
 
 ```
 # transaction commands
