@@ -1,6 +1,9 @@
 ContentBox command line tools provide some commands to observe the blockchain status and control the server behavior. In the following sections, instructions are given using both "./box" binary which can be compiled from boxd project source.
 
 # Contents
+* [Root Command](#root-commands)
+  * [Set Conn](#set-conn)
+  * [Reset Conn](#reset-conn)
 * [Control Command](#control-commands)
   * [Debug Level](#debug-level)
   * [Get Node Info](#get-node-info)
@@ -10,8 +13,6 @@ ContentBox command line tools provide some commands to observe the blockchain st
     * [Get Block Height](#get-block-height)
     * [Get Block Hash](#get-block-hash)
     * [Get Block Header](#get-block-header)
-    * [Get Block BY Hash](#get-block-by-hash)
-    * [Get Block BY Height](#get-block-by-height)
     * [View Block Detail](#view-block-detail)
 * [Wallet Command](#wallet-commands)
   * [New Account](#new-account)
@@ -74,6 +75,12 @@ You can insert configuration files from the command line
 ./box ctl --config="./integration_tests/.devconfig/.box-1.yaml" getbalance b1n4ffVkctWmXptM6ojVkrA3vsrtyf9nm1e 
 
 ```
+
+# root commands
+
+## set conn
+
+## reset conn
 
 # control commands
 
