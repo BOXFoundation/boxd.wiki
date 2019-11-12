@@ -58,13 +58,6 @@ ContentBox command line tools provide some commands to observe the blockchain st
     * [Get Transaction BY Hash](#get-tx-by-hash)
     * [Get Transaction BY Height](#get-tx-by-height)
     * [View Transaction Detail](#view-tx-detail)
-## Endpoint
-Default endpoints:
-
-| URL | Protocol |
-|-------|:------------:|
- |http://localhost:19190 | HTTP |
-
 ## Config
 You can insert configuration files from the command line
 
@@ -79,12 +72,16 @@ You can insert configuration files from the command line
 # root commands
 
 ## set conn
-You can set a default RPC address, but it won't affect you to set RPC conn address 
+You can set a default RPC address. But it won't affect you to set RPC conn address by using "Config", when you work in different nodes.
 ###### Parameters
 one parameter
+
 `port` or `IP`
+
 two parameters
+
 `IP`
+
 `port`
 ###### returns
 none
@@ -94,9 +91,11 @@ none
 SHELL
 
 //Request
+
 ./box setconn 127.0.0.1 19191
 
 //Response
+
 ```
 ## reset conn
 reset default RPC conn
@@ -114,6 +113,7 @@ SHELL
 ./box resetconn
 
 //Response
+
 ```
 
 # control commands
@@ -130,9 +130,12 @@ none
 ```
 SHELL
 
+//Request
+
 ./box ctl debuglevel info
 
 //response
+
 success
 ```
 
@@ -229,28 +232,29 @@ You can get the block information through the following command lines.
 
 ### get block height
 
-Getblockheight returns height of current  block
+It returns the height of current  block
 
 ###### Parameters
 nil
 ###### returns
-`height` : current block height
+`height` : the current height of the block
 ###### Usage
 
 ```
 SHELL
 
+//Request
+
 ./box ctl getblockcount
 
 //Response
 
-getblockcount called
-Current Height:  134
+Current Block Height: 173
 
 ```
 
 ### get block hash
-Getblockhash returns block hash of given height
+It returns the block hash of the given height
 
 ###### Parameters
 `height` the height of block
@@ -259,12 +263,14 @@ Getblockhash returns block hash of given height
 ###### Usage
 ```
 SHELL
+
+//Request
+
 ./box ctl getblockhash 134
 
 //Response
 
-getblockhash called
-Block hash of height 134 is 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
+badee32260bf0f2596734587449d1ac847acae5cbd4d8ab338d2b7b0b0bf4bf5
 
 ```
 
@@ -280,139 +286,36 @@ Return information about the block header which you input the hash of block
 ```
 SHELL
 
-./box ctl getblockheader 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
-
-//Response
-
-getblockheader called
-Block Header of hash 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a is
-BlockHeader
-Version:	0
-PrevBlockHash:	1549bf3d5dcdbf5960abcbfde69216846d3962a0ee8b3486b0392490e0d3c89d
-TxsRoot:	69f3acbd7790109ecdaf4bc8b817f3d0c4b36d25515cbf66ee3133ddd61080f1
-TimeStamp:	1554107582
-Magic:	0
-PeriodHash:	0000000000000000000000000000000000000000000000000000000000000000
-CandidatesHash:	56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d
-
-```
-
-### get block by hash
-Returns a block information corresponding to the input hash value
-
-###### Parameters
-`block_hash` : the hash of block
-###### returns
-`blockinfo`
-###### Usage
-```
-SHELL
-
-./box ctl getblock 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
-
-//Response
-
-getblock called
-Block info of hash 922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a is
-Block
-Hash:	922a2f19046db2c30eeecaa0d88557f49238441337003e4462e268bb848bd22a
-Header:	BlockHeader
---Version:	0
---PrevBlockHash:	1549bf3d5dcdbf5960abcbfde69216846d3962a0ee8b3486b0392490e0d3c89d
---TxsRoot:	69f3acbd7790109ecdaf4bc8b817f3d0c4b36d25515cbf66ee3133ddd61080f1
---TimeStamp:	1554107582
---Magic:	0
---PeriodHash:	0000000000000000000000000000000000000000000000000000000000000000
---CandidatesHash:	56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d
-Txs:	Array
---0	:Transaction
---Version:	1
---Vin:	Array
-----0	:TxIn
-----PrevOutPoint:	OutPoint
-------Hash:	0000000000000000000000000000000000000000000000000000000000000000
-------Index:	4294967295
-----ScriptSig:	0x303138363030
-----Sequence:	4294967295
---Vout:	Array
-----0	:TxOut
-----Value:	5000000000
-----ScriptPubKey:	0x3736613931346365383630353637383665333431353533306638636337333966623431346138373433356234623638386163
---Data:	Nil
---Magic:	0
---LockTime:	0
-Signature:	0x32306164663863626132386465323462383835393730613865333236376532363437383431333063336362633638396437663531633935323535653735663238353531626536346136663930366664386365323361326135626663373064343436303039343865373761653432363061363635653738323338323464313964313635
-IrreversibleInfo:	Nil
-Height:	134
-
-```
-
-### get block by height
-
-Return block information by the block height
-
-###### Parameters
-`height` : the height of block ,which you want to know 
-###### returns
-`block information`
-###### Usage
-
-```
-SHELL
-
 //Request
 
-./box ctl getblockbyheight 5361
+./box ctl getblockheader f3792683930e54375d49a34c640a0f635f6cd67f8de3701683ee5467af4fa2fe
 
 //Response
 
-getblockbyheight called
-Block Information
-Block
-Hash:	c80bacdd081f370e9b28ee5be8595b922ca682c886b8505c598a9263f1a7e0f5
-Header:	BlockHeader
---Version:	0
---PrevBlockHash:	190af62fa57f4e4140e3411a94a94754d2f971f38f7549f18ace1456e5ce7dfb
---TxsRoot:	08f039b3260f3e89605a93381a8d03a9ffbf9ed7a2ea39d21062326ffe1c79a0
---InternalTxsRoot:	0000000000000000000000000000000000000000000000000000000000000000
---UtxoRoot:	9cc7286cd7358028a3fe3d4a7524109c9cec66bdfbf40339c95c7e1d7100af9d
---ReceiptHash:	70ebef7060109e62275a4883efbdabd245d473b05ef001e0def82b15373fb683
---TimeStamp:	1568118364
---Magic:	0
---RootHash:	67f3fd06342dae3cc83a6e262c983baf66593bcb9ba4f717311a9330ac00a9e4
---DynastyHash:	53c672d902a88fc75a7acd77724f533c89a140f8d92e0edbe7dbae33b77f777c
---Height:	5361
---GasUsed:	0
---BookKeeper:	b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o
---Bloom:	filter
-Txs:	Array
---0	:Transaction
---Version:	1
---Vin:	Array
-----0	:TxIn
-----PrevOutPoint:	OutPoint
-------Hash:	0000000000000000000000000000000000000000000000000000000000000000
-------Index:	4294967295
-----ScriptSig:	0x3032313466313030
-----Sequence:	4294967295
---Vout:	Array
-----0	:TxOut
-----Value:	5000000000
-----ScriptPubKey:	0x623131346365383630353637383665333431353533306638636337333966623431346138373433356234623631343739356436386562636136306663653732613165643866623532303333656633393762626338616630386632313430303030303030303030303030383030303030303030303030303030303030383030636139613362303030303030303030343030303030303030
---Data:	Data
-----Type:	1
-----Content:	0x6261363130323166
---Magic:	0
---LockTime:	0
-InternalTxs:	Array
-Signature:	0x31663261343666323335346463313336353962663334643362376234393031383064336366633039323363373065343839623835353730643939333036633065306135616665323662613462646464326639323539333435396138366437363462383530366437626465653766623931343161393363373238663236666161646461
-IrreversibleInfo:	Nil
+BlockHeader
+Version:	0
+PrevBlockHash:	34c9601d49cef5fc5bf10f147d5e8489c1bcb69fe2b25cfae8624fecb2268ad1
+TxsRoot:	623a2e0954afb4429b94ffb01e0c133d621e9f01466db529897e06e8056638d6
+InternalTxsRoot:	0000000000000000000000000000000000000000000000000000000000000000
+UtxoRoot:	15efa5774374769330ff1160bac87e93d460bada6557faaa0aee21b2376aa4df
+ReceiptHash:	aa71e25eee14ad1452e841b977e361abed6df84a361805985e008e2842052fda
+TimeStamp:	1573529221
+Magic:	0
+RootHash:	30c248b45c7ffce020eeebae4d9c5451fca93d82316ad0fa575d45473ca445bc
+DynastyHash:	e5289a490a6d0ef039de1ca5aadc693ee418527fb2a49f40eb8e7b03234a9b55
+Height:	2
+GasUsed:	0
+BookKeeper:	b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o
+Bloom:	filter
+
 ```
 
 ### view block detail
-You can view block details by using the hash of block.
+You can view block details by using the hash and height.
 ###### Parameters
-`block hash` 
+`block hash`
+
+`block height` 
 ###### returns
 `block info`
 ###### Usage
@@ -422,49 +325,60 @@ SHELL
 
 //Requuest
 
-./box tx  viewblockdetail  cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14
+./box ctl detailblock f3792683930e54375d49a34c640a0f635f6cd67f8de3701683ee5467af4fa2fe
 
 //Response
-getBlockDetail called
-Block
-Hash:	cdf0f9edc9f71480ef88b5031127d8344d160da45016a85adaad9210ff27cd14
-Header:	BlockHeader
---Version:	0
---PrevBlockHash:	61fec09b2b03a87345a836b5fa60feaaad047e7b8b5009deed8345b3b897a8d9
---TxsRoot:	8fac9ab883d4f90979603e43f102b48291ae37d12b63524ee1233bdaa4771753
---InternalTxsRoot:	0000000000000000000000000000000000000000000000000000000000000000
---UtxoRoot:	1936582307c8ba032ff90f90cf766e89fddec3923f3b49202de14c3ea5ed5443
---ReceiptHash:	ee3103b210294c89e5bc4c0aace4e11605b95d13a4ef8ad490756b8f3ffb2d65
---TimeStamp:	1566991503
---Magic:	0
---RootHash:	b4d6593165ad717e379f129d6c54d360cb95432617c001026a19acc81faed61e
---DynastyHash:	53c672d902a88fc75a7acd77724f533c89a140f8d92e0edbe7dbae33b77f777c
---Height:	3558
---GasUsed:	21003
---BookKeeper:	b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o
---Bloom:	filter
-Txs:	Array
---0	:Transaction
---Version:	1
---Vin:	Array
-----0	:TxIn
-----PrevOutPoint:	OutPoint
-------Hash:	0000000000000000000000000000000000000000000000000000000000000000
-------Index:	4294967295
-----ScriptSig:	0x3032306465363030
-----Sequence:	4294967295
---Vout:	Array
-----0	:TxOut
-----Value:	5000000000
-----ScriptPubKey:	0x623131346365383630353637383665333431353533306638636337333966623431346138373433356234623631343739356436386562636136306663653732613165643866623532303333656633393762626338616630386537306430303030303030303030303030383030303030303030303030303030303030383030636139613362303030303030303030343030303030303030
---Data:	Data
-----Type:	1
-----Content:	0x6261363130323166
---Magic:	0
---LockTime:	0
-InternalTxs:	Array
-Signature:	0x32303739613761326632313339333762353635636232363737396163643130393233313563373036623131383735613062663732636262656530653434333436373033313434663265306165313637626137623765343733646563313138663565386162303333366633376263653537613933383238303161623564323761323561
-IrreversibleInfo:	Nil
+
+{
+  "height": 2,
+  "time_stamp": 1573529221,
+  "size": 753,
+  "hash": "f3792683930e54375d49a34c640a0f635f6cd67f8de3701683ee5467af4fa2fe",
+  "prev_block_hash": "34c9601d49cef5fc5bf10f147d5e8489c1bcb69fe2b25cfae8624fecb2268ad1",
+  "coin_base": "b1ndoQmEd83y4Fza5PzbUQDYpT3mV772J5o",
+  "signature": "201533858d155952850c834d93f8cb7d3988ca47e258c8e764b14dd0c05ca81d6f32dfcc17d2f8ed256da6619aee64f9e7c69c870c4018b2ae27165a7959cc63b6",
+  "txs": [
+    {
+      "hash": "623a2e0954afb4429b94ffb01e0c133d621e9f01466db529897e06e8056638d6",
+      "vin": [
+        {
+          "script_sig": "010200",
+          "sequence": 4294967295,
+          "prev_out_point": "111111111111111111111111111111117f5MyRG"
+        }
+      ],
+      "vout": [
+        {
+          "addr": "b5rEkkMtdp2LVNPyFem7w9sJthTuYvDFbiz",
+          "value": 317000000,
+          "script_disasm": "OP_CONTRACT cdd5762f0f6f1ff07656a76a52ba5286ba2d8416 e6e7eaaf9d3682ff241261b651598acdc2e148fe 0300000000000000 00ca9a3b00000000 00000000",
+          "type": 8,
+          "Appendix": {
+            "ContractInfo": {
+              "gas_limit": 1000000000,
+              "gas_used": 27036,
+              "nonce": 3,
+              "data": "ba61021f",
+              "logs": [
+                {
+                  "address": "b5rEkkMtdp2LVNPyFem7w9sJthTuYvDFbiz",
+                  "topics": [
+                    "4cc0853e3d49c89685d2226feee820583875d9eea8a88bad39070e0d90d37534"
+                  ],
+                  "data": "000000000000000000000000ce86056786e3415530f8cc739fb414a87435b4b60000000000000000000000000000000000000000000000000000000010ffce800000000000000000000000000000000000000000000000000000000010ffce80",
+                  "block_number": 2,
+                  "tx_hash": "d6386605e8067e8929b56d46019f1e623d130c1eb0ff949b42b4af54092e3a62",
+                  "block_hash": "fea24faf6754ee831670e38d7fd66c5f630f0a644ca3495d37540e93832679f3"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
 ```
 
 
