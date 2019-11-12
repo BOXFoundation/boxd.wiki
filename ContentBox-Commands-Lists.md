@@ -53,10 +53,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
     * [Transfer Token](#transfer-token)
     * [Get Token Balance](#get-token-balance)
   * [Transaction Information](#transaction-information)
-    * [Get Transaction Count BY Hash](#get-tx-count-by-hash)
-    * [Get Transaction Count BY Height](#get-tx-count-by-height)    
-    * [Get Transaction BY Hash](#get-tx-by-hash)
-    * [Get Transaction BY Height](#get-tx-by-height)
+    * [Get Transaction Count](#get-tx-count)
     * [View Transaction Detail](#view-tx-detail)
 ## Config
 You can insert configuration files from the command line
@@ -1153,12 +1150,14 @@ b1fc1Vzz73WvBtzNQNbBSrxNCUC1Zrbnq4m: 100000000000
 
 ## transaction information
 
-### get tx count by hash
-You can get the number of transactions in a block through the hash of the block.
+### get tx count
+You can get the number of transactions in a block by the block hash and height.
 ###### Parameters
 `block_hash` : the hash of block 
+
+`block_height`: the height of block
 ###### returns
-`txCountInfo`
+`txCount`
 ###### Usage
 ```
 SHELL
@@ -1169,118 +1168,11 @@ SHELL
 
 //Response
 
-getTxCountByHash called
-transaction amount : 1
-```
-
-### get tx count by height
-You can get the number of transactions in a block through the hash of the block.
-
-###### Parameters
-`height` the height of block  
-###### returns
-`txCountInfo`
-###### Usage
-
-```
-SHELL
-
-//Request
-
-./box tx gettxcountbyheight 6596
-
-//Response
-
-getTxCountByHeigh  called
-transaction amount : 1
-```
-
-### get tx by hash
-
-You can get the transactions in a block through the hash of the block and tx_index.
-###### Parameters
-`block_hash` : the hash of block
-
-`index` of the tx : the index of tx in the block
-###### returns
-`transaction info`
-###### Usage
-
-```
-SHELL
-
-//Request 
-
-./box tx gettxbyhash a49f9608b69b22c6ee2e3717364beb3d4848f236b7b51b0e3ba654f41649ab4c 0
-
-//response
-
-getTxByHash  called
-Transaction : Transaction
-Version:	1
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	0000000000000000000000000000000000000000000000000000000000000000
-----Index:	4294967295
---ScriptSig:	0x3032313963343030
---Sequence:	4294967295
-Vout:	Array
---0	:TxOut
---Value:	5000000000
---ScriptPubKey:	0x623131346365383630353637383665333431353533306638636337333966623431346138373433356234623631343739356436386562636136306663653732613165643866623532303333656633393762626338616630386335313930303030303030303030303030383030303030303030303030303030303030383030636139613362303030303030303030343030303030303030
-Data:	Data
---Type:	1
---Content:	0x6261363130323166
-Magic:	0
-LockTime:	0
-
-```
-
-### get tx by height
-
-###### Parameters
-`height` : the height of the block
-
-`index`  : the index of transaction in the block 
-###### returns
-`transaction info`
-###### Usage
-
-```
-SHELL
-
-//request
-
-./box tx gettxbyheight 6596 0
-
-//Response
-
-getTxByHeight  called
-Transaction : Transaction
-Version:	1
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	0000000000000000000000000000000000000000000000000000000000000000
-----Index:	4294967295
---ScriptSig:	0x3032313963343030
---Sequence:	4294967295
-Vout:	Array
---0	:TxOut
---Value:	5000000000
---ScriptPubKey:	0x623131346365383630353637383665333431353533306638636337333966623431346138373433356234623631343739356436386562636136306663653732613165643866623532303333656633393762626338616630386335313930303030303030303030303030383030303030303030303030303030303030383030636139613362303030303030303030343030303030303030
-Data:	Data
---Type:	1
---Content:	0x6261363130323166
-Magic:	0
-LockTime:	0
-
+1
 ```
 
 ### view tx detail
-
-you can view the detail of the transaction by the hash of the transaction
+You can view the detail of the transaction by the hash of the transaction
 ###### Parameters
 `transaction hash` 
 ###### returns
@@ -1291,28 +1183,51 @@ you can view the detail of the transaction by the hash of the transaction
 ```
 SHELL
 
+//Request
+
 ./box tx viewtxdetail 7a13a3fcfc74f2cc92339f68ed3d71b93c15dff3e0faf39bcb78918dca49d9c2
 
 //response
-getrawtx called
-Transaction
-Version:	1
-Vin:	Array
---0	:TxIn
---PrevOutPoint:	OutPoint
-----Hash:	0000000000000000000000000000000000000000000000000000000000000000
-----Index:	4294967295
---ScriptSig:	0x303136343030
---Sequence:	4294967295
-Vout:	Array
---0	:TxOut
---Value:	5000000000
---ScriptPubKey:	0x623131346365383630353637383665333431353533306638636337333966623431346138373433356234623631343739356436386562636136306663653732613165643866623532303333656633393762626338616630383635303030303030303030303030303030383030303030303030303030303030303030383030636139613362303030303030303030343030303030303030
-Data:	Data
---Type:	1
---Content:	0x6261363130323166
-Magic:	0
-LockTime:	0
+
+{
+  "hash": "623a2e0954afb4429b94ffb01e0c133d621e9f01466db529897e06e8056638d6",
+  "vin": [
+    {
+      "script_sig": "010200",
+      "sequence": 4294967295,
+      "prev_out_point": "111111111111111111111111111111117f5MyRG"
+    }
+  ],
+  "vout": [
+    {
+      "addr": "b5rEkkMtdp2LVNPyFem7w9sJthTuYvDFbiz",
+      "value": 317000000,
+      "script_disasm": "OP_CONTRACT cdd5762f0f6f1ff07656a76a52ba5286ba2d8416 e6e7eaaf9d3682ff241261b651598acdc2e148fe 0300000000000000 00ca9a3b00000000 00000000",
+      "type": 8,
+      "Appendix": {
+        "ContractInfo": {
+          "gas_limit": 1000000000,
+          "gas_used": 27036,
+          "nonce": 3,
+          "data": "ba61021f",
+          "logs": [
+            {
+              "address": "b5rEkkMtdp2LVNPyFem7w9sJthTuYvDFbiz",
+              "topics": [
+                "4cc0853e3d49c89685d2226feee820583875d9eea8a88bad39070e0d90d37534"
+              ],
+              "data": "000000000000000000000000ce86056786e3415530f8cc739fb414a87435b4b60000000000000000000000000000000000000000000000000000000010ffce800000000000000000000000000000000000000000000000000000000010ffce80",
+              "block_number": 2,
+              "tx_hash": "d6386605e8067e8929b56d46019f1e623d130c1eb0ff949b42b4af54092e3a62",
+              "block_hash": "fea24faf6754ee831670e38d7fd66c5f630f0a644ca3495d37540e93832679f3"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+
 ```
 
 
