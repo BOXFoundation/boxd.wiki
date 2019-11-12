@@ -79,8 +79,42 @@ You can insert configuration files from the command line
 # root commands
 
 ## set conn
+You can set a default RPC address, but it won't affect you to set RPC conn address 
+###### Parameters
+one parameter
+`port` or `IP`
+two parameters
+`IP`
+`port`
+###### returns
+none
+###### Usage
 
+```
+SHELL
+
+//Request
+./box setconn 127.0.0.1 19191
+
+//Response
+```
 ## reset conn
+reset default RPC conn
+
+###### Parameters
+nil
+###### returns
+nil
+###### Usage
+```
+SHELL
+
+//Request
+
+./box resetconn
+
+//Response
+```
 
 # control commands
 
