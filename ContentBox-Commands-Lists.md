@@ -65,7 +65,15 @@ You can insert configuration files from the command line
 
 ###### Usage
 ```
-./box ctl --config="./integration_tests/.devconfig/.box-1.yaml" getbalance b1n4ffVkctWmXptM6ojVkrA3vsrtyf9nm1e 
+./box wallet --config="./integration_tests/.devconfig/.box-1.yaml" getbalance b1n4ffVkctWmXptM6ojVkrA3vsrtyf9nm1e 
+
+```
+You can also modify config by using flag from the command line
+
+###### Usage
+
+```
+./box wallet getbalance b1n4ffVkctWmXptM6ojVkrA3vsrtyf9nm1e --rpc-addr=127.0.0.1 --rpc-port=19191
 
 ```
 
