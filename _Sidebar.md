@@ -5,7 +5,7 @@
 
 ### How to 
 - [Develop](https://github.com/BOXFoundation/boxd/wiki/Development)
-- [Vote and Pledge](https://github.com/BOXFoundation/boxd/wiki/Vote-pledge)
+- [Vote and Pledge](https://github.com/BOXFoundation/boxd/wiki/Vote-and-pledge)
 
 ### Network
 - [Message Protocol](https://github.com/BOXFoundation/boxd/wiki/Network)
