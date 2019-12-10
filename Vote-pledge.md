@@ -1,1 +1,5 @@
 # vote
+
+# pledge
+
+# miner
