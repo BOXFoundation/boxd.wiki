@@ -39,3 +39,4 @@ boxd是基于bpos共识机制实现的区块链，因此衍生出来了朝代、
 挖矿的配置
 
 
+[怎么配置挖矿节点](https://github.com/BOXFoundation/boxd/wiki/%E7%BC%96%E8%AF%91%E8%BF%90%E8%A1%8Cboxd)
