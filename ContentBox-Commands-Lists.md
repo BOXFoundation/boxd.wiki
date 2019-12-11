@@ -40,7 +40,8 @@ ContentBox command line tools provide some commands to observe the blockchain st
     * [Attach Index](#attach-index)
     * [Send Contract](#send-contract)
     * [Call Contract](#call-contract)
-    * [Encode Method](#encode-method)
+    * [Encode](#encode)
+    * [Decode](#decode)
     * [Get Nonce](#get-nonce)
     * [Get Code](#get-code)
     * [Get Logs](#get-logs)
@@ -55,6 +56,14 @@ ContentBox command line tools provide some commands to observe the blockchain st
   * [Transaction Information](#transaction-information)
     * [Get Transaction Count](#get-tx-count)
     * [View Transaction Detail](#view-tx-detail)
+* [Util Command](#util-commands)
+  * [encode](#encode-address)
+  * [decode](#decode-address)
+  * [Conver Address](#conver-address)
+  * [Make Split Address](#make-split-address)
+  * [Make P2PKH Addresss](#make-p2pkh-address)
+  * [Show Peer ID](#show-peer-ID)
+  * [Create Peer ID](#create-peer-ID)
 ## Config
 You can insert configuration files from the command line
 
@@ -928,25 +937,40 @@ tx hash: ac3476a4a6246907aaf755b8cbe4b750bc500981de48ecff50391e0d203abeec
 //Response
 output: [20000]
 ```
-### encode method
-encode the method , which you want to use
+### decode 
+decode the encoding of the method and event
 ###### Parameters
-`contract_address`
-`methodname`
-`args` 
+`optional|index`: If it's nil, the index is the default index.
+
+`topic/method`: the method or log 
+
+`optional|data` : event decode
 ###### Return
-`encode info`
+`decode info`
 ###### Usage
 ```
 SHELL
 
 //Request
+ 1. ./box contract decode index method
+./box contract decode 7 6dd7d8ea000000000000000000000000ce86056786e3415530f8cc739fb414a87435b4b6(data from method and args encode)
 
-./box contract encode b5h5QdPdnZJrJGougGTaYK8QyKB5Gv5Pqg9 minter
+2. ./box contract decode index topic
+./box contract decode 7 2207c1818549bfd6420c96be05b47e8fbdd336a22cd20f069ecba206e474aa7a
+
+3. ./box contract decode index method return_value
+./box contract decode 6 allowance 0000000000000000000000000000000000000000000000000000000000004e20
+
+4. ./box contract decode index topics data
+./box contract decode 2207c1818549bfd6420c96be05b47e8fbdd336a22cd20f069ecba206e474aa7a 000000000000000000000000ae3e96d008658db64dd4f8df2d736edbc6be1c31000000000000000000000000000000000000000000000000000000012a15f790
 
 //Response
+//one case
 
-encode information :07546172
+method name: "redeemVoteApply"
+argument: "delegateAddr", type: "address", value: "5623d8b0dd0136197531fd86110d509ce0030d9e"
+argument: "count", type: "uint256", value: "1000"
+
 ```
 ### get code
 
