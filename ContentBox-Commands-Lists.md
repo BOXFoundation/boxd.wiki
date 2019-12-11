@@ -862,10 +862,17 @@ nil
 ```
 ### deploy contract
 ###### Parameters
-`contract`
-`amount`
+`contract`: contract encode
+
+`amount`: value
+
+`index(optional)`: one contract in your file was imported. If index is nil, it's the default index.
+
+`args(optional)`
 ###### Return
-``
+`contract address`
+
+`tx hash`
 ###### Usage
 ```
 //Request
@@ -877,10 +884,9 @@ tx hash: ac3476a4a6246907aaf755b8cbe4b750bc500981de48ecff50391e0d203abeec
 ```
 ### attach index
 ###### Parameters
-``
-``
+`contract address`
 ###### Return
-``
+`record`: a record in record file
 ###### Usage
 ```
 //Request
@@ -890,7 +896,14 @@ tx hash: ac3476a4a6246907aaf755b8cbe4b750bc500981de48ecff50391e0d203abeec
 ```
 ### send contract
 ###### Parameters
+
+`amount`
+
+`method`: the method in your contract
+
+`args`: the argument of the method
 ###### Return
+`nil`
 ###### Usage
 ```
 //Request
@@ -900,7 +913,14 @@ tx hash: ac3476a4a6246907aaf755b8cbe4b750bc500981de48ecff50391e0d203abeec
 ```
 ### call contract
 ###### Parameters
+`block_height`: block height
+
+`method`:the method in your contract
+
+`args`: the argument of the method
 ###### Return
+
+`output`: the return of the method
 ###### Usage
 ```
 //Request
