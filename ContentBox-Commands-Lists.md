@@ -58,7 +58,7 @@ ContentBox command line tools provide some commands to observe the blockchain st
 * [Util Command](#util-commands)
   * [Encode](#encode)
   * [Decode](#decode)
-  * [Conver Address](#conver-address)
+  * [Convert Address](#convert-address)
   * [Make Split Address](#make-split-address)
   * [Make P2PKH Addresss](#make-p2pkh-address)
   * [Show Peer ID](#show-peer-ID)
