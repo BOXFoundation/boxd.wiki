@@ -1299,6 +1299,9 @@ hahah
 `base58/base64`:you  can choose one to decode data
 
 `data`: you can decode data
+###### returns
+`decode info`
+###### Usage
 
 ```
 //Request
