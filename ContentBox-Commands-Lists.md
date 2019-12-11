@@ -40,7 +40,6 @@ ContentBox command line tools provide some commands to observe the blockchain st
     * [Attach Index](#attach-index)
     * [Send Contract](#send-contract)
     * [Call Contract](#call-contract)
-    * [Encode](#encode)
     * [Decode](#decode)
     * [Get Nonce](#get-nonce)
     * [Get Code](#get-code)
@@ -57,8 +56,8 @@ ContentBox command line tools provide some commands to observe the blockchain st
     * [Get Transaction Count](#get-tx-count)
     * [View Transaction Detail](#view-tx-detail)
 * [Util Command](#util-commands)
-  * [encode](#encode-address)
-  * [decode](#decode-address)
+  * [Encode Address](#encode)
+  * [Decode Address](#decode)
   * [Conver Address](#conver-address)
   * [Make Split Address](#make-split-address)
   * [Make P2PKH Addresss](#make-p2pkh-address)
@@ -1274,6 +1273,141 @@ SHELL
 
 ```
 
+# util command
+
+## encode
+
+###### Parameters
+`base58/base64`: you can choose one  to encode data 
+
+`data`: you can encode data
+###### returns
+`transaction info`
+###### Usage
+```
+//Request
+./box util encode base58 1b5f5eea
+
+//Response
+hahah
+```
+
+## decode
+
+###### Parameters
+
+`base58/base64`:you  can choose one to decode data
+
+`data`: you can decode data
+
+```
+//Request
+./box util decode  base58 hahah
+
+//Response
+1b5f5eea
+```
 
 
- 
+## convert address
+
+###### Parameters
+`address`: addresss hash
+
+###### Return 
+
+`the format of address`
+
+###### Usage
+
+```
+//Request
+./box util convertaddress b1b7aCHzVwpUenYgDUHNNf9rbobDpUirMHL
+
+//Response
+address hash: 502520979b60402e1a2f62f32d53295c2da2b10c
+```
+
+## make split address
+###### Parameters
+`tx_hash`: tx hash 
+
+`preOutPoint_index`: you can know it by viewing the tx details
+
+`[(addr1, weight1)...]`: weight of each address
+
+###### Return
+`split address`
+
+###### Usage
+```
+//Request
+./box util makesplitaddress 42bba81b3147fbda3563f7ed15d5bfd3c5b444aa04897a96647ad0fdcd2ec12c 1  b1po5j2EXGrMP8XuiYrFHqhK9ZYxyHN5Bye 1 b1WDxMttPGU2kTuAMCQfq6QUAursPSwvfpZ 2
+
+//Response
+address: b2M3pwMuK35Gwbfgx6vQhr1sGgJUByf2Thm, address hash: 32154ded960ae68a55c8ec5baeacf0dd0fdc4f2f
+```
+
+## make p2pkh address
+###### Parameters
+`pubkey` : public key
+###### Reurn
+`public address`
+###### Usage
+```
+//Request
+./box util makep2pkhaddr 023fa24a8e479455330621954f545a3259171471dd8647cb39258ea7117f4e337f
+
+//Response
+address: b1TxUf6m4M898YySm7sjkzevdbEvMHa6Gmn, address hash: 01a3e163dec3f1add664d37cf12f57d3415bd6e5
+```
+
+## make contract address
+###### Parameters
+`sender address`: sender address
+
+`nonce`:nonce
+###### Return
+`contract address`
+###### Usage
+```
+//Resquest
+./box util makecontractaddress b1bzXD6nWBgTscG817NA7CaK7TcF6sRidXx 0
+
+//Response
+address: b5e7tiR4596DQaxiYDLpFRcvLFn1xNGszBJ, address hash: 61fa254a804a4854cf5e77f31982aa6dfb96a8f6
+```
+
+## show peer ID
+###### Parameters 
+-I = input : -I=the path of peer.key
+
+you can only input the content of peer.key
+
+###### Return 
+`peer id` 
+###### Usage
+```
+//Request
+./box util showpeerid CAESQCMLGg7zgbur6MbmexT71teW9mfkzeHvwI4ECHDpoiOkcquqA4olSHfAk4NCw+XxyQmfngZak38ga2jnyz+aZeQ=
+
+//Response
+peer ID: 12D3KooWHXzU397FZE4rCq6jzZpXUSci658Rasz6MDFF7hziGdi3
+```
+
+## create peer ID
+###### Parameters
+-o = output : you can write the output path of peer.key
+###### Return
+`peerkey path`
+
+`peer id`
+###### Usgae 
+```
+//Request
+./box util createpeerid
+
+//Reponse
+generate peer key: /Users/a0705/git/src/github.com/BOXFoundation/boxd/peer.key
+peer ID: 12D3KooWHXzU397FZE4rCq6jzZpXUSci658Rasz6MDFF7hziGdi3
+```
